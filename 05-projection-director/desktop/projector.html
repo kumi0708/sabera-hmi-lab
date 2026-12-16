@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Projection Director — 投影</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+      canvas { display: block; width: 100vw; height: 100vh; }
+      #status {
+        position: fixed; left: 16px; bottom: 16px; padding: 6px 12px; border-radius: 6px;
+        font: 600 14px system-ui, sans-serif; color: #e5e7eb; background: rgba(17, 24, 39, 0.85);
+        transition: opacity 0.4s;
+      }
+      #status[hidden] { display: block; opacity: 0; pointer-events: none; }
+      #help { position: fixed; right: 16px; bottom: 16px; font: 13px system-ui, sans-serif; color: #6b7280; }
+      #help[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="out" aria-label="投影出力"></canvas>
+    <div id="status" role="status">接続しています…</div>
+    <div id="help">F: 全画面 / B: この画面だけ暗転</div>
+    <script type="module" src="/src/projector.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Projection Director — 操作パネル</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark">PROJECTION DIRECTOR</span>
+        <span class="brand-sub">投影調整 操作パネル</span>
+      </div>
+      <div class="chips">
+        <span id="chip-mode" class="chip" data-tone="muted">EDIT</span>
+        <span id="chip-blackout" class="chip" data-tone="muted" hidden>暗転中</span>
+        <span id="chip-director" class="chip" data-tone="muted">グラス未接続</span>
+        <span id="chip-projector" class="chip" data-tone="muted">投影ウィンドウなし</span>
+        <span id="bridge-state" class="chip" data-tone="muted">未接続</span>
+      </div>
+      <div class="pairing" title="スマホアプリで入力するペアリングコード（一回限り）">
+        <span class="label">ペアリング</span>
+        <span id="pairing-code" class="mono pairing-code">------</span>
+        <span id="pairing-ttl" class="small muted"></span>
+      </div>
+    </header>
+
+    <div id="unauth" class="overlay" hidden>
+      <div class="overlay-card">
+        <h2>サーバーに接続できません</h2>
+        <p id="unauth-reason" class="muted">トークンがありません。サーバーのコンソールに表示された「操作パネル」の URL を開いてください。</p>
+      </div>
+    </div>
+
+    <main class="layout">
+      <section class="stage">
+        <div class="preview-wrap" id="preview-wrap">
+          <canvas id="preview" aria-label="投影のプレビュー（頂点をドラッグして調整）"></canvas>
+          <div id="handles" class="handles"></div>
+        </div>
+        <div class="stage-info">
+          <span><span class="label">出力</span> <span id="out-res" class="mono">-</span></span>
+          <span><span class="label">投影ウィンドウ</span> <span id="viewport" class="mono">-</span></span>
+          <span id="viewport-warn" class="warn" hidden></span>
+          <span class="spacer"></span>
+          <span><span class="label">リビジョン</span> <span id="revision" class="mono">-</span></span>
+        </div>
+        <div id="reject" class="reject" role="status" hidden></div>
+      </section>
+
+      <fieldset id="controls" class="side" disabled>
+        <section class="card">
+          <h3>頂点 <span class="muted small">（1〜4 で選択・矢印で移動・Shift で 1px）</span></h3>
+          <div class="corners" id="corners"></div>
+          <div class="adjust-row">
+            <div class="dpad" aria-label="選択中の頂点を移動">
+              <button data-dir="up" aria-label="上へ">▲</button>
+              <button data-dir="left" aria-label="左へ">◀</button>
+              <button data-dir="right" aria-label="右へ">▶</button>
+              <button data-dir="down" aria-label="下へ">▼</button>
+            </div>
+            <div class="step-box">
+              <span class="label">増分</span>
+              <div class="seg" role="radiogroup" aria-label="増分">
+                <button id="step-coarse" role="radio">粗 <span id="coarse-px" class="mono">8</span>px</button>
+                <button id="step-fine" role="radio">細 1px</button>
+              </div>
+              <button id="reset-corners" class="ghost small-btn">四隅を全画面に戻す</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>履歴</h3>
+          <div class="row">
+            <button id="undo" title="Ctrl+Z">↶ 元に戻す</button>
+            <button id="redo" title="Ctrl+Y">↷ やり直す</button>
+            <span id="history-size" class="small muted"></span>
+          </div>
+          <ol id="history" class="history"></ol>
+        </section>
+
+        <section class="card">
+          <h3>映像</h3>
+          <div class="seg scenes" id="scenes" role="radiogroup" aria-label="シーン"></div>
+          <div id="params" class="params"></div>
+        </section>
+
+        <section class="card">
+          <h3>プリセット <span class="muted small">（同じ解像度のものだけ適用できます）</span></h3>
+          <form id="save-form" class="row">
+            <input id="preset-name" maxlength="40" placeholder="名前（例: 会議室 A 正面）" aria-label="プリセット名" />
+            <button type="submit">保存</button>
+          </form>
+          <ul id="presets" class="presets"></ul>
+          <div class="row">
+            <button id="export" class="ghost">JSON 書き出し</button>
+            <label class="file-btn">JSON 読み込み<input id="import" type="file" accept="application/json,.json" /></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>出力</h3>
+          <div class="row">
+            <button id="blackout" class="danger" title="B">暗転</button>
+            <button id="lock" title="L">編集ロック</button>
+          </div>
+          <div class="row">
+            <label for="resolution" class="label">出力解像度</label>
+            <select id="resolution"></select>
+          </div>
+          <div class="row">
+            <button id="open-projector" class="primary">投影ウィンドウを開く</button>
+          </div>
+          <p id="projector-help" class="small muted">開いたウィンドウを投影機の画面へ移し、F キーで全画面にします。</p>
+        </section>
+      </fieldset>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
