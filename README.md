@@ -35,7 +35,7 @@ SABERAスマートグラス、リアルタイムグラフィックス、セン�
 | `shared/communication` | 外部機器やサービスとの通信 |
 | `shared/design-system` | 共通のUI部品とデザイン規則 |
 
-このほか、`tools/` に開発補助ツール、`docs/` に横断的な設計資料を置きます。
+このほか、`tools/` に開発補助ツール（Android 端末への配置は [tools/android](tools/android/README.md)）、`docs/` に横断的な設計資料を置きます。
 
 ### 開発方針
 
@@ -85,7 +85,7 @@ These summaries are provisional and will be updated once the specification is fi
 | `shared/communication` | Communication with external devices and services |
 | `shared/design-system` | Shared UI components and design rules |
 
-In addition, `tools/` holds development utilities and `docs/` holds cross-project design documents.
+In addition, `tools/` holds development utilities (deploying to an Android phone: [tools/android](tools/android/README.md)) and `docs/` holds cross-project design documents.
 
 ### Development principles
 

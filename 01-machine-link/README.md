@@ -62,6 +62,8 @@ PC が唯一の権威です。端末は状態を推測で書き換えず、要�
    adb reverse tcp:8701 tcp:8701
    ```
 
+   リポジトリ直下で `tools\android\deploy.cmd 01` を実行すると、ビルド・インストール・ポート転送・起動を 1 回で行えます（[配置ツール](../tools/android/README.md)）。
+
 3. アプリの「接続」タブでペアリングコードを入力し、グラスの経路（使わない／シミュレーター／実機）を選びます。
 
 PC サーバーとの結合テスト（任意）: サーバーを起動したまま、表示されたペアリングコードを渡して単体テストを実行します。
@@ -144,6 +146,8 @@ Requirements: Node.js 22+, JDK 21, Android SDK (Platform 37), an Android 12+ pho
    adb install -r app\build\outputs\apk\debug\app-debug.apk
    adb reverse tcp:8701 tcp:8701
    ```
+
+   From the repository root, `tools\android\deploy.cmd 01` builds, installs, forwards the port and launches in one step ([deploy tools](../tools/android/README.md)).
 
 3. In the app's 接続 (Connect) tab, enter the pairing code and choose the glasses path (none / simulator / real device).
 

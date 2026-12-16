@@ -60,3 +60,4 @@
 | 2026-12-16 | 共通基盤5モジュールと Machine Link のPC側を実装。監視画面のレイアウトを1366×768〜1920×1080で確認 |
 | 2026-12-16 | Machine Link の Android 操作端末アプリを作成。ドメイン層・制御・PCサーバーとの結合をJVMでテスト |
 | 2026-12-16 | Machine Link の Android アプリを Linux でビルド（assembleDebug・testDebugUnitTest・lintDebug 通過） |
+| 2026-12-16 | Android 端末への配置ツール（tools/android の doctor / deploy）を追加。クラウド環境に Android SDK のセットアップを保存 |
