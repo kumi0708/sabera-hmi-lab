@@ -1,0 +1,18 @@
+{
+  "_comment": "Kotlin と TypeScript の両実装が同じ判定をすることを確認する契約フィクスチャ。valid は受理、invalid は拒否されること。",
+  "valid": [
+    {"v":1,"sessionId":"","seq":1,"id":"a1","type":"hello","source":"android","sentAtMs":10,"payload":{"protocol":1,"appId":"machinelink","role":"operator","clientName":"Pixel","pairingCode":"123456"}},
+    {"v":1,"sessionId":"s-1","seq":2,"id":"a2","type":"state.snapshot","source":"desktop","sentAtMs":0,"payload":{"revision":3}},
+    {"v":1,"sessionId":"s-1","seq":9,"id":"a3","type":"machine.command","source":"android","sentAtMs":5,"payload":{"commandId":"c1","equipmentId":"conveyor","action":"stop","expectedRevision":7}},
+    {"v":1,"sessionId":"s-1","seq":3,"id":"a4","type":"heartbeat","source":"desktop","sentAtMs":5,"extra":"未知のキーは無視する","payload":{"ackId":"x"}}
+  ],
+  "invalid": [
+    {"case":"version", "message":{"v":2,"sessionId":"s","seq":1,"id":"b1","type":"hello","source":"a","sentAtMs":0,"payload":{}}},
+    {"case":"seq zero", "message":{"v":1,"sessionId":"s","seq":0,"id":"b2","type":"hello","source":"a","sentAtMs":0,"payload":{}}},
+    {"case":"empty id", "message":{"v":1,"sessionId":"s","seq":1,"id":"","type":"hello","source":"a","sentAtMs":0,"payload":{}}},
+    {"case":"missing type", "message":{"v":1,"sessionId":"s","seq":1,"id":"b4","source":"a","sentAtMs":0,"payload":{}}},
+    {"case":"payload not object", "message":{"v":1,"sessionId":"s","seq":1,"id":"b5","type":"x","source":"a","sentAtMs":0,"payload":[1,2]}},
+    {"case":"seq string", "message":{"v":1,"sessionId":"s","seq":"1","id":"b6","type":"x","source":"a","sentAtMs":0,"payload":{}}}
+  ],
+  "invalidText": ["", "not json", "[]", "{\"v\":1"]
+}
