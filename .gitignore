@@ -33,3 +33,40 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 秘密情報（サンプルは追跡する）
+.env
+.env.*
+!.env.example
+
+# Unity（各アプリの unity/ 直下に置いたプロジェクトのみ対象）
+**/unity/[Ll]ibrary/
+**/unity/[Tt]emp/
+**/unity/[Oo]bj/
+**/unity/[Bb]uild/
+**/unity/[Bb]uilds/
+**/unity/[Ll]ogs/
+**/unity/[Uu]ser[Ss]ettings/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node.js / Three.js
+node_modules/
+dist/
+
+# ESP32（PlatformIO / ESP-IDF）
+.pio/
+sdkconfig.old
+
+# Claude Code の個人設定
+.claude/settings.local.json
+CLAUDE.local.md
