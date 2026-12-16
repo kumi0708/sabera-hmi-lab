@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Hidden World — Decoder（開発モード）</title>
+  </head>
+  <body class="decoder-dev">
+    <div class="dev-banner" role="alert">開発モード — この画面は Decoder の秘密を表示します。本編では Operator 役に見せないでください。</div>
+    <main class="dev-layout">
+      <section>
+        <h3>グラス HUD（576×360・推定フォント）</h3>
+        <canvas id="hud" width="1152" height="720" class="hud-canvas" aria-label="グラス表示のシミュレーション"></canvas>
+        <div class="dev-controls">
+          <button id="prev">◀ 前のページ（2回タップ）</button>
+          <button id="next">次のページ（タップ） ▶</button>
+          <button id="ping">合図（長押し）</button>
+        </div>
+        <p class="muted small">キー: Space=タップ / Shift+Space=2回タップ / H=長押し</p>
+      </section>
+      <section class="dev-side">
+        <h3>スマホ側の操作</h3>
+        <label class="row">合図の目標（記号・区画など）<input id="mark-target" maxlength="8" placeholder="例: ○ / C4 / 47" /></label>
+        <button id="mark">目標つきで合図</button>
+        <button id="hint" class="danger">ヒントを使う（スコア −200）</button>
+        <div id="dev-state" class="mono small muted"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/decoder.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,11510 @@
+[
+ {
+  "name": "未接続",
+  "public": null,
+  "secret": null,
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "HIDDEN WORLD"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "PC に接続していません"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "スマホで接続してください"
+   }
+  ]
+ },
+ {
+  "name": "easy/ロビー",
+  "public": {
+   "phase": "LOBBY",
+   "stage": 0,
+   "stageCount": 3,
+   "kind": null,
+   "puzzleId": null,
+   "revision": 0,
+   "remainingMs": 600000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 3,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": null,
+   "publicObjects": null,
+   "progress": null,
+   "mark": null,
+   "lastEvent": null,
+   "result": null,
+   "serverMs": 1000
+  },
+  "secret": null,
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "HIDDEN WORLD 解析担当"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "10:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "Operator の開始を待っています\n\n難易度: やさしい\nチュートリアル: あり"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "Operator 接続中"
+   }
+  ]
+ },
+ {
+  "name": "easy/練習",
+  "public": {
+   "phase": "TUTORIAL",
+   "stage": 0,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-easy-1",
+   "revision": 1,
+   "remainingMs": 600000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 3,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 1
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/2 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "チュートリアル: Decoder の表で盤番号を探し、記号の順を伝えてください",
+    "serverMs": 1000,
+    "seq": 1
+   },
+   "result": null,
+   "serverMs": 1000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-1",
+   "stage": 0,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 1,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-5",
+      "order": [
+       "◇",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-3",
+      "order": [
+       "×",
+       "◇"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "練習 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "練習"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 F-5：◇ → ×\n\n盤 A-3：× → ◇"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/2 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/1 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/練習完了",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 0,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-easy-1",
+   "revision": 3,
+   "remainingMs": 600000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 3,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 1
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "2/2 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "チュートリアル完了。本編を始めます",
+    "serverMs": 1000,
+    "seq": 3
+   },
+   "result": null,
+   "serverMs": 1000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-1",
+   "stage": 0,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 1,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-5",
+      "order": [
+       "◇",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-3",
+      "order": [
+       "×",
+       "◇"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "練習 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "練習"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "練習 完了\n\n本編を始めます"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ チュートリアル完了。本編を始めます"
+   }
+  ]
+ },
+ {
+  "name": "easy/S1/P1",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-easy-2",
+   "revision": 4,
+   "remainingMs": 600000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 3,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 1/3 開始",
+    "serverMs": 4500,
+    "seq": 4
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 10:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 E-9：× → ☆ → ＋ → ○\n\n盤 E-1：◇ → × → ＋ → △"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/4 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S1/P2",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-easy-2",
+   "revision": 4,
+   "remainingMs": 600000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 3,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 1/3 開始",
+    "serverMs": 4500,
+    "seq": 4
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 10:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 B-7：＋ → × → ☆ → ○\n\n盤 B-3：× → ＋ → ○ → ☆"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/4 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S1/ヒント",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-easy-2",
+   "revision": 4,
+   "remainingMs": 600000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 1,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 2",
+    "serverMs": 4500,
+    "seq": 5
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 10:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 E-9：× → ☆ → ＋ → ○\n\n盤 E-1：◇ → × → ＋ → △\n\nヒント: 正しい盤は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 2"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S1/ヒント最終ページ",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-easy-2",
+   "revision": 4,
+   "remainingMs": 600000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 1,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 2",
+    "serverMs": 4500,
+    "seq": 5
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 10:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 B-7：＋ → × → ☆ → ○\n\n盤 B-3：× → ＋ → ○ → ☆\n\nヒント: 正しい盤は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 2"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S1/誤操作",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-easy-2",
+   "revision": 5,
+   "remainingMs": 590000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: ＋ は 1 番目ではありません",
+    "serverMs": 4500,
+    "seq": 6
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:50"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 B-7：＋ → × → ☆ → ○\n\n盤 B-3：× → ＋ → ○ → ☆\n\nヒント: 正しい盤は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "× 誤操作 −10秒: ＋ は 1 番目ではあ…"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S1/進み具合",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-easy-2",
+   "revision": 5,
+   "remainingMs": 581000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: ＋ は 1 番目ではありません",
+    "serverMs": 4500,
+    "seq": 6
+   },
+   "result": null,
+   "serverMs": 13500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:41"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 B-7：＋ → × → ☆ → ○\n\n盤 B-3：× → ＋ → ○ → ☆\n\nヒント: 正しい盤は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/4 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S1/達成",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-easy-2",
+   "revision": 9,
+   "remainingMs": 581000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "4/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "STAGE 1 達成",
+    "serverMs": 13500,
+    "seq": 10
+   },
+   "result": null,
+   "serverMs": 13500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:41"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "STAGE 1 達成\n\n次の区画へ"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ STAGE 1 達成"
+   }
+  ]
+ },
+ {
+  "name": "easy/S2/P1",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-easy-3",
+   "revision": 10,
+   "remainingMs": 577500,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 2/3 開始",
+    "serverMs": 17000,
+    "seq": 11
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 0,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 4,
+    "hazards": [
+     "A2",
+     "C4",
+     "D2",
+     "D4"
+    ],
+    "start": "A3",
+    "exit": "D1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "　ＡＢＣＤ\n１・・・Ｇ\n２×・・×\n３Ｓ・・・\n４・・××"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S2/P2",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-easy-3",
+   "revision": 10,
+   "remainingMs": 577500,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 2/3 開始",
+    "serverMs": 17000,
+    "seq": 11
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 4,
+    "hazards": [
+     "A2",
+     "C4",
+     "D2",
+     "D4"
+    ],
+    "start": "A3",
+    "exit": "D1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A3 ／ 出口 D1\n× 危険 4 区画\n相手の位置は分からない\n位置を聞いて誘導する"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S2/ヒント",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-easy-3",
+   "revision": 10,
+   "remainingMs": 577500,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 1",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 0,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 4,
+    "hazards": [
+     "A2",
+     "C4",
+     "D2",
+     "D4"
+    ],
+    "start": "A3",
+    "exit": "D1",
+    "revealedPosition": "A3"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "　ＡＢＣＤ\n１・・・Ｇ\n２×・・×\n３◎・・・\n４・・××\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 1"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S2/ヒント最終ページ",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-easy-3",
+   "revision": 10,
+   "remainingMs": 577500,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 1",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 4,
+    "hazards": [
+     "A2",
+     "C4",
+     "D2",
+     "D4"
+    ],
+    "start": "A3",
+    "exit": "D1",
+    "revealedPosition": "A3"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A3 ／ 出口 D1\n× 危険 4 区画\n◎ 相手の位置 A3\n位置を聞いて誘導する\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 1"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S2/誤操作",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-easy-3",
+   "revision": 10,
+   "remainingMs": 577500,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 1",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 4,
+    "hazards": [
+     "A2",
+     "C4",
+     "D2",
+     "D4"
+    ],
+    "start": "A3",
+    "exit": "D1",
+    "revealedPosition": "A3"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A3 ／ 出口 D1\n× 危険 4 区画\n◎ 相手の位置 A3\n位置を聞いて誘導する\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 1"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S2/進み具合",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-easy-3",
+   "revision": 10,
+   "remainingMs": 568500,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 1",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 26000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 4,
+    "hazards": [
+     "A2",
+     "C4",
+     "D2",
+     "D4"
+    ],
+    "start": "A3",
+    "exit": "D1",
+    "revealedPosition": "A3"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:29"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A3 ／ 出口 D1\n× 危険 4 区画\n◎ 相手の位置 A3\n位置を聞いて誘導する\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S2/一時停止",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-easy-3",
+   "revision": 10,
+   "remainingMs": 568500,
+   "timeLimitMs": 600000,
+   "paused": true,
+   "pauseReason": "Decoderの接続が切れました",
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": false
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "paused",
+    "text": "一時停止: Decoderの接続が切れました",
+    "serverMs": 26000,
+    "seq": 13
+   },
+   "result": null,
+   "serverMs": 26000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 4,
+    "hazards": [
+     "A2",
+     "C4",
+     "D2",
+     "D4"
+    ],
+    "start": "A3",
+    "exit": "D1",
+    "revealedPosition": "A3"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "停止中"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A3 ／ 出口 D1\n× 危険 4 区画\n◎ 相手の位置 A3\n位置を聞いて誘導する\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "一時停止: Decoderの接続が切れました"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S2/再開秒読み",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-easy-3",
+   "revision": 10,
+   "remainingMs": 568500,
+   "timeLimitMs": 600000,
+   "paused": true,
+   "pauseReason": null,
+   "resumeInMs": 3000,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "3 秒後に再開します",
+    "serverMs": 26000,
+    "seq": 14
+   },
+   "result": null,
+   "serverMs": 26000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 4,
+    "hazards": [
+     "A2",
+     "C4",
+     "D2",
+     "D4"
+    ],
+    "start": "A3",
+    "exit": "D1",
+    "revealedPosition": "A3"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "停止中"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A3 ／ 出口 D1\n× 危険 4 区画\n◎ 相手の位置 A3\n位置を聞いて誘導する\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "再開まで 3"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S2/達成",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-easy-3",
+   "revision": 15,
+   "remainingMs": 568500,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 1500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "出口に到達"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "STAGE 2 達成",
+    "serverMs": 29000,
+    "seq": 20
+   },
+   "result": null,
+   "serverMs": 29000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 4,
+    "hazards": [
+     "A2",
+     "C4",
+     "D2",
+     "D4"
+    ],
+    "start": "A3",
+    "exit": "D1",
+    "revealedPosition": "D1"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:29"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "STAGE 2 達成\n\n次の区画へ"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ STAGE 2 達成"
+   }
+  ]
+ },
+ {
+  "name": "easy/S3/P1",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-easy-4",
+   "revision": 16,
+   "remainingMs": 565000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 1500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 21
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 0,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 9
+     },
+     {
+      "lamps": "●○○●",
+      "low": 65,
+      "high": 69
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 28
+     },
+     {
+      "lamps": "○●○○",
+      "low": 61,
+      "high": 65
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 8
+     },
+     {
+      "lamps": "●●●○",
+      "low": 69,
+      "high": 73
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●○●●：5〜9\n●○○●：65〜69\n○○●○：24〜28"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S3/P2",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-easy-4",
+   "revision": 16,
+   "remainingMs": 565000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 1500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 21
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 9
+     },
+     {
+      "lamps": "●○○●",
+      "low": 65,
+      "high": 69
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 28
+     },
+     {
+      "lamps": "○●○○",
+      "low": 61,
+      "high": 65
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 8
+     },
+     {
+      "lamps": "●●●○",
+      "low": 69,
+      "high": 73
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "○●○○：61〜65\n○●●○：4〜8\n●●●○：69〜73"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S3/ヒント",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-easy-4",
+   "revision": 16,
+   "remainingMs": 565000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 1300,
+   "mistakes": 1,
+   "hintsUsed": 3,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 0",
+    "serverMs": 32500,
+    "seq": 22
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 0,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 9
+     },
+     {
+      "lamps": "●○○●",
+      "low": 65,
+      "high": 69
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 28
+     },
+     {
+      "lamps": "○●○○",
+      "low": 61,
+      "high": 65
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 8
+     },
+     {
+      "lamps": "●●●○",
+      "low": 69,
+      "high": 73
+     }
+    ]
+   },
+   "hints": [
+    "正しい行は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●○●●：5〜9\n●○○●：65〜69\n○○●○：24〜28\n\nヒント: 正しい行は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 0"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S3/ヒント最終ページ",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-easy-4",
+   "revision": 16,
+   "remainingMs": 565000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 1300,
+   "mistakes": 1,
+   "hintsUsed": 3,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 0",
+    "serverMs": 32500,
+    "seq": 22
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 9
+     },
+     {
+      "lamps": "●○○●",
+      "low": 65,
+      "high": 69
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 28
+     },
+     {
+      "lamps": "○●○○",
+      "low": 61,
+      "high": 65
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 8
+     },
+     {
+      "lamps": "●●●○",
+      "low": 69,
+      "high": 73
+     }
+    ]
+   },
+   "hints": [
+    "正しい行は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "○●○○：61〜65\n○●●○：4〜8\n●●●○：69〜73\n\nヒント: 正しい行は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 0"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S3/誤操作",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-easy-4",
+   "revision": 17,
+   "remainingMs": 555000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 1200,
+   "mistakes": 2,
+   "hintsUsed": 3,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: 56 では受信できません",
+    "serverMs": 32500,
+    "seq": 23
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 9
+     },
+     {
+      "lamps": "●○○●",
+      "low": 65,
+      "high": 69
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 28
+     },
+     {
+      "lamps": "○●○○",
+      "low": 61,
+      "high": 65
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 8
+     },
+     {
+      "lamps": "●●●○",
+      "low": 69,
+      "high": 73
+     }
+    ]
+   },
+   "hints": [
+    "正しい行は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:15"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "○●○○：61〜65\n○●●○：4〜8\n●●●○：69〜73\n\nヒント: 正しい行は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "× 誤操作 −10秒: 56 では受信できません"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S3/進み具合",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-easy-4",
+   "revision": 17,
+   "remainingMs": 546000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 1200,
+   "mistakes": 2,
+   "hintsUsed": 3,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: 56 では受信できません",
+    "serverMs": 32500,
+    "seq": 23
+   },
+   "result": null,
+   "serverMs": 41500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 9
+     },
+     {
+      "lamps": "●○○●",
+      "low": 65,
+      "high": 69
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 28
+     },
+     {
+      "lamps": "○●○○",
+      "low": 61,
+      "high": 65
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 8
+     },
+     {
+      "lamps": "●●●○",
+      "low": 69,
+      "high": 73
+     }
+    ]
+   },
+   "hints": [
+    "正しい行は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:06"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "○●○○：61〜65\n○●●○：4〜8\n●●●○：69〜73\n\nヒント: 正しい行は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "easy/S3/達成",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-easy-4",
+   "revision": 19,
+   "remainingMs": 546000,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 2200,
+   "mistakes": 2,
+   "hintsUsed": 3,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "固定済み"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "STAGE 3 達成",
+    "serverMs": 41500,
+    "seq": 24
+   },
+   "result": null,
+   "serverMs": 41500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-easy-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 9
+     },
+     {
+      "lamps": "●○○●",
+      "low": 65,
+      "high": 69
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 28
+     },
+     {
+      "lamps": "○●○○",
+      "low": 61,
+      "high": 65
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 8
+     },
+     {
+      "lamps": "●●●○",
+      "low": 69,
+      "high": 73
+     }
+    ]
+   },
+   "hints": [
+    "正しい行は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 09:06"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "STAGE 3 達成\n\n次の区画へ"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ STAGE 3 達成"
+   }
+  ]
+ },
+ {
+  "name": "easy/結果",
+  "public": {
+   "phase": "RESULT",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": null,
+   "puzzleId": null,
+   "revision": 20,
+   "remainingMs": 542500,
+   "timeLimitMs": 600000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "easy",
+   "tutorial": true,
+   "score": 7620,
+   "mistakes": 2,
+   "hintsUsed": 3,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": null,
+   "publicObjects": null,
+   "progress": null,
+   "mark": null,
+   "lastEvent": {
+    "kind": "escaped",
+    "text": "脱出成功",
+    "serverMs": 45000,
+    "seq": 25
+   },
+   "result": {
+    "outcome": "escaped",
+    "stagesCleared": 3,
+    "remainingMs": 542500,
+    "mistakes": 2,
+    "hintsUsed": 3,
+    "score": 7620,
+    "rank": "A",
+    "seed": 777,
+    "difficulty": "easy",
+    "durationMs": 44000
+   },
+   "serverMs": 45000
+  },
+  "secret": null,
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "結果: 脱出成功"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "RANK A"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "スコア 7620\n達成 3/3\n残り 09:03\n誤操作 2　ヒント 3"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "再挑戦は PC で選びます"
+   }
+  ]
+ },
+ {
+  "name": "normal/ロビー",
+  "public": {
+   "phase": "LOBBY",
+   "stage": 0,
+   "stageCount": 3,
+   "kind": null,
+   "puzzleId": null,
+   "revision": 0,
+   "remainingMs": 480000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": null,
+   "publicObjects": null,
+   "progress": null,
+   "mark": null,
+   "lastEvent": null,
+   "result": null,
+   "serverMs": 1000
+  },
+  "secret": null,
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "HIDDEN WORLD 解析担当"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "08:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "Operator の開始を待っています\n\n難易度: ふつう\nチュートリアル: あり"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "Operator 接続中"
+   }
+  ]
+ },
+ {
+  "name": "normal/練習",
+  "public": {
+   "phase": "TUTORIAL",
+   "stage": 0,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-normal-1",
+   "revision": 1,
+   "remainingMs": 480000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 1
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/2 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "チュートリアル: Decoder の表で盤番号を探し、記号の順を伝えてください",
+    "serverMs": 1000,
+    "seq": 1
+   },
+   "result": null,
+   "serverMs": 1000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-1",
+   "stage": 0,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 1,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-5",
+      "order": [
+       "◇",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-3",
+      "order": [
+       "×",
+       "◇"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "練習 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "練習"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 F-5：◇ → ×\n\n盤 A-3：× → ◇"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/2 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/1 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/練習完了",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 0,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-normal-1",
+   "revision": 3,
+   "remainingMs": 480000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 1
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "2/2 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "チュートリアル完了。本編を始めます",
+    "serverMs": 1000,
+    "seq": 3
+   },
+   "result": null,
+   "serverMs": 1000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-1",
+   "stage": 0,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 1,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-5",
+      "order": [
+       "◇",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-3",
+      "order": [
+       "×",
+       "◇"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "練習 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "練習"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "練習 完了\n\n本編を始めます"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ チュートリアル完了。本編を始めます"
+   }
+  ]
+ },
+ {
+  "name": "normal/S1/P1",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-normal-2",
+   "revision": 4,
+   "remainingMs": 480000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 1/3 開始",
+    "serverMs": 4500,
+    "seq": 4
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "C-5",
+      "order": [
+       "×",
+       "☆",
+       "○",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "D-4",
+      "order": [
+       "×",
+       "＋",
+       "☆",
+       "□"
+      ]
+     },
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 08:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 C-5：× → ☆ → ○ → ＋\n\n盤 B-7：＋ → × → ☆ → ○"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/4 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S1/P2",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-normal-2",
+   "revision": 4,
+   "remainingMs": 480000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 1/3 開始",
+    "serverMs": 4500,
+    "seq": 4
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 1,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "C-5",
+      "order": [
+       "×",
+       "☆",
+       "○",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "D-4",
+      "order": [
+       "×",
+       "＋",
+       "☆",
+       "□"
+      ]
+     },
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 08:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 B-3：× → ＋ → ○ → ☆\n\n盤 E-1：◇ → × → ＋ → △"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/4 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S1/P3",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-normal-2",
+   "revision": 4,
+   "remainingMs": 480000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 2,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 1/3 開始",
+    "serverMs": 4500,
+    "seq": 4
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 2,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "C-5",
+      "order": [
+       "×",
+       "☆",
+       "○",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "D-4",
+      "order": [
+       "×",
+       "＋",
+       "☆",
+       "□"
+      ]
+     },
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 08:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 D-4：× → ＋ → ☆ → □\n\n盤 E-9：× → ☆ → ＋ → ○"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/4 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P3/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S1/ヒント",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-normal-2",
+   "revision": 4,
+   "remainingMs": 480000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 1,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 1",
+    "serverMs": 4500,
+    "seq": 5
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "C-5",
+      "order": [
+       "×",
+       "☆",
+       "○",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "D-4",
+      "order": [
+       "×",
+       "＋",
+       "☆",
+       "□"
+      ]
+     },
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 3 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 08:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 C-5：× → ☆ → ○ → ＋\n\n盤 B-7：＋ → × → ☆ → ○\n\nヒント: 正しい盤は 3 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 1"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S1/ヒント最終ページ",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-normal-2",
+   "revision": 4,
+   "remainingMs": 480000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 1,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 1",
+    "serverMs": 4500,
+    "seq": 5
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 2,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "C-5",
+      "order": [
+       "×",
+       "☆",
+       "○",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "D-4",
+      "order": [
+       "×",
+       "＋",
+       "☆",
+       "□"
+      ]
+     },
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 3 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 08:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 D-4：× → ＋ → ☆ → □\n\n盤 E-9：× → ☆ → ＋ → ○\n\nヒント: 正しい盤は 3 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 1"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P3/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S1/誤操作",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-normal-2",
+   "revision": 5,
+   "remainingMs": 470000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: ＋ は 1 番目ではありません",
+    "serverMs": 4500,
+    "seq": 6
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 2,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "C-5",
+      "order": [
+       "×",
+       "☆",
+       "○",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "D-4",
+      "order": [
+       "×",
+       "＋",
+       "☆",
+       "□"
+      ]
+     },
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 3 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:50"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 D-4：× → ＋ → ☆ → □\n\n盤 E-9：× → ☆ → ＋ → ○\n\nヒント: 正しい盤は 3 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "× 誤操作 −10秒: ＋ は 1 番目ではあ…"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P3/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S1/進み具合",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-normal-2",
+   "revision": 5,
+   "remainingMs": 461000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: ＋ は 1 番目ではありません",
+    "serverMs": 4500,
+    "seq": 6
+   },
+   "result": null,
+   "serverMs": 13500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 2,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "C-5",
+      "order": [
+       "×",
+       "☆",
+       "○",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "D-4",
+      "order": [
+       "×",
+       "＋",
+       "☆",
+       "□"
+      ]
+     },
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 3 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:41"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 D-4：× → ＋ → ☆ → □\n\n盤 E-9：× → ☆ → ＋ → ○\n\nヒント: 正しい盤は 3 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/4 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P3/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S1/達成",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-normal-2",
+   "revision": 9,
+   "remainingMs": 461000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "4/4 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "STAGE 1 達成",
+    "serverMs": 13500,
+    "seq": 10
+   },
+   "result": null,
+   "serverMs": 13500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 2,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "C-5",
+      "order": [
+       "×",
+       "☆",
+       "○",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "B-7",
+      "order": [
+       "＋",
+       "×",
+       "☆",
+       "○"
+      ]
+     },
+     {
+      "panelId": "B-3",
+      "order": [
+       "×",
+       "＋",
+       "○",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-1",
+      "order": [
+       "◇",
+       "×",
+       "＋",
+       "△"
+      ]
+     },
+     {
+      "panelId": "D-4",
+      "order": [
+       "×",
+       "＋",
+       "☆",
+       "□"
+      ]
+     },
+     {
+      "panelId": "E-9",
+      "order": [
+       "×",
+       "☆",
+       "＋",
+       "○"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 3 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:41"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "STAGE 1 達成\n\n次の区画へ"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ STAGE 1 達成"
+   }
+  ]
+ },
+ {
+  "name": "normal/S2/P1",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-normal-3",
+   "revision": 10,
+   "remainingMs": 457500,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 2/3 開始",
+    "serverMs": 17000,
+    "seq": 11
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 0,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 5,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B4",
+     "B5",
+     "C1",
+     "C5",
+     "D4",
+     "D5",
+     "E4"
+    ],
+    "start": "A4",
+    "exit": "E1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "　ＡＢＣＤＥ\n１×・×・Ｇ\n２××・・・\n３・・・・・\n４Ｓ×・××\n５・×××・"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S2/P2",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-normal-3",
+   "revision": 10,
+   "remainingMs": 457500,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 2/3 開始",
+    "serverMs": 17000,
+    "seq": 11
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 5,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B4",
+     "B5",
+     "C1",
+     "C5",
+     "D4",
+     "D5",
+     "E4"
+    ],
+    "start": "A4",
+    "exit": "E1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A4 ／ 出口 E1\n× 危険 10 区画\n相手の位置は分からない\n位置を聞いて誘導する"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S2/ヒント",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-normal-3",
+   "revision": 10,
+   "remainingMs": 457500,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 0",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 0,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 5,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B4",
+     "B5",
+     "C1",
+     "C5",
+     "D4",
+     "D5",
+     "E4"
+    ],
+    "start": "A4",
+    "exit": "E1",
+    "revealedPosition": "A4"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "　ＡＢＣＤＥ\n１×・×・Ｇ\n２××・・・\n３・・・・・\n４◎×・××\n５・×××・\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 0"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S2/ヒント最終ページ",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-normal-3",
+   "revision": 10,
+   "remainingMs": 457500,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 0",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 5,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B4",
+     "B5",
+     "C1",
+     "C5",
+     "D4",
+     "D5",
+     "E4"
+    ],
+    "start": "A4",
+    "exit": "E1",
+    "revealedPosition": "A4"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A4 ／ 出口 E1\n× 危険 10 区画\n◎ 相手の位置 A4\n位置を聞いて誘導する\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 0"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S2/誤操作",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-normal-3",
+   "revision": 10,
+   "remainingMs": 457500,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 0",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 5,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B4",
+     "B5",
+     "C1",
+     "C5",
+     "D4",
+     "D5",
+     "E4"
+    ],
+    "start": "A4",
+    "exit": "E1",
+    "revealedPosition": "A4"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A4 ／ 出口 E1\n× 危険 10 区画\n◎ 相手の位置 A4\n位置を聞いて誘導する\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 0"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S2/進み具合",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-normal-3",
+   "revision": 10,
+   "remainingMs": 448500,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 0",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 26000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 5,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B4",
+     "B5",
+     "C1",
+     "C5",
+     "D4",
+     "D5",
+     "E4"
+    ],
+    "start": "A4",
+    "exit": "E1",
+    "revealedPosition": "A4"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:29"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A4 ／ 出口 E1\n× 危険 10 区画\n◎ 相手の位置 A4\n位置を聞いて誘導する\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S2/一時停止",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-normal-3",
+   "revision": 10,
+   "remainingMs": 448500,
+   "timeLimitMs": 480000,
+   "paused": true,
+   "pauseReason": "Decoderの接続が切れました",
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": false
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "paused",
+    "text": "一時停止: Decoderの接続が切れました",
+    "serverMs": 26000,
+    "seq": 13
+   },
+   "result": null,
+   "serverMs": 26000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 5,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B4",
+     "B5",
+     "C1",
+     "C5",
+     "D4",
+     "D5",
+     "E4"
+    ],
+    "start": "A4",
+    "exit": "E1",
+    "revealedPosition": "A4"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "停止中"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A4 ／ 出口 E1\n× 危険 10 区画\n◎ 相手の位置 A4\n位置を聞いて誘導する\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "一時停止: Decoderの接続が切れました"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S2/再開秒読み",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-normal-3",
+   "revision": 10,
+   "remainingMs": 448500,
+   "timeLimitMs": 480000,
+   "paused": true,
+   "pauseReason": null,
+   "resumeInMs": 3000,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "3 秒後に再開します",
+    "serverMs": 26000,
+    "seq": 14
+   },
+   "result": null,
+   "serverMs": 26000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 5,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B4",
+     "B5",
+     "C1",
+     "C5",
+     "D4",
+     "D5",
+     "E4"
+    ],
+    "start": "A4",
+    "exit": "E1",
+    "revealedPosition": "A4"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "停止中"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A4 ／ 出口 E1\n× 危険 10 区画\n◎ 相手の位置 A4\n位置を聞いて誘導する\n\nヒント: 地図に相手の位置を ◎ で表示"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "再開まで 3"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S2/達成",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-normal-3",
+   "revision": 17,
+   "remainingMs": 448500,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 1500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "出口に到達"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "STAGE 2 達成",
+    "serverMs": 29000,
+    "seq": 22
+   },
+   "result": null,
+   "serverMs": 29000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 5,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B4",
+     "B5",
+     "C1",
+     "C5",
+     "D4",
+     "D5",
+     "E4"
+    ],
+    "start": "A4",
+    "exit": "E1",
+    "revealedPosition": "E1"
+   },
+   "hints": [
+    "地図に相手の位置を ◎ で表示"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:29"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "STAGE 2 達成\n\n次の区画へ"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ STAGE 2 達成"
+   }
+  ]
+ },
+ {
+  "name": "normal/S3/P1",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-normal-4",
+   "revision": 18,
+   "remainingMs": 445000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 1500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 23
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 0,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●●●●",
+      "low": 89,
+      "high": 91
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 7
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 6
+     },
+     {
+      "lamps": "●○○●",
+      "low": 66,
+      "high": 68
+     },
+     {
+      "lamps": "○●○○",
+      "low": 62,
+      "high": 64
+     },
+     {
+      "lamps": "●●○●",
+      "low": 55,
+      "high": 57
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 73
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 44
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 26
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●●●●：89〜91\n●○●●：5〜7\n○●●○：4〜6"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S3/P2",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-normal-4",
+   "revision": 18,
+   "remainingMs": 445000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 1500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 23
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 1,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●●●●",
+      "low": 89,
+      "high": 91
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 7
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 6
+     },
+     {
+      "lamps": "●○○●",
+      "low": 66,
+      "high": 68
+     },
+     {
+      "lamps": "○●○○",
+      "low": 62,
+      "high": 64
+     },
+     {
+      "lamps": "●●○●",
+      "low": 55,
+      "high": 57
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 73
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 44
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 26
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●○○●：66〜68\n○●○○：62〜64\n●●○●：55〜57"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S3/P3",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-normal-4",
+   "revision": 18,
+   "remainingMs": 445000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 1500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 23
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 2,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●●●●",
+      "low": 89,
+      "high": 91
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 7
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 6
+     },
+     {
+      "lamps": "●○○●",
+      "low": 66,
+      "high": 68
+     },
+     {
+      "lamps": "○●○○",
+      "low": 62,
+      "high": 64
+     },
+     {
+      "lamps": "●●○●",
+      "low": 55,
+      "high": 57
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 73
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 44
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 26
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●●●○：71〜73\n●○○○：42〜44\n○○●○：24〜26"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P3/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S3/ヒント",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-normal-4",
+   "revision": 18,
+   "remainingMs": 445000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 1500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 23
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 0,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●●●●",
+      "low": 89,
+      "high": 91
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 7
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 6
+     },
+     {
+      "lamps": "●○○●",
+      "low": 66,
+      "high": 68
+     },
+     {
+      "lamps": "○●○○",
+      "low": 62,
+      "high": 64
+     },
+     {
+      "lamps": "●●○●",
+      "low": 55,
+      "high": 57
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 73
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 44
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 26
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●●●●：89〜91\n●○●●：5〜7\n○●●○：4〜6"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S3/ヒント最終ページ",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-normal-4",
+   "revision": 18,
+   "remainingMs": 445000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 1500,
+   "mistakes": 1,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 23
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 2,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●●●●",
+      "low": 89,
+      "high": 91
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 7
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 6
+     },
+     {
+      "lamps": "●○○●",
+      "low": 66,
+      "high": 68
+     },
+     {
+      "lamps": "○●○○",
+      "low": 62,
+      "high": 64
+     },
+     {
+      "lamps": "●●○●",
+      "low": 55,
+      "high": 57
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 73
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 44
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 26
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●●●○：71〜73\n●○○○：42〜44\n○○●○：24〜26"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P3/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S3/誤操作",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-normal-4",
+   "revision": 19,
+   "remainingMs": 435000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 1400,
+   "mistakes": 2,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: 22 では受信できません",
+    "serverMs": 32500,
+    "seq": 24
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 2,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●●●●",
+      "low": 89,
+      "high": 91
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 7
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 6
+     },
+     {
+      "lamps": "●○○●",
+      "low": 66,
+      "high": 68
+     },
+     {
+      "lamps": "○●○○",
+      "low": 62,
+      "high": 64
+     },
+     {
+      "lamps": "●●○●",
+      "low": 55,
+      "high": 57
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 73
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 44
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 26
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:15"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●●●○：71〜73\n●○○○：42〜44\n○○●○：24〜26"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "× 誤操作 −10秒: 22 では受信できません"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P3/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S3/進み具合",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-normal-4",
+   "revision": 19,
+   "remainingMs": 426000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 1400,
+   "mistakes": 2,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: 22 では受信できません",
+    "serverMs": 32500,
+    "seq": 24
+   },
+   "result": null,
+   "serverMs": 41500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 2,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●●●●",
+      "low": 89,
+      "high": 91
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 7
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 6
+     },
+     {
+      "lamps": "●○○●",
+      "low": 66,
+      "high": 68
+     },
+     {
+      "lamps": "○●○○",
+      "low": 62,
+      "high": 64
+     },
+     {
+      "lamps": "●●○●",
+      "low": 55,
+      "high": 57
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 73
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 44
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 26
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:06"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●●●○：71〜73\n●○○○：42〜44\n○○●○：24〜26"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P3/3 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "normal/S3/達成",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-normal-4",
+   "revision": 21,
+   "remainingMs": 426000,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 2400,
+   "mistakes": 2,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 3
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "固定済み"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "STAGE 3 達成",
+    "serverMs": 41500,
+    "seq": 25
+   },
+   "result": null,
+   "serverMs": 41500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-normal-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 2,
+   "pageCount": 3,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "●●●●",
+      "low": 89,
+      "high": 91
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 7
+     },
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 6
+     },
+     {
+      "lamps": "●○○●",
+      "low": 66,
+      "high": 68
+     },
+     {
+      "lamps": "○●○○",
+      "low": 62,
+      "high": 64
+     },
+     {
+      "lamps": "●●○●",
+      "low": 55,
+      "high": 57
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 73
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 44
+     },
+     {
+      "lamps": "○○●○",
+      "low": 24,
+      "high": 26
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 07:06"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "STAGE 3 達成\n\n次の区画へ"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ STAGE 3 達成"
+   }
+  ]
+ },
+ {
+  "name": "normal/結果",
+  "public": {
+   "phase": "RESULT",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": null,
+   "puzzleId": null,
+   "revision": 22,
+   "remainingMs": 422500,
+   "timeLimitMs": 480000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "normal",
+   "tutorial": true,
+   "score": 6620,
+   "mistakes": 2,
+   "hintsUsed": 2,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": null,
+   "publicObjects": null,
+   "progress": null,
+   "mark": null,
+   "lastEvent": {
+    "kind": "escaped",
+    "text": "脱出成功",
+    "serverMs": 45000,
+    "seq": 26
+   },
+   "result": {
+    "outcome": "escaped",
+    "stagesCleared": 3,
+    "remainingMs": 422500,
+    "mistakes": 2,
+    "hintsUsed": 2,
+    "score": 6620,
+    "rank": "A",
+    "seed": 777,
+    "difficulty": "normal",
+    "durationMs": 44000
+   },
+   "serverMs": 45000
+  },
+  "secret": null,
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "結果: 脱出成功"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "RANK A"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "スコア 6620\n達成 3/3\n残り 07:03\n誤操作 2　ヒント 2"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "再挑戦は PC で選びます"
+   }
+  ]
+ },
+ {
+  "name": "hard/ロビー",
+  "public": {
+   "phase": "LOBBY",
+   "stage": 0,
+   "stageCount": 3,
+   "kind": null,
+   "puzzleId": null,
+   "revision": 0,
+   "remainingMs": 360000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": null,
+   "publicObjects": null,
+   "progress": null,
+   "mark": null,
+   "lastEvent": null,
+   "result": null,
+   "serverMs": 1000
+  },
+  "secret": null,
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "HIDDEN WORLD 解析担当"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "06:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "Operator の開始を待っています\n\n難易度: むずかしい\nチュートリアル: あり"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "Operator 接続中"
+   }
+  ]
+ },
+ {
+  "name": "hard/練習",
+  "public": {
+   "phase": "TUTORIAL",
+   "stage": 0,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-1",
+   "revision": 1,
+   "remainingMs": 360000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 1
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/2 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "チュートリアル: Decoder の表で盤番号を探し、記号の順を伝えてください",
+    "serverMs": 1000,
+    "seq": 1
+   },
+   "result": null,
+   "serverMs": 1000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-1",
+   "stage": 0,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 1,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-5",
+      "order": [
+       "◇",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-3",
+      "order": [
+       "×",
+       "◇"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "練習 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "練習"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 F-5：◇ → ×\n\n盤 A-3：× → ◇"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/2 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/1 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/練習完了",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 0,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-1",
+   "revision": 3,
+   "remainingMs": 360000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 1
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "2/2 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "チュートリアル完了。本編を始めます",
+    "serverMs": 1000,
+    "seq": 3
+   },
+   "result": null,
+   "serverMs": 1000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-1",
+   "stage": 0,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 1,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-5",
+      "order": [
+       "◇",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-3",
+      "order": [
+       "×",
+       "◇"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "練習 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "練習"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "練習 完了\n\n本編を始めます"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ チュートリアル完了。本編を始めます"
+   }
+  ]
+ },
+ {
+  "name": "hard/S1/P1",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-2",
+   "revision": 4,
+   "remainingMs": 360000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/5 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 1/3 開始",
+    "serverMs": 4500,
+    "seq": 4
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-7",
+      "order": [
+       "□",
+       "○",
+       "☆",
+       "×",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "D-3",
+      "order": [
+       "×",
+       "△",
+       "＋",
+       "＝",
+       "○"
+      ]
+     },
+     {
+      "panelId": "A-6",
+      "order": [
+       "×",
+       "＋",
+       "＝",
+       "△",
+       "◇"
+      ]
+     },
+     {
+      "panelId": "D-5",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-5",
+      "order": [
+       "×",
+       "□",
+       "○",
+       "＋",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-2",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "F-5",
+      "order": [
+       "○",
+       "☆",
+       "＋",
+       "□",
+       "＝"
+      ]
+     },
+     {
+      "panelId": "B-6",
+      "order": [
+       "☆",
+       "○",
+       "×",
+       "＋",
+       "□"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 06:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 F-7：□ → ○ → ☆ → × → ＋\n\n盤 D-3：× → △ → ＋ → ＝ → ○"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/5 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S1/P2",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-2",
+   "revision": 4,
+   "remainingMs": 360000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/5 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 1/3 開始",
+    "serverMs": 4500,
+    "seq": 4
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 1,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-7",
+      "order": [
+       "□",
+       "○",
+       "☆",
+       "×",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "D-3",
+      "order": [
+       "×",
+       "△",
+       "＋",
+       "＝",
+       "○"
+      ]
+     },
+     {
+      "panelId": "A-6",
+      "order": [
+       "×",
+       "＋",
+       "＝",
+       "△",
+       "◇"
+      ]
+     },
+     {
+      "panelId": "D-5",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-5",
+      "order": [
+       "×",
+       "□",
+       "○",
+       "＋",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-2",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "F-5",
+      "order": [
+       "○",
+       "☆",
+       "＋",
+       "□",
+       "＝"
+      ]
+     },
+     {
+      "panelId": "B-6",
+      "order": [
+       "☆",
+       "○",
+       "×",
+       "＋",
+       "□"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 06:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 A-6：× → ＋ → ＝ → △ → ◇\n\n盤 D-5：□ → ＋ → ☆ → ○ → ×"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/5 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S1/P3",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-2",
+   "revision": 4,
+   "remainingMs": 360000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/5 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 1/3 開始",
+    "serverMs": 4500,
+    "seq": 4
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 2,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-7",
+      "order": [
+       "□",
+       "○",
+       "☆",
+       "×",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "D-3",
+      "order": [
+       "×",
+       "△",
+       "＋",
+       "＝",
+       "○"
+      ]
+     },
+     {
+      "panelId": "A-6",
+      "order": [
+       "×",
+       "＋",
+       "＝",
+       "△",
+       "◇"
+      ]
+     },
+     {
+      "panelId": "D-5",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-5",
+      "order": [
+       "×",
+       "□",
+       "○",
+       "＋",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-2",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "F-5",
+      "order": [
+       "○",
+       "☆",
+       "＋",
+       "□",
+       "＝"
+      ]
+     },
+     {
+      "panelId": "B-6",
+      "order": [
+       "☆",
+       "○",
+       "×",
+       "＋",
+       "□"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 06:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 A-5：× → □ → ○ → ＋ → ☆\n\n盤 E-2：□ → ＋ → ☆ → ○ → ×"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/5 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P3/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S1/P4",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-2",
+   "revision": 4,
+   "remainingMs": 360000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 0,
+   "hintsLeft": 1,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 3,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/5 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 1/3 開始",
+    "serverMs": 4500,
+    "seq": 4
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 3,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-7",
+      "order": [
+       "□",
+       "○",
+       "☆",
+       "×",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "D-3",
+      "order": [
+       "×",
+       "△",
+       "＋",
+       "＝",
+       "○"
+      ]
+     },
+     {
+      "panelId": "A-6",
+      "order": [
+       "×",
+       "＋",
+       "＝",
+       "△",
+       "◇"
+      ]
+     },
+     {
+      "panelId": "D-5",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-5",
+      "order": [
+       "×",
+       "□",
+       "○",
+       "＋",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-2",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "F-5",
+      "order": [
+       "○",
+       "☆",
+       "＋",
+       "□",
+       "＝"
+      ]
+     },
+     {
+      "panelId": "B-6",
+      "order": [
+       "☆",
+       "○",
+       "×",
+       "＋",
+       "□"
+      ]
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 06:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 F-5：○ → ☆ → ＋ → □ → ＝\n\n盤 B-6：☆ → ○ → × → ＋ → □"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/5 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P4/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S1/ヒント",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-2",
+   "revision": 4,
+   "remainingMs": 360000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/5 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 0",
+    "serverMs": 4500,
+    "seq": 5
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 0,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-7",
+      "order": [
+       "□",
+       "○",
+       "☆",
+       "×",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "D-3",
+      "order": [
+       "×",
+       "△",
+       "＋",
+       "＝",
+       "○"
+      ]
+     },
+     {
+      "panelId": "A-6",
+      "order": [
+       "×",
+       "＋",
+       "＝",
+       "△",
+       "◇"
+      ]
+     },
+     {
+      "panelId": "D-5",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-5",
+      "order": [
+       "×",
+       "□",
+       "○",
+       "＋",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-2",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "F-5",
+      "order": [
+       "○",
+       "☆",
+       "＋",
+       "□",
+       "＝"
+      ]
+     },
+     {
+      "panelId": "B-6",
+      "order": [
+       "☆",
+       "○",
+       "×",
+       "＋",
+       "□"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 06:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 F-7：□ → ○ → ☆ → × → ＋\n\n盤 D-3：× → △ → ＋ → ＝ → ○\n\nヒント: 正しい盤は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 0"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S1/ヒント最終ページ",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-2",
+   "revision": 4,
+   "remainingMs": 360000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 0,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 3,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/5 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "hint",
+    "text": "ヒント使用: 残り 0",
+    "serverMs": 4500,
+    "seq": 5
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 3,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-7",
+      "order": [
+       "□",
+       "○",
+       "☆",
+       "×",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "D-3",
+      "order": [
+       "×",
+       "△",
+       "＋",
+       "＝",
+       "○"
+      ]
+     },
+     {
+      "panelId": "A-6",
+      "order": [
+       "×",
+       "＋",
+       "＝",
+       "△",
+       "◇"
+      ]
+     },
+     {
+      "panelId": "D-5",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-5",
+      "order": [
+       "×",
+       "□",
+       "○",
+       "＋",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-2",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "F-5",
+      "order": [
+       "○",
+       "☆",
+       "＋",
+       "□",
+       "＝"
+      ]
+     },
+     {
+      "panelId": "B-6",
+      "order": [
+       "☆",
+       "○",
+       "×",
+       "＋",
+       "□"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 06:00"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 F-5：○ → ☆ → ＋ → □ → ＝\n\n盤 B-6：☆ → ○ → × → ＋ → □\n\nヒント: 正しい盤は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "ヒント使用: 残り 0"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P4/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S1/誤操作",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-2",
+   "revision": 5,
+   "remainingMs": 350000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 3,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/5 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: ☆ は 1 番目ではありません",
+    "serverMs": 4500,
+    "seq": 6
+   },
+   "result": null,
+   "serverMs": 4500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 3,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-7",
+      "order": [
+       "□",
+       "○",
+       "☆",
+       "×",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "D-3",
+      "order": [
+       "×",
+       "△",
+       "＋",
+       "＝",
+       "○"
+      ]
+     },
+     {
+      "panelId": "A-6",
+      "order": [
+       "×",
+       "＋",
+       "＝",
+       "△",
+       "◇"
+      ]
+     },
+     {
+      "panelId": "D-5",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-5",
+      "order": [
+       "×",
+       "□",
+       "○",
+       "＋",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-2",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "F-5",
+      "order": [
+       "○",
+       "☆",
+       "＋",
+       "□",
+       "＝"
+      ]
+     },
+     {
+      "panelId": "B-6",
+      "order": [
+       "☆",
+       "○",
+       "×",
+       "＋",
+       "□"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:50"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 F-5：○ → ☆ → ＋ → □ → ＝\n\n盤 B-6：☆ → ○ → × → ＋ → □\n\nヒント: 正しい盤は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "× 誤操作 −10秒: ☆ は 1 番目ではあ…"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P4/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S1/進み具合",
+  "public": {
+   "phase": "STAGE",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-2",
+   "revision": 5,
+   "remainingMs": 341000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 0,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 3,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "0/5 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: ☆ は 1 番目ではありません",
+    "serverMs": 4500,
+    "seq": 6
+   },
+   "result": null,
+   "serverMs": 13500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 3,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-7",
+      "order": [
+       "□",
+       "○",
+       "☆",
+       "×",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "D-3",
+      "order": [
+       "×",
+       "△",
+       "＋",
+       "＝",
+       "○"
+      ]
+     },
+     {
+      "panelId": "A-6",
+      "order": [
+       "×",
+       "＋",
+       "＝",
+       "△",
+       "◇"
+      ]
+     },
+     {
+      "panelId": "D-5",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-5",
+      "order": [
+       "×",
+       "□",
+       "○",
+       "＋",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-2",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "F-5",
+      "order": [
+       "○",
+       "☆",
+       "＋",
+       "□",
+       "＝"
+      ]
+     },
+     {
+      "panelId": "B-6",
+      "order": [
+       "☆",
+       "○",
+       "×",
+       "＋",
+       "□"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:41"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "盤 F-5：○ → ☆ → ＋ → □ → ＝\n\n盤 B-6：☆ → ○ → × → ＋ → □\n\nヒント: 正しい盤は 1 ページ目"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 0/5 接続"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P4/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S1/達成",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 1,
+   "stageCount": 3,
+   "kind": "wiring",
+   "puzzleId": "pz-hard-2",
+   "revision": 10,
+   "remainingMs": 341000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 3,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "wiring",
+    "text": "5/5 接続"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "STAGE 1 達成",
+    "serverMs": 13500,
+    "seq": 11
+   },
+   "result": null,
+   "serverMs": 13500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-2",
+   "stage": 1,
+   "kind": "wiring",
+   "hintPage": 3,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "wiring",
+    "entries": [
+     {
+      "panelId": "F-7",
+      "order": [
+       "□",
+       "○",
+       "☆",
+       "×",
+       "＋"
+      ]
+     },
+     {
+      "panelId": "D-3",
+      "order": [
+       "×",
+       "△",
+       "＋",
+       "＝",
+       "○"
+      ]
+     },
+     {
+      "panelId": "A-6",
+      "order": [
+       "×",
+       "＋",
+       "＝",
+       "△",
+       "◇"
+      ]
+     },
+     {
+      "panelId": "D-5",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "A-5",
+      "order": [
+       "×",
+       "□",
+       "○",
+       "＋",
+       "☆"
+      ]
+     },
+     {
+      "panelId": "E-2",
+      "order": [
+       "□",
+       "＋",
+       "☆",
+       "○",
+       "×"
+      ]
+     },
+     {
+      "panelId": "F-5",
+      "order": [
+       "○",
+       "☆",
+       "＋",
+       "□",
+       "＝"
+      ]
+     },
+     {
+      "panelId": "B-6",
+      "order": [
+       "☆",
+       "○",
+       "×",
+       "＋",
+       "□"
+      ]
+     }
+    ]
+   },
+   "hints": [
+    "正しい盤は 1 ページ目"
+   ]
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 1/3 配線"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:41"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "STAGE 1 達成\n\n次の区画へ"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ STAGE 1 達成"
+   }
+  ]
+ },
+ {
+  "name": "hard/S2/P1",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-hard-3",
+   "revision": 11,
+   "remainingMs": 337500,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 2/3 開始",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 0,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 6,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B5",
+     "C1",
+     "C2",
+     "C6",
+     "D5",
+     "D6",
+     "E2",
+     "E6",
+     "F2",
+     "F5"
+    ],
+    "start": "A5",
+    "exit": "F1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "　ＡＢＣＤＥＦ\n１×・×・・Ｇ\n２×××・××\n３・・・・・・\n４・・・・・・\n５Ｓ×・×・×\n６・・×××・"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S2/P2",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-hard-3",
+   "revision": 11,
+   "remainingMs": 337500,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 2/3 開始",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 6,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B5",
+     "C1",
+     "C2",
+     "C6",
+     "D5",
+     "D6",
+     "E2",
+     "E6",
+     "F2",
+     "F5"
+    ],
+    "start": "A5",
+    "exit": "F1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A5 ／ 出口 F1\n× 危険 13 区画\n相手の位置は分からない\n位置を聞いて誘導する"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S2/ヒント",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-hard-3",
+   "revision": 11,
+   "remainingMs": 337500,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 2/3 開始",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 0,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 6,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B5",
+     "C1",
+     "C2",
+     "C6",
+     "D5",
+     "D6",
+     "E2",
+     "E6",
+     "F2",
+     "F5"
+    ],
+    "start": "A5",
+    "exit": "F1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "　ＡＢＣＤＥＦ\n１×・×・・Ｇ\n２×××・××\n３・・・・・・\n４・・・・・・\n５Ｓ×・×・×\n６・・×××・"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S2/ヒント最終ページ",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-hard-3",
+   "revision": 11,
+   "remainingMs": 337500,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 2/3 開始",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 6,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B5",
+     "C1",
+     "C2",
+     "C6",
+     "D5",
+     "D6",
+     "E2",
+     "E6",
+     "F2",
+     "F5"
+    ],
+    "start": "A5",
+    "exit": "F1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A5 ／ 出口 F1\n× 危険 13 区画\n相手の位置は分からない\n位置を聞いて誘導する"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S2/誤操作",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-hard-3",
+   "revision": 11,
+   "remainingMs": 337500,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 2/3 開始",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 17000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 6,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B5",
+     "C1",
+     "C2",
+     "C6",
+     "D5",
+     "D6",
+     "E2",
+     "E6",
+     "F2",
+     "F5"
+    ],
+    "start": "A5",
+    "exit": "F1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:38"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A5 ／ 出口 F1\n× 危険 13 区画\n相手の位置は分からない\n位置を聞いて誘導する"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S2/進み具合",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-hard-3",
+   "revision": 11,
+   "remainingMs": 328500,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 2/3 開始",
+    "serverMs": 17000,
+    "seq": 12
+   },
+   "result": null,
+   "serverMs": 26000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 6,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B5",
+     "C1",
+     "C2",
+     "C6",
+     "D5",
+     "D6",
+     "E2",
+     "E6",
+     "F2",
+     "F5"
+    ],
+    "start": "A5",
+    "exit": "F1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:29"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A5 ／ 出口 F1\n× 危険 13 区画\n相手の位置は分からない\n位置を聞いて誘導する"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 移動 0 回"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S2/一時停止",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-hard-3",
+   "revision": 11,
+   "remainingMs": 328500,
+   "timeLimitMs": 360000,
+   "paused": true,
+   "pauseReason": "Decoderの接続が切れました",
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": false
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "paused",
+    "text": "一時停止: Decoderの接続が切れました",
+    "serverMs": 26000,
+    "seq": 13
+   },
+   "result": null,
+   "serverMs": 26000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 6,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B5",
+     "C1",
+     "C2",
+     "C6",
+     "D5",
+     "D6",
+     "E2",
+     "E6",
+     "F2",
+     "F5"
+    ],
+    "start": "A5",
+    "exit": "F1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "停止中"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A5 ／ 出口 F1\n× 危険 13 区画\n相手の位置は分からない\n位置を聞いて誘導する"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "一時停止: Decoderの接続が切れました"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S2/再開秒読み",
+  "public": {
+   "phase": "STAGE",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-hard-3",
+   "revision": 11,
+   "remainingMs": 328500,
+   "timeLimitMs": 360000,
+   "paused": true,
+   "pauseReason": null,
+   "resumeInMs": 3000,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "移動 0 回"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "3 秒後に再開します",
+    "serverMs": 26000,
+    "seq": 14
+   },
+   "result": null,
+   "serverMs": 26000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 6,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B5",
+     "C1",
+     "C2",
+     "C6",
+     "D5",
+     "D6",
+     "E2",
+     "E6",
+     "F2",
+     "F5"
+    ],
+    "start": "A5",
+    "exit": "F1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "停止中"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "開始 A5 ／ 出口 F1\n× 危険 13 区画\n相手の位置は分からない\n位置を聞いて誘導する"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "再開まで 3"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/2 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S2/達成",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 2,
+   "stageCount": 3,
+   "kind": "route",
+   "puzzleId": "pz-hard-3",
+   "revision": 20,
+   "remainingMs": 328500,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 1700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 2
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "route",
+    "text": "出口に到達"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "STAGE 2 達成",
+    "serverMs": 29000,
+    "seq": 24
+   },
+   "result": null,
+   "serverMs": 29000
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-3",
+   "stage": 2,
+   "kind": "route",
+   "hintPage": 1,
+   "pageCount": 2,
+   "privatePayload": {
+    "kind": "route",
+    "size": 6,
+    "hazards": [
+     "A1",
+     "A2",
+     "B2",
+     "B5",
+     "C1",
+     "C2",
+     "C6",
+     "D5",
+     "D6",
+     "E2",
+     "E6",
+     "F2",
+     "F5"
+    ],
+    "start": "A5",
+    "exit": "F1",
+    "revealedPosition": null
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 2/3 ルート"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:29"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "STAGE 2 達成\n\n次の区画へ"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ STAGE 2 達成"
+   }
+  ]
+ },
+ {
+  "name": "hard/S3/P1",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-hard-4",
+   "revision": 21,
+   "remainingMs": 325000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 1700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 25
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 0,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 5
+     },
+     {
+      "lamps": "●○○●",
+      "low": 67,
+      "high": 68
+     },
+     {
+      "lamps": "○●○●",
+      "low": 48,
+      "high": 49
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 43
+     },
+     {
+      "lamps": "●●○●",
+      "low": 56,
+      "high": 57
+     },
+     {
+      "lamps": "●●○○",
+      "low": 38,
+      "high": 39
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 72
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 6
+     },
+     {
+      "lamps": "○○●●",
+      "low": 70,
+      "high": 71
+     },
+     {
+      "lamps": "○●○○",
+      "low": 63,
+      "high": 64
+     },
+     {
+      "lamps": "○○●○",
+      "low": 25,
+      "high": 26
+     },
+     {
+      "lamps": "●●●●",
+      "low": 90,
+      "high": 91
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "○●●○：4〜5\n●○○●：67〜68\n○●○●：48〜49"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S3/P2",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-hard-4",
+   "revision": 21,
+   "remainingMs": 325000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 1700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 1,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 25
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 1,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 5
+     },
+     {
+      "lamps": "●○○●",
+      "low": 67,
+      "high": 68
+     },
+     {
+      "lamps": "○●○●",
+      "low": 48,
+      "high": 49
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 43
+     },
+     {
+      "lamps": "●●○●",
+      "low": 56,
+      "high": 57
+     },
+     {
+      "lamps": "●●○○",
+      "low": 38,
+      "high": 39
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 72
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 6
+     },
+     {
+      "lamps": "○○●●",
+      "low": 70,
+      "high": 71
+     },
+     {
+      "lamps": "○●○○",
+      "low": 63,
+      "high": 64
+     },
+     {
+      "lamps": "○○●○",
+      "low": 25,
+      "high": 26
+     },
+     {
+      "lamps": "●●●●",
+      "low": 90,
+      "high": 91
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●○○○：42〜43\n●●○●：56〜57\n●●○○：38〜39"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P2/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S3/P3",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-hard-4",
+   "revision": 21,
+   "remainingMs": 325000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 1700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 2,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 25
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 2,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 5
+     },
+     {
+      "lamps": "●○○●",
+      "low": 67,
+      "high": 68
+     },
+     {
+      "lamps": "○●○●",
+      "low": 48,
+      "high": 49
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 43
+     },
+     {
+      "lamps": "●●○●",
+      "low": 56,
+      "high": 57
+     },
+     {
+      "lamps": "●●○○",
+      "low": 38,
+      "high": 39
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 72
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 6
+     },
+     {
+      "lamps": "○○●●",
+      "low": 70,
+      "high": 71
+     },
+     {
+      "lamps": "○●○○",
+      "low": 63,
+      "high": 64
+     },
+     {
+      "lamps": "○○●○",
+      "low": 25,
+      "high": 26
+     },
+     {
+      "lamps": "●●●●",
+      "low": 90,
+      "high": 91
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "●●●○：71〜72\n●○●●：5〜6\n○○●●：70〜71"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P3/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S3/P4",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-hard-4",
+   "revision": 21,
+   "remainingMs": 325000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 1700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 3,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 25
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 3,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 5
+     },
+     {
+      "lamps": "●○○●",
+      "low": 67,
+      "high": 68
+     },
+     {
+      "lamps": "○●○●",
+      "low": 48,
+      "high": 49
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 43
+     },
+     {
+      "lamps": "●●○●",
+      "low": 56,
+      "high": 57
+     },
+     {
+      "lamps": "●●○○",
+      "low": 38,
+      "high": 39
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 72
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 6
+     },
+     {
+      "lamps": "○○●●",
+      "low": 70,
+      "high": 71
+     },
+     {
+      "lamps": "○●○○",
+      "low": 63,
+      "high": 64
+     },
+     {
+      "lamps": "○○●○",
+      "low": 25,
+      "high": 26
+     },
+     {
+      "lamps": "●●●●",
+      "low": 90,
+      "high": 91
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "○●○○：63〜64\n○○●○：25〜26\n●●●●：90〜91"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P4/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S3/ヒント",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-hard-4",
+   "revision": 21,
+   "remainingMs": 325000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 1700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 0,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 25
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 0,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 5
+     },
+     {
+      "lamps": "●○○●",
+      "low": 67,
+      "high": 68
+     },
+     {
+      "lamps": "○●○●",
+      "low": 48,
+      "high": 49
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 43
+     },
+     {
+      "lamps": "●●○●",
+      "low": 56,
+      "high": 57
+     },
+     {
+      "lamps": "●●○○",
+      "low": 38,
+      "high": 39
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 72
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 6
+     },
+     {
+      "lamps": "○○●●",
+      "low": 70,
+      "high": 71
+     },
+     {
+      "lamps": "○●○○",
+      "low": 63,
+      "high": 64
+     },
+     {
+      "lamps": "○○●○",
+      "low": 25,
+      "high": 26
+     },
+     {
+      "lamps": "●●●●",
+      "low": 90,
+      "high": 91
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "○●●○：4〜5\n●○○●：67〜68\n○●○●：48〜49"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P1/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S3/ヒント最終ページ",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-hard-4",
+   "revision": 21,
+   "remainingMs": 325000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 1700,
+   "mistakes": 1,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 3,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "info",
+    "text": "STAGE 3/3 開始",
+    "serverMs": 32500,
+    "seq": 25
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 3,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 5
+     },
+     {
+      "lamps": "●○○●",
+      "low": 67,
+      "high": 68
+     },
+     {
+      "lamps": "○●○●",
+      "low": 48,
+      "high": 49
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 43
+     },
+     {
+      "lamps": "●●○●",
+      "low": 56,
+      "high": 57
+     },
+     {
+      "lamps": "●●○○",
+      "low": 38,
+      "high": 39
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 72
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 6
+     },
+     {
+      "lamps": "○○●●",
+      "low": 70,
+      "high": 71
+     },
+     {
+      "lamps": "○●○○",
+      "low": 63,
+      "high": 64
+     },
+     {
+      "lamps": "○○●○",
+      "low": 25,
+      "high": 26
+     },
+     {
+      "lamps": "●●●●",
+      "low": 90,
+      "high": 91
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:25"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "○●○○：63〜64\n○○●○：25〜26\n●●●●：90〜91"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P4/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S3/誤操作",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-hard-4",
+   "revision": 22,
+   "remainingMs": 315000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 1600,
+   "mistakes": 2,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 3,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: 50 では受信できません",
+    "serverMs": 32500,
+    "seq": 26
+   },
+   "result": null,
+   "serverMs": 32500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 3,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 5
+     },
+     {
+      "lamps": "●○○●",
+      "low": 67,
+      "high": 68
+     },
+     {
+      "lamps": "○●○●",
+      "low": 48,
+      "high": 49
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 43
+     },
+     {
+      "lamps": "●●○●",
+      "low": 56,
+      "high": 57
+     },
+     {
+      "lamps": "●●○○",
+      "low": 38,
+      "high": 39
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 72
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 6
+     },
+     {
+      "lamps": "○○●●",
+      "low": 70,
+      "high": 71
+     },
+     {
+      "lamps": "○●○○",
+      "low": 63,
+      "high": 64
+     },
+     {
+      "lamps": "○○●○",
+      "low": 25,
+      "high": 26
+     },
+     {
+      "lamps": "●●●●",
+      "low": 90,
+      "high": 91
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:15"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "○●○○：63〜64\n○○●○：25〜26\n●●●●：90〜91"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "× 誤操作 −10秒: 50 では受信できません"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P4/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S3/進み具合",
+  "public": {
+   "phase": "STAGE",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-hard-4",
+   "revision": 22,
+   "remainingMs": 306000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 1600,
+   "mistakes": 2,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 3,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "未固定"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "mistake",
+    "text": "誤操作 −10秒: 50 では受信できません",
+    "serverMs": 32500,
+    "seq": 26
+   },
+   "result": null,
+   "serverMs": 41500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 3,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 5
+     },
+     {
+      "lamps": "●○○●",
+      "low": 67,
+      "high": 68
+     },
+     {
+      "lamps": "○●○●",
+      "low": 48,
+      "high": 49
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 43
+     },
+     {
+      "lamps": "●●○●",
+      "low": 56,
+      "high": 57
+     },
+     {
+      "lamps": "●●○○",
+      "low": 38,
+      "high": 39
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 72
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 6
+     },
+     {
+      "lamps": "○○●●",
+      "low": 70,
+      "high": 71
+     },
+     {
+      "lamps": "○●○○",
+      "low": 63,
+      "high": 64
+     },
+     {
+      "lamps": "○○●○",
+      "low": 25,
+      "high": 26
+     },
+     {
+      "lamps": "●●●●",
+      "low": 90,
+      "high": 91
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:06"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "○●○○：63〜64\n○○●○：25〜26\n●●●●：90〜91"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "相手: 未固定"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "P4/4 タップ:次 2回:前 長押し:合図"
+   }
+  ]
+ },
+ {
+  "name": "hard/S3/達成",
+  "public": {
+   "phase": "STAGE_CLEAR",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": "frequency",
+   "puzzleId": "pz-hard-4",
+   "revision": 24,
+   "remainingMs": 306000,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 2600,
+   "mistakes": 2,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": {
+    "page": 3,
+    "pageCount": 4
+   },
+   "publicObjects": null,
+   "progress": {
+    "kind": "frequency",
+    "text": "固定済み"
+   },
+   "mark": null,
+   "lastEvent": {
+    "kind": "stage_clear",
+    "text": "STAGE 3 達成",
+    "serverMs": 41500,
+    "seq": 27
+   },
+   "result": null,
+   "serverMs": 41500
+  },
+  "secret": {
+   "role": "decoder",
+   "puzzleId": "pz-hard-4",
+   "stage": 3,
+   "kind": "frequency",
+   "hintPage": 3,
+   "pageCount": 4,
+   "privatePayload": {
+    "kind": "frequency",
+    "entries": [
+     {
+      "lamps": "○●●○",
+      "low": 4,
+      "high": 5
+     },
+     {
+      "lamps": "●○○●",
+      "low": 67,
+      "high": 68
+     },
+     {
+      "lamps": "○●○●",
+      "low": 48,
+      "high": 49
+     },
+     {
+      "lamps": "●○○○",
+      "low": 42,
+      "high": 43
+     },
+     {
+      "lamps": "●●○●",
+      "low": 56,
+      "high": 57
+     },
+     {
+      "lamps": "●●○○",
+      "low": 38,
+      "high": 39
+     },
+     {
+      "lamps": "●●●○",
+      "low": 71,
+      "high": 72
+     },
+     {
+      "lamps": "●○●●",
+      "low": 5,
+      "high": 6
+     },
+     {
+      "lamps": "○○●●",
+      "low": 70,
+      "high": 71
+     },
+     {
+      "lamps": "○●○○",
+      "low": 63,
+      "high": 64
+     },
+     {
+      "lamps": "○○●○",
+      "low": 25,
+      "high": 26
+     },
+     {
+      "lamps": "●●●●",
+      "low": 90,
+      "high": 91
+     }
+    ]
+   },
+   "hints": []
+  },
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "STAGE 3/3 周波数"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "残 05:06"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "STAGE 3 達成\n\n次の区画へ"
+   },
+   {
+    "id": 3,
+    "x": 16,
+    "y": 278,
+    "width": 544,
+    "height": 32,
+    "text": "○ STAGE 3 達成"
+   }
+  ]
+ },
+ {
+  "name": "hard/結果",
+  "public": {
+   "phase": "RESULT",
+   "stage": 3,
+   "stageCount": 3,
+   "kind": null,
+   "puzzleId": null,
+   "revision": 25,
+   "remainingMs": 302500,
+   "timeLimitMs": 360000,
+   "paused": false,
+   "pauseReason": null,
+   "resumeInMs": null,
+   "difficulty": "hard",
+   "tutorial": true,
+   "score": 5620,
+   "mistakes": 2,
+   "hintsUsed": 1,
+   "hintsLeft": 0,
+   "roles": {
+    "operator": true,
+    "decoder": true
+   },
+   "decoderPage": null,
+   "publicObjects": null,
+   "progress": null,
+   "mark": null,
+   "lastEvent": {
+    "kind": "escaped",
+    "text": "脱出成功",
+    "serverMs": 45000,
+    "seq": 28
+   },
+   "result": {
+    "outcome": "escaped",
+    "stagesCleared": 3,
+    "remainingMs": 302500,
+    "mistakes": 2,
+    "hintsUsed": 1,
+    "score": 5620,
+    "rank": "A",
+    "seed": 777,
+    "difficulty": "hard",
+    "durationMs": 44000
+   },
+   "serverMs": 45000
+  },
+  "secret": null,
+  "expected": [
+   {
+    "id": 0,
+    "x": 16,
+    "y": 16,
+    "width": 368,
+    "height": 32,
+    "text": "結果: 脱出成功"
+   },
+   {
+    "id": 1,
+    "x": 392,
+    "y": 16,
+    "width": 168,
+    "height": 32,
+    "text": "RANK A"
+   },
+   {
+    "id": 2,
+    "x": 16,
+    "y": 52,
+    "width": 544,
+    "height": 224,
+    "text": "スコア 5620\n達成 3/3\n残り 05:03\n誤操作 2　ヒント 1"
+   },
+   {
+    "id": 4,
+    "x": 16,
+    "y": 312,
+    "width": 544,
+    "height": 32,
+    "text": "再挑戦は PC で選びます"
+   }
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+{
+  "name": "@sabera-hmi/hidden-world-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hidden World の PC 側（ゲーム進行の権威サーバーと Operator 画面）。",
+  "scripts": {
+    "dev": "concurrently -k -n server,web \"tsx watch server/main.ts --dev\" \"vite\"",
+    "start": "vite build && tsx server/main.ts",
+    "solo": "vite build && tsx server/main.ts --solo",
+    "build": "vite build",
+    "test": "vite build --logLevel error && vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@sabera-hmi/communication": "0.1.0",
+    "@sabera-hmi/hud-preview": "0.1.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "@types/ws": "8.18.2",
+    "concurrently": "10.1.0",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "ws": "8.23.2"
+  }
+}

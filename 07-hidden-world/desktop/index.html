@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Hidden World — Operator</title>
+  </head>
+  <body>
+    <div id="scene" class="scene" aria-hidden="true"></div>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+
+    <header class="hud-top">
+      <div class="brand">
+        <span class="brand-mark">HIDDEN WORLD</span>
+        <span class="brand-sub">探索担当 OPERATOR</span>
+      </div>
+      <div class="stage-pips" id="stage-pips" aria-label="ステージ"></div>
+      <div class="timer" id="timer" role="timer" aria-live="off">--:--</div>
+      <div class="stats">
+        <span class="stat"><span class="label">SCORE</span><span id="score" class="mono">0</span></span>
+        <span class="stat"><span class="label">誤操作</span><span id="mistakes" class="mono">0</span></span>
+        <span class="stat"><span class="label">ヒント残</span><span id="hints" class="mono">-</span></span>
+      </div>
+      <div class="roles">
+        <span id="role-operator" class="chip" data-tone="muted">Operator</span>
+        <span id="role-decoder" class="chip" data-tone="muted">Decoder</span>
+        <button id="settings-btn" class="icon-btn" aria-label="設定" title="設定（音量）">⚙</button>
+      </div>
+    </header>
+
+    <div id="event" class="event" role="status" aria-live="polite"></div>
+    <div id="mark" class="mark" role="status" aria-live="assertive" hidden></div>
+    <div id="decoder-page" class="decoder-page mono" hidden></div>
+
+    <!-- 操作盤（ステージごとに中身を差し替える） -->
+    <section id="console" class="console" aria-label="操作盤" hidden>
+      <div class="console-head">
+        <h2 id="console-title">操作盤</h2>
+        <p id="console-help" class="muted"></p>
+      </div>
+      <div id="console-body" class="console-body"></div>
+    </section>
+
+    <!-- ロビー -->
+    <section id="lobby" class="overlay" hidden>
+      <div class="card lobby-card">
+        <div class="lobby-title">
+          <h1>HIDDEN WORLD</h1>
+          <p class="tagline">故障した宇宙研究施設から、2 人で脱出せよ。</p>
+        </div>
+        <div class="lobby-grid">
+          <div class="how">
+            <h3>遊び方</h3>
+            <ol>
+              <li><b>Operator（この画面）</b>は施設の装置を操作できる。でも、正しい手順は分からない。</li>
+              <li><b>Decoder（グラス）</b>だけが暗号・安全な通路・周波数表を見られる。でも、装置は触れない。</li>
+              <li>見えているものを<b>声で伝え合い</b>、3 つの装置を制限時間内に突破する。誤操作は残り時間 −10 秒。</li>
+            </ol>
+            <p class="muted small">Decoder の画面はこの PC には映りません。観客にもこの画面を見せて大丈夫です。</p>
+          </div>
+          <div class="setup">
+            <h3>準備</h3>
+            <div class="pair">
+              <div class="label">Decoder のペアリングコード</div>
+              <div id="pair-code" class="pair-code mono">------</div>
+              <div id="pair-ttl" class="muted small mono"></div>
+            </div>
+            <div id="decoder-wait" class="decoder-wait">Decoder の接続を待っています…</div>
+            <fieldset class="seg" id="difficulty">
+              <legend class="label">難易度</legend>
+              <label><input type="radio" name="difficulty" value="easy" /> やさしい <span class="muted small">10 分</span></label>
+              <label><input type="radio" name="difficulty" value="normal" /> ふつう <span class="muted small">8 分</span></label>
+              <label><input type="radio" name="difficulty" value="hard" /> むずかしい <span class="muted small">6 分</span></label>
+            </fieldset>
+            <label class="check"><input type="checkbox" id="tutorial" /> チュートリアルから始める</label>
+            <details class="seed">
+              <summary class="muted small">問題番号（seed）を指定する</summary>
+              <input id="seed" class="mono" inputmode="numeric" placeholder="空欄でランダム" maxlength="10" />
+            </details>
+            <button id="start" class="primary big" disabled>開始</button>
+            <div id="lobby-notice" class="muted small" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結果 -->
+    <section id="result" class="overlay" hidden>
+      <div class="card result-card">
+        <div id="result-outcome" class="result-outcome">脱出成功</div>
+        <div class="rank-wrap"><span class="label">RANK</span><span id="result-rank" class="rank">S</span></div>
+        <dl class="result-grid">
+          <dt>スコア</dt><dd id="result-score" class="mono">0</dd>
+          <dt>突破</dt><dd id="result-stages" class="mono">0/3</dd>
+          <dt>残り時間</dt><dd id="result-remaining" class="mono">00:00</dd>
+          <dt>誤操作</dt><dd id="result-mistakes" class="mono">0</dd>
+          <dt>ヒント</dt><dd id="result-hints" class="mono">0</dd>
+          <dt>プレイ時間</dt><dd id="result-duration" class="mono">00:00</dd>
+          <dt>問題番号</dt><dd id="result-seed" class="mono">-</dd>
+        </dl>
+        <div class="result-actions">
+          <button id="retry" class="primary">同じ問題で再挑戦</button>
+          <button id="new-game">新しい問題</button>
+          <button id="to-lobby" class="ghost">ロビーへ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 一時停止 -->
+    <section id="paused" class="overlay soft" hidden>
+      <div class="card pause-card" role="alert">
+        <div class="pause-title">一時停止</div>
+        <div id="pause-reason" class="muted"></div>
+        <div id="pause-count" class="pause-count mono"></div>
+      </div>
+    </section>
+
+    <!-- 設定 -->
+    <dialog id="settings" class="settings">
+      <form method="dialog">
+        <h3>設定</h3>
+        <label class="row">効果音の音量 <input type="range" id="volume" min="0" max="100" step="5" /></label>
+        <label class="check"><input type="checkbox" id="mute" /> 消音</label>
+        <label class="check"><input type="checkbox" id="reduce-motion" /> 画面の揺れ・点滅を減らす</label>
+        <div class="row-actions">
+          <button id="abort" type="button" class="danger">プレイを中断</button>
+          <button value="close" class="primary">閉じる</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 認証なし -->
+    <section id="unauth" class="overlay" hidden>
+      <div class="card">
+        <h2>Operator 画面のトークンがありません</h2>
+        <p>サーバー起動時にターミナルへ表示された「Operator 画面」の URL（<code>#token=</code> 付き）を開いてください。</p>
+        <p id="unauth-reason" class="muted"></p>
+      </div>
+    </section>
+
+    <footer class="foot muted small">
+      <span id="bridge-state">未接続</span>
+      <span>キー: 1〜5 端子 / 矢印・WASD 移動 / ←→ 周波数（Shift で ±10）/ Enter 固定</span>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

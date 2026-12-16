@@ -6,7 +6,8 @@
   "workspaces": [
     "shared/communication/ts",
     "shared/sabera-simulator/web",
-    "01-machine-link/desktop"
+    "01-machine-link/desktop",
+    "07-hidden-world/desktop"
   ],
   "scripts": {
     "test": "npm run test --workspaces --if-present",
