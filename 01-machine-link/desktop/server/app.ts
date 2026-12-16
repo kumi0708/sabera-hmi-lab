@@ -59,6 +59,7 @@ export class MachineLinkServer {
   private lastConsoleSnap = 0;
   private lastOperatorSnap = 0;
   private lastOperatorRev = "";
+  private lastPairingPush = -Infinity;
   private queue: Promise<void> = Promise.resolve();
   private hudMirror: JsonObject | null = null;
 
@@ -72,8 +73,10 @@ export class MachineLinkServer {
       pairingRoles: [ROLE_OPERATOR],
       consoleRoles: [ROLE_CONSOLE],
       exclusiveRoles: [ROLE_OPERATOR],
-      heartbeatMs: opts.heartbeatMs ?? 100,
-      staleMs: opts.watchdogMs ?? 500,
+      // 監視画面（ブラウザ）は背景タブでタイマーが間引かれるため緩く、操作端末だけをウォッチドッグ周期で見る。
+      heartbeatMs: 1000,
+      staleMs: 5000,
+      roleTiming: { [ROLE_OPERATOR]: { heartbeatMs: opts.heartbeatMs ?? 100, staleMs: opts.watchdogMs ?? 500 } },
       clock: this.clock,
       ...(opts.staticDir ? { staticDir: opts.staticDir } : {}),
       ...(opts.log ? { log: opts.log } : {}),
@@ -123,6 +126,12 @@ export class MachineLinkServer {
   }
 
   private broadcastIfDue(now: number): void {
+    if (now - this.lastPairingPush >= 1000) {
+      // ペアリングコードは認証済みの監視画面にだけ見せる。
+      this.lastPairingPush = now;
+      const pairing = this.bridge.pairingCode;
+      this.bridge.broadcast("machine.pairing", (c) => (c.role === ROLE_CONSOLE ? pairing : null));
+    }
     if (now - this.lastConsoleSnap >= 50) {
       this.lastConsoleSnap = now;
       const snap = this.cell.snapshot(now);
@@ -143,6 +152,7 @@ export class MachineLinkServer {
     if (c.role === ROLE_CONSOLE) {
       this.bridge.send(c, "machine.timeline", { events: this.cell.timelineSince(0).slice(-300) });
       if (this.hudMirror) this.bridge.send(c, "hud.mirror", this.hudMirror);
+      this.bridge.send(c, "machine.pairing", this.bridge.pairingCode);
     }
     this.bridge.send(c, "machine.state", this.cell.snapshot(this.clock()));
   }

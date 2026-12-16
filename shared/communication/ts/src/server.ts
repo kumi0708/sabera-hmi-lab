@@ -31,6 +31,11 @@ export interface BridgeServerOptions {
   exclusiveRoles?: string[];
   heartbeatMs?: number;
   staleMs?: number;
+  /**
+   * 役割ごとの心拍・途絶判定（例: 操作端末だけ 100ms/500ms のウォッチドッグにし、
+   * 背景タブでタイマーが間引かれるブラウザの監視画面は緩くする）。未指定の役割は heartbeatMs / staleMs。
+   */
+  roleTiming?: Record<string, { heartbeatMs: number; staleMs: number }>;
   pairingTtlMs?: number;
   /** ビルド済みブラウザ UI の配信元（任意）。 */
   staticDir?: string;
@@ -89,7 +94,7 @@ const MIME: Record<string, string> = {
 
 export class BridgeServer {
   readonly consoleToken = randomBytes(32).toString("hex");
-  private readonly opts: Required<Omit<BridgeServerOptions, "staticDir" | "exclusiveRoles">> & Pick<BridgeServerOptions, "staticDir" | "exclusiveRoles">;
+  private readonly opts: Required<Omit<BridgeServerOptions, "staticDir" | "exclusiveRoles" | "roleTiming">> & Pick<BridgeServerOptions, "staticDir" | "exclusiveRoles" | "roleTiming">;
   private http?: Server;
   private wss?: WebSocketServer;
   private readonly conns = new Map<string, Conn>();
@@ -152,7 +157,8 @@ export class BridgeServer {
       this.http!.once("error", ng);
       this.http!.listen(this.opts.port, this.opts.host, () => ok());
     });
-    this.timer = setInterval(() => this.sweep(), Math.max(20, Math.min(this.opts.heartbeatMs, this.opts.staleMs / 4)));
+    const minStale = Math.min(this.opts.staleMs, ...Object.values(this.opts.roleTiming ?? {}).map((t) => t.staleMs));
+    this.timer = setInterval(() => this.sweep(), Math.max(20, Math.min(this.opts.heartbeatMs, minStale / 4)));
   }
 
   async stop(): Promise<void> {
@@ -289,8 +295,8 @@ export class BridgeServer {
       token,
       role: conn.role,
       serverName: this.opts.serverName,
-      heartbeatMs: this.opts.heartbeatMs,
-      staleMs: this.opts.staleMs,
+      heartbeatMs: this.timingOf(conn.role).heartbeatMs,
+      staleMs: this.timingOf(conn.role).staleMs,
     });
     this.opts.log(`[bridge] Ready ${conn.role} "${conn.clientName}" ${conn.sessionId}`);
     this.handlers.onReady?.(conn);
@@ -318,10 +324,16 @@ export class BridgeServer {
     conn.ws.send(encodeEnvelope(env));
   }
 
+  private timingOf(role: string): { heartbeatMs: number; staleMs: number } {
+    return this.opts.roleTiming?.[role] ?? { heartbeatMs: this.opts.heartbeatMs, staleMs: this.opts.staleMs };
+  }
+
   private sweep(): void {
     const now = this.opts.clock();
     for (const c of [...this.conns.values()]) {
-      if (now - c.lastRecvAtMs > this.opts.staleMs) this.drop(c, c.ready ? "stale" : "closed");
+      // hello 前の接続は既定の staleMs で打ち切る。
+      const limit = c.ready ? this.timingOf(c.role).staleMs : this.opts.staleMs;
+      if (now - c.lastRecvAtMs > limit) this.drop(c, c.ready ? "stale" : "closed");
     }
   }
 

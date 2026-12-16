@@ -113,6 +113,10 @@ describe("MachineLinkServer（実ソケット結合）", () => {
     const conState = await con.waitFor((e) => e.type === "machine.state");
     expect(Array.isArray(conState.payload.items)).toBe(true);
     expect(op.latestState()!.payload.items).toBeUndefined();
+    // ペアリングコードは監視画面にだけ届く
+    const pairing = await con.waitFor((e) => e.type === "machine.pairing");
+    expect(String(pairing.payload.code)).toMatch(/^\d{6}$/);
+    expect(op.inbox.some((e) => e.type === "machine.pairing")).toBe(false);
   });
 
   it("同じ commandId の再送は再実行せず前回の結果を返す", async () => {
@@ -193,5 +197,14 @@ describe("MachineLinkServer（実ソケット結合）", () => {
     expect(server.bridge.clients("operator")).toHaveLength(1);
     // 操作権が移っても運転は引き継がない（新しい端末はアームからやり直す）。
     expect(server.cell.equipment.get("conveyor")!.mode).toBe("STOPPED");
+  });
+
+  it("監視画面は操作端末より緩い途絶判定で、心拍が 1 秒間隔でも切られない", async () => {
+    const { con, op } = await setup();
+    const hello = con.inbox.find((e) => e.type === "hello")!;
+    expect(hello.payload.staleMs).toBe(5000);
+    expect(op.inbox.find((e) => e.type === "hello")!.payload.staleMs).toBe(500);
+    await new Promise((r) => setTimeout(r, 900));
+    expect(con.closed).toBe(false);
   });
 });
