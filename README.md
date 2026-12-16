@@ -20,7 +20,7 @@ SABERAスマートグラス、リアルタイムグラフィックス、セン�
 | 04 | [Agent Commander](04-agent-commander/README.md) | 複数のAIエージェントへの指示と、進行状況の把握を行うコマンドセンター。 |
 | 05 | [Projection Director](05-projection-director/README.md) | 映像投影の構成や演出を、現場で確認しながら操作するディレクションツール。 |
 | 06 | [Urban Explorer](06-urban-explorer/README.md) | 街歩きに情報を重ね、都市の探索を広げるアプリ。 |
-| 07 | [Hidden World](07-hidden-world/README.md) | 現実の風景に隠された世界を発見していく体験型作品。 |
+| 07 | [Hidden World](07-hidden-world/README.md) | グラスの装着者だけが秘密を見られる、2 人用の非対称協力脱出ゲーム。 |
 | 08 | [VJ Conductor](08-vj-conductor/README.md) | 身体の動きや操作で、リアルタイム映像を指揮するVJ作品。 |
 | 09 | [Signal Vision](09-signal-vision/README.md) | 目に見えない信号やデータを可視化する作品。 |
 | 10 | [Sensor Fusion Lab](10-sensor-fusion-lab/README.md) | 複数のセンサー情報を統合し、その結果を観察、比較する実験環境。 |
@@ -70,7 +70,7 @@ These summaries are provisional and will be updated once the specification is fi
 | 04 | [Agent Commander](04-agent-commander/README.md) | A command center for directing multiple AI agents and tracking their progress. |
 | 05 | [Projection Director](05-projection-director/README.md) | A direction tool for composing and controlling projected visuals on site. |
 | 06 | [Urban Explorer](06-urban-explorer/README.md) | An app that enriches city exploration with contextual information. |
-| 07 | [Hidden World](07-hidden-world/README.md) | An experiential work about discovering a world hidden within real surroundings. |
+| 07 | [Hidden World](07-hidden-world/README.md) | A two-player asymmetric co-op escape game in which only the glasses wearer can see the secrets. |
 | 08 | [VJ Conductor](08-vj-conductor/README.md) | A VJ work for conducting real-time visuals through movement and control input. |
 | 09 | [Signal Vision](09-signal-vision/README.md) | A work that visualizes otherwise invisible signals and data. |
 | 10 | [Sensor Fusion Lab](10-sensor-fusion-lab/README.md) | An experimental environment for fusing multiple sensor inputs and comparing the results. |

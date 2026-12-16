@@ -4,7 +4,7 @@
 
 ## 現在のフェーズ
 
-**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link のPC側（権威サーバーと3D監視画面）を実装し、Android操作端末アプリの debug APK をビルドしました。端末と実機での確認は未実施です。
+**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link と 07 Hidden World のPC側とAndroidアプリ（debug APK）を作りました。端末と実機での確認は未実施です。次は MASTER_SPEC の優先順に 05 Projection Director です。
 
 ## 状態の定義
 
@@ -37,7 +37,7 @@
 | 04 | [Agent Commander](04-agent-commander/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 05 | [Projection Director](05-projection-director/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 06 | [Urban Explorer](06-urban-explorer/README.md) | 未着手 | 未 | 正式仕様待ち |
-| 07 | [Hidden World](07-hidden-world/README.md) | 未着手 | 未 | 正式仕様待ち |
+| 07 | [Hidden World](07-hidden-world/README.md) | 開発中 | 未 | PC側（権威サーバー・Operator画面・開発用Decoder画面）とAndroid Decoderアプリを実装。PC側テスト30件、Android単体テスト18件・lint 0件、PCサーバーとの結合で練習→3ステージ→脱出（Linux）。端末での動作確認と実機確認は未実施（[テスト結果](07-hidden-world/docs/TEST_REPORT.md)） |
 | 08 | [VJ Conductor](08-vj-conductor/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 09 | [Signal Vision](09-signal-vision/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 10 | [Sensor Fusion Lab](10-sensor-fusion-lab/README.md) | 未着手 | 未 | 正式仕様待ち |
@@ -61,3 +61,4 @@
 | 2026-12-16 | Machine Link の Android 操作端末アプリを作成。ドメイン層・制御・PCサーバーとの結合をJVMでテスト |
 | 2026-12-16 | Machine Link の Android アプリを Linux でビルド（assembleDebug・testDebugUnitTest・lintDebug 通過） |
 | 2026-12-16 | Android 端末への配置ツール（tools/android の doctor / deploy）を追加。クラウド環境に Android SDK のセットアップを保存 |
+| 2026-12-16 | Hidden World を実装（PC: 問題生成・権威サーバー・Three.js の Operator 画面・開発用 Decoder 画面、Android: Decoder アプリ）。HUD を TS と Kotlin の共通フィクスチャで照合 |
