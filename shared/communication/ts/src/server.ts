@@ -55,6 +55,11 @@ export interface BridgeHandlers {
   onGone?: (c: BridgeClient, reason: ClientGoneReason) => void;
   /** hello / heartbeat 以外のメッセージ。 */
   onMessage?: (c: BridgeClient, e: Envelope) => void;
+  /**
+   * 確立済み接続の全受信（心拍を含む）の直前に呼ぶ。false を返すと受信しなかったことにする
+   * （通信断の注入用。心拍に応答せず、stale 判定も進む）。
+   */
+  onInbound?: (c: BridgeClient, e: Envelope) => boolean;
 }
 
 interface Conn extends BridgeClient {
@@ -216,6 +221,7 @@ export class BridgeServer {
     if (!conn.dedup.firstTime(e.id)) return;
     if (e.seq <= conn.lastSeq) return;
     conn.lastSeq = e.seq;
+    if (conn.ready && this.handlers.onInbound && !this.handlers.onInbound(conn, e)) return;
     conn.lastRecvAtMs = this.opts.clock();
 
     if (!conn.ready) {

@@ -1,0 +1,28 @@
+{
+  "name": "@sabera-hmi/machine-link-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Machine Link の PC 側（仮想生産セルの権威サーバーと 3D 監視画面）。",
+  "scripts": {
+    "dev": "concurrently -k -n server,web \"tsx watch server/main.ts --dev\" \"vite\"",
+    "start": "vite build && tsx server/main.ts",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@sabera-hmi/communication": "0.1.0",
+    "@sabera-hmi/hud-preview": "0.1.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "concurrently": "10.1.0",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
