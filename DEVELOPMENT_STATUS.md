@@ -4,7 +4,7 @@
 
 ## 現在のフェーズ
 
-**フェーズ0: リポジトリの準備** — アプリ本体の実装、SDKの導入、開発環境の構築は未着手です。
+**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link のPC側（権威サーバーと3D監視画面）を実装しました。Android操作端末アプリと実機での確認は未実施です。
 
 ## 状態の定義
 
@@ -23,15 +23,15 @@
 - [x] 各アプリのREADMEの作成（概要は仮）
 - [x] AGENTS.md、CLAUDE.mdの作成
 - [x] 開発進捗管理ファイルの作成
-- [ ] 正式なMASTER_SPEC.mdの配置
-- [ ] 正式仕様に基づく各READMEの更新
-- [ ] 開発環境の構築とSDKの導入
+- [x] 正式なMASTER_SPEC.mdの配置（版2.0、設計仕様）
+- [ ] 正式仕様に基づく各READMEの更新（各アプリの `SPEC.md` は作成済み）
+- [x] 開発環境の構築とSDKの導入（SABERA SDK 1.2.1、Windows開発機）
 
 ## アプリ
 
 | No. | アプリ | 状態 | 実機確認 | 備考 |
 | --- | --- | --- | --- | --- |
-| 01 | [Machine Link](01-machine-link/README.md) | 未着手 | 未 | 正式仕様待ち |
+| 01 | [Machine Link](01-machine-link/README.md) | 開発中 | 未 | PC側（サーバー・3D監視画面・異常注入・タイムライン）実装済み。疑似操作端末とブラウザで動作確認。Android操作端末アプリは未実装 |
 | 02 | [Gesture Studio](02-gesture-studio/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 03 | [Twin Operator](03-twin-operator/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 04 | [Agent Commander](04-agent-commander/README.md) | 未着手 | 未 | 正式仕様待ち |
@@ -46,14 +46,15 @@
 
 | モジュール | 状態 | 備考 |
 | --- | --- | --- |
-| `shared/sabera-core` | 未着手 | 正式仕様待ち |
-| `shared/sabera-simulator` | 未着手 | 正式仕様待ち |
-| `shared/sensor-fusion` | 未着手 | 正式仕様待ち |
-| `shared/communication` | 未着手 | 正式仕様待ち |
-| `shared/design-system` | 未着手 | 正式仕様待ち |
+| `shared/sabera-core` | 開発中 | 単体テスト合格（開発機）。実機未確認 |
+| `shared/sabera-simulator` | 開発中 | Kotlin版（SimGlassTransport）とWeb版HUDプレビュー。Web版のテスト合格 |
+| `shared/sensor-fusion` | 開発中 | 単体テスト合格（開発機）。実機のIMUでは未確認 |
+| `shared/communication` | 開発中 | Kotlin版とTypeScript版。TypeScript版のテスト合格 |
+| `shared/design-system` | 開発中 | Composeのテーマと基本コンポーネント |
 
 ## 更新履歴
 
 | 日付 | 内容 |
 | --- | --- |
 | 2026-12-16 | フォルダ構成と初期文書を作成 |
+| 2026-12-16 | 共通基盤5モジュールと Machine Link のPC側を実装。監視画面のレイアウトを1366×768〜1920×1080で確認 |

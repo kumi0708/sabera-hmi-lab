@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Machine Link — 仮想生産セル</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">MACHINE LINK</span>
+        <span class="brand-sub">仮想生産セル（PC が唯一の権威）</span>
+      </div>
+      <div class="top-status">
+        <span id="bridge-state" class="chip" data-tone="muted">未接続</span>
+        <span id="operator-state" class="chip" data-tone="muted">操作端末なし</span>
+        <span id="perf" class="perf mono">—</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage">
+        <div id="view" class="view"></div>
+        <div id="labels" class="labels"></div>
+        <div class="legend">
+          <span data-mode="IDLE">IDLE</span><span data-mode="ARMED">ARMED</span><span data-mode="RUNNING">RUNNING</span><span data-mode="STOPPED">STOPPED</span><span data-mode="FAULT">FAULT</span>
+        </div>
+        <div class="stats mono" id="stats">合格 0 / 不合格 0</div>
+        <div id="unauth" class="overlay" hidden>
+          <div class="overlay-card">
+            <h2 id="unauth-title">監視画面のトークンがありません</h2>
+            <p>サーバー起動時にターミナルへ表示された「監視画面」の URL（<code>#token=</code> 付き）を開いてください。</p>
+            <p id="unauth-reason" class="muted"></p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card">
+          <h3>操作端末</h3>
+          <div class="pair">
+            <div>
+              <div class="label">ペアリングコード</div>
+              <div id="pair-code" class="pair-code mono">------</div>
+            </div>
+            <div class="pair-ttl mono" id="pair-ttl">—</div>
+          </div>
+          <div class="label">最後の受信からの経過（ウォッチドッグ <span id="wd-ms" class="mono">500</span> ms）</div>
+          <div class="meter"><div id="silence-bar" class="meter-bar"></div><div class="meter-mark"></div></div>
+          <div id="silence-text" class="mono small">—</div>
+        </section>
+
+        <section class="card">
+          <h3>設備</h3>
+          <div id="equipment" class="equipment"></div>
+        </section>
+
+        <section class="card">
+          <h3>異常注入</h3>
+          <div id="fault-panel" class="fault-panel"></div>
+          <div class="row">
+            <span class="label">通信断</span>
+            <button class="btn" data-blackout="1000">1 秒</button>
+            <button class="btn" data-blackout="3000">3 秒</button>
+            <span id="blackout-state" class="small mono"></span>
+          </div>
+          <div class="row">
+            <label class="label" for="delay">処理遅延</label>
+            <select id="delay">
+              <option value="0">なし</option>
+              <option value="200">200 ms</option>
+              <option value="800">800 ms</option>
+              <option value="2000">2000 ms</option>
+            </select>
+          </div>
+          <button id="all-stop" class="btn btn-stop">全設備を停止（PC）</button>
+          <p class="small muted">PC からは停止方向の操作だけができます。開始は操作端末の明示確認からのみ。</p>
+        </section>
+
+      </aside>
+
+      <div class="bottom">
+        <section class="timeline card">
+        <div class="timeline-head">
+          <h3>制御タイムライン</h3>
+          <select id="tl-filter">
+            <option value="all">すべて</option>
+            <option value="cmd">命令（要求/受理/実行/拒否）</option>
+            <option value="fault">異常・ウォッチドッグ・接続</option>
+          </select>
+          <span id="tl-count" class="small mono muted"></span>
+          <button id="tl-csv" class="btn">CSV を保存</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>seq</th><th>時刻 s</th><th>種別</th><th>設備</th><th>commandId</th><th>内容</th></tr></thead>
+            <tbody id="tl-body"></tbody>
+          </table>
+        </div>
+      </section>
+        <section class="card hud-card">
+          <h3>グラス表示ミラー</h3>
+          <canvas id="hud" width="576" height="360" class="hud" aria-label="グラスに送られた HUD の再現"></canvas>
+          <p id="hud-note" class="hud-note small muted">操作端末からの HUD はまだ届いていません。</p>
+        </section>
+      </div>
+    </main>
+    <footer class="foot">これは安全認証された非常停止ではありません。PC 上の仮想設備だけを操作します。</footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
