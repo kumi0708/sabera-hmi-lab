@@ -88,12 +88,15 @@ if (-not $sdk) {
 
 # --- 端末 ---
 $adb = $null
-try { $adb = Find-Adb } catch { }
+$adbError = ''
+try { $adb = Find-Adb } catch { $adbError = $_.Exception.Message }
 if ($adb) {
     $devices = @()
-    try { $devices = @(Get-AdbDevices $adb) } catch { }
+    try { $devices = @(Get-AdbDevices $adb) } catch { $adbError = $_.Exception.Message }
     $ready = @($devices | Where-Object state -eq 'device')
-    if ($ready.Count -gt 0) {
+    if ($adbError) {
+        Report $false '端末' "adb devices が失敗しました（$adbError）" 'adb kill-server を実行してから再実行してください'
+    } elseif ($ready.Count -gt 0) {
         Report $true '端末' (($ready | ForEach-Object serial) -join ', ') ''
     } elseif ($devices.Count -gt 0) {
         Report $false '端末' "$($devices[0].serial)（$($devices[0].state)）" (Get-StateHint $devices[0])
@@ -101,7 +104,7 @@ if ($adb) {
         Report $false '端末' 'つながっていません' 'USB でつなぎ「USB デバッグ」を有効にする。ワイヤレスは tools/android/README.md を参照'
     }
 } else {
-    Report $false '端末' 'adb がないため確認できません' 'SDK の platform-tools を入れてください'
+    Report $false '端末' "確認できません（$adbError）" 'SDK の platform-tools を入れてください'
 }
 
 # --- Node.js（PC 側サーバーを使うアプリ向け） ---
@@ -113,6 +116,22 @@ if ($node) {
     Report ($nmajor -ge 22) 'Node.js' $nv 'Node.js 22 以上が必要です。winget install OpenJS.NodeJS.LTS'
 } else {
     Report $false 'Node.js' '見つかりません（PC 側サーバーを使うアプリで必要）' 'winget install OpenJS.NodeJS.LTS'
+}
+
+# --- Windows のパス長 ---
+# ビルド出力はリポジトリ直下から最大約 210 文字になる。Windows の既定上限は 260 文字なので、
+# 長いパスが無効なら、リポジトリの場所は 45 文字以内にしておく
+if ($script:OnWindows) {
+    $root = Resolve-RepoRoot $PSScriptRoot
+    $longPaths = $false
+    try {
+        $fs = Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name LongPathsEnabled -ErrorAction Stop
+        $longPaths = ($fs.LongPathsEnabled -eq 1)
+    } catch {
+        $longPaths = $false  # 値が無い = 既定の無効
+    }
+    Report (Test-RepoPathLength $root.Length $longPaths) 'パスの長さ' "$root（$($root.Length) 文字、長いパス: $longPaths）" `
+        'C:\dev\sabera-hmi-lab のような短い場所にクローンし直すか、管理者の PowerShell で長いパスを有効にする: New-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force'
 }
 
 # --- 配置できるアプリ ---

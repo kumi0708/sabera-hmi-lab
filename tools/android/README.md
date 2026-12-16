@@ -18,7 +18,7 @@
 
    `-Fix` には Android Studio の SDK Manager → SDK Tools の「Android SDK Command-line Tools (latest)」が必要です。
 
-3. このリポジトリをクローンし、作業ブランチに切り替える（例: `git switch main-cvuy1n`）。
+3. このリポジトリを `C:\dev\sabera-hmi-lab` のような短い場所にクローンし、作業ブランチに切り替える（例: `git switch main-cvuy1n`）。ビルド出力はリポジトリ直下から最大約 210 文字になり、Windows の既定のパス上限（260 文字）に近いためです。`doctor.cmd` が場所の長さと「長いパス」の設定を確認します。
 
 ### 最初に 1 回だけ（スマホ）
 
@@ -66,7 +66,7 @@ reversePorts=8701
 
 - `.cmd` は PowerShell の実行ポリシーに関係なく `.ps1` を実行するためのものです。`.ps1` は Windows PowerShell 5.1 が日本語を正しく読めるよう BOM 付き UTF-8 で保存しています。
 - `JAVA_HOME` / `ANDROID_HOME` が未設定でも、Android Studio の既定の場所（同梱 JDK、`%LOCALAPPDATA%\Android\Sdk`）を探して使います。
-- 確認状況: スクリプトは Linux 上の PowerShell 7 で、実際の Android SDK と、端末の代わりに応答する偽の `adb` で確認しました。Windows PowerShell 5.1 と実際の端末へのインストールは未確認です。
+- 確認状況: スクリプトは Linux 上の PowerShell 7 で、実際の Android SDK と、端末の代わりに応答する偽の `adb` で確認しました。PSScriptAnalyzer 1.25.0 の互換性ルール（Windows PowerShell 5.1 の構文・コマンド・型）で違反 0 件です。Windows 上での実行と実際の端末へのインストールは未確認です。
 
 ## English
 
@@ -84,7 +84,7 @@ Builds an app, installs it on a connected Android phone and launches it with one
 
    `-Fix` needs "Android SDK Command-line Tools (latest)" from Android Studio's SDK Manager → SDK Tools.
 
-3. Clone this repository and switch to the working branch (for example `git switch main-cvuy1n`).
+3. Clone this repository to a short location such as `C:\dev\sabera-hmi-lab` and switch to the working branch (for example `git switch main-cvuy1n`). Build outputs reach about 210 characters below the repository root, close to Windows' default 260-character path limit. `doctor.cmd` checks the location's length and the long-paths setting.
 
 ### One-time setup (phone)
 
@@ -132,4 +132,4 @@ reversePorts=8701
 
 - The `.cmd` files run the `.ps1` scripts regardless of the PowerShell execution policy. The `.ps1` files are saved as UTF-8 with BOM so Windows PowerShell 5.1 reads the Japanese text correctly.
 - If `JAVA_HOME` / `ANDROID_HOME` are unset, the tools look in Android Studio's default locations (bundled JDK, `%LOCALAPPDATA%\Android\Sdk`).
-- Verification: the scripts were checked with PowerShell 7 on Linux against the real Android SDK and a fake `adb` that stands in for a phone. Windows PowerShell 5.1 and installing on a real phone have not been verified yet.
+- Verification: the scripts were checked with PowerShell 7 on Linux against the real Android SDK and a fake `adb` that stands in for a phone. PSScriptAnalyzer 1.25.0's compatibility rules (Windows PowerShell 5.1 syntax, commands and types) report no violations. Running on Windows and installing on a real phone have not been verified yet.

@@ -27,6 +27,11 @@ function Invoke-Capture {
     return [pscustomobject]@{ text = $text.Trim(); code = $LASTEXITCODE }
 }
 
+# リポジトリの場所の長さが Windows のパス上限に収まるか（長いパスが有効なら常に可）
+function Test-RepoPathLength([int]$RootLength, [bool]$LongPathsEnabled) {
+    return ($LongPathsEnabled -or $RootLength -le 45)
+}
+
 function Resolve-RepoRoot([string]$ScriptDir) {
     return (Split-Path (Split-Path $ScriptDir -Parent) -Parent)
 }
