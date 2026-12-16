@@ -1,0 +1,19 @@
+{
+  "name": "sabera-hmi-lab",
+  "private": true,
+  "description": "SABERA HMI LAB の PC 側（Node / ブラウザ）ワークスペース。Android 側は各アプリの android/ で Gradle を使う。",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "shared/communication/ts",
+    "shared/sabera-simulator/web",
+    "01-machine-link/desktop"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

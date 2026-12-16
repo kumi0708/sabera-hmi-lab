@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "dev.saberahmilab.simulator"
-    compileSdk = libs.versions.compile.sdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compile.sdk.get().toInt()) { minorApiLevel = libs.versions.compile.minor.api.get().toInt() }
+    }
     defaultConfig {
         minSdk = libs.versions.min.sdk.get().toInt()
         consumerProguardFiles("consumer-rules.pro")
@@ -33,6 +35,7 @@ dependencies {
     api(project(":design-system"))
     api(project(":sensor-fusion"))
 
+    testImplementation(libs.serialization.json)
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.coroutines.test)

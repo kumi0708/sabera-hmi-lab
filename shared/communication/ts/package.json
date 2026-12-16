@@ -1,0 +1,26 @@
+{
+  "name": "@sabera-hmi/communication",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PC 連携プロトコル v1 の TypeScript 実装（サーバー・ブラウザクライアント・OSC）。",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./browser": "./src/browser-client.ts",
+    "./osc": "./src/osc.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/ws": "8.18.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

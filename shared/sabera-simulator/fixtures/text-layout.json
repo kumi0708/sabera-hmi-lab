@@ -1,0 +1,12 @@
+{
+  "_comment": "HUD テキスト折り返しの契約。Kotlin（HudTextLayout）と TypeScript（hud-preview）が同じ結果を返すこと。profile はテスト用の値。",
+  "profile": {"lineHeightPx": 30, "wideAdvancePx": 20, "narrowAdvancePx": 10},
+  "cases": [
+    {"text": "あいうえおかきくけこ", "width": 100, "height": 60, "lines": ["あいうえお", "かきくけこ"], "overflow": false},
+    {"text": "RUN SPEED ABCDEFGHIJKL", "width": 100, "height": 120, "lines": ["RUN SPEED", "ABCDEFGHIJ", "KL"], "overflow": false},
+    {"text": "1\n2\n3", "width": 100, "height": 70, "lines": ["1", "2", "3"], "overflow": true},
+    {"text": "速度 75% RUN", "width": 100, "height": 60, "lines": ["速度 75%", "RUN"], "overflow": false},
+    {"text": "", "width": 100, "height": 30, "lines": [""], "overflow": false},
+    {"text": "ｱｲｳ半角カナ", "width": 60, "height": 90, "lines": ["ｱｲｳ半", "角カナ"], "overflow": false}
+  ]
+}

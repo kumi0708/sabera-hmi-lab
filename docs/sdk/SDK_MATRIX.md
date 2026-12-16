@@ -11,7 +11,7 @@
 | Gradle | 9.8.0 | 公式サンプル `samples/kmp/gradle/wrapper/gradle-wrapper.properties` |
 | Android Gradle Plugin | 9.4.0 | 公式サンプル `samples/kmp/build.gradle.kts` |
 | Kotlin | 2.4.20 | 同上 |
-| compileSdk | 37 | SDK 1.2.1 の要件（Getting Started、サンプル README） |
+| compileSdk | **37.1**（`release(37) { minorApiLevel = 1 }`） | SDK 1.2.1 の要件は 37 以上（Getting Started）。Compose BOM 2026.12.00 が 37.1 以上を要求するため 37.1 を採用。Platform 37.1 は AGP が自動導入した（2026-12-16） |
 | minSdk | 31 | SDK AAR の `AndroidManifest.xml`（`uses-sdk minSdkVersion=31`）と公式サンプルで確認 |
 | targetSdk | 36 | 公式サンプルの値 |
 | Java ターゲット | 17 | 公式サンプル |

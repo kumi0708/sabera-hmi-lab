@@ -1,0 +1,10 @@
+{
+  "name": "@sabera-hmi/hud-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ブラウザ用 576x360 HUD プレビュー（Kotlin の HudTextLayout と同じ折り返し規則）。",
+  "exports": { ".": "./src/hud.ts" },
+  "scripts": { "test": "vitest run", "typecheck": "tsc -p tsconfig.json" },
+  "devDependencies": { "@types/node": "26.6.12", "typescript": "7.0.2", "vitest": "5.1.2" }
+}

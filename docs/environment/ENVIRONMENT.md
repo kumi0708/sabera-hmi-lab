@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | JDK | Oracle JDK 21.0.1（`C:\Program Files\Java\jdk-21`） | `JAVA_HOME` は未設定。ビルド時に指定する（下記） |
 | Android SDK | `%LOCALAPPDATA%\Android\Sdk` | `ANDROID_HOME` は未設定。各アプリの `local.properties` で指定 |
-| SDK Platform | android-33〜36、**android-37.0** | SDK 1.2.1 が要求する compileSdk 37 を満たす |
+| SDK Platform | android-33〜36、android-37.0、**android-37.1** | 37.1 は Compose BOM 2026.12 の要件。初回ビルド時に AGP が自動導入（既存のライセンス同意ファイルを使用） |
 | Build Tools | 33.0.1 / 34.0.0 / 36.0.0 | AGP 9.4.0 が必要な版は自動取得 |
 | Platform Tools | adb 34.0.5 | |
 | Emulator | インストール済み、WHPX 利用可 | システムイメージは android-34 google_apis x86_64 のみ |
