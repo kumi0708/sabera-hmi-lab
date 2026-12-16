@@ -4,7 +4,7 @@
 
 ## 現在のフェーズ
 
-**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link のPC側（権威サーバーと3D監視画面）を実装し、Android操作端末アプリのコードを作成しました。APKのビルドと実機での確認は未実施です。
+**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link のPC側（権威サーバーと3D監視画面）を実装し、Android操作端末アプリの debug APK をビルドしました。端末と実機での確認は未実施です。
 
 ## 状態の定義
 
@@ -31,7 +31,7 @@
 
 | No. | アプリ | 状態 | 実機確認 | 備考 |
 | --- | --- | --- | --- | --- |
-| 01 | [Machine Link](01-machine-link/README.md) | 開発中 | 未 | PC側実装済み。Android操作端末アプリのコードを作成し、ドメイン層と制御はJVMでテスト済み（PCサーバーとの結合で20回操作の不一致0）。APKのビルドと端末・実機での確認は未実施（[テスト結果](01-machine-link/docs/TEST_REPORT.md)） |
+| 01 | [Machine Link](01-machine-link/README.md) | 開発中 | 未 | PC側実装済み。Android操作端末アプリは debug APK のビルド・単体テスト33件・lint 0件まで通過（Linux）。PCサーバーとの結合で20回操作の不一致0。端末での動作確認と実機確認は未実施（[テスト結果](01-machine-link/docs/TEST_REPORT.md)） |
 | 02 | [Gesture Studio](02-gesture-studio/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 03 | [Twin Operator](03-twin-operator/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 04 | [Agent Commander](04-agent-commander/README.md) | 未着手 | 未 | 正式仕様待ち |
@@ -59,3 +59,4 @@
 | 2026-12-16 | フォルダ構成と初期文書を作成 |
 | 2026-12-16 | 共通基盤5モジュールと Machine Link のPC側を実装。監視画面のレイアウトを1366×768〜1920×1080で確認 |
 | 2026-12-16 | Machine Link の Android 操作端末アプリを作成。ドメイン層・制御・PCサーバーとの結合をJVMでテスト |
+| 2026-12-16 | Machine Link の Android アプリを Linux でビルド（assembleDebug・testDebugUnitTest・lintDebug 通過） |

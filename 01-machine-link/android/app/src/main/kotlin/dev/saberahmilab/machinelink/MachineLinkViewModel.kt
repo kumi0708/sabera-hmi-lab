@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.os.SystemClock
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.saberahmilab.comm.BridgeClient
@@ -37,7 +38,7 @@ class MachineLinkViewModel(app: Application) : AndroidViewModel(app) {
     private val tokenStore = object : TokenStore {
         override fun load(): String? = prefs.getString(KEY_TOKEN, null)
         override fun save(token: String?) {
-            prefs.edit().apply { if (token == null) remove(KEY_TOKEN) else putString(KEY_TOKEN, token) }.apply()
+            prefs.edit { if (token == null) remove(KEY_TOKEN) else putString(KEY_TOKEN, token) }
         }
     }
 
@@ -91,7 +92,7 @@ class MachineLinkViewModel(app: Application) : AndroidViewModel(app) {
 
     fun connectPc(port: Int, pairingCode: String?) {
         _port.value = port
-        prefs.edit().putInt(KEY_PORT, port).apply()
+        prefs.edit { putInt(KEY_PORT, port) }
         pcRequested = true
         controller.connectPc(port, pairingCode?.filter(Char::isDigit)?.takeIf { it.isNotEmpty() })
     }
@@ -167,7 +168,6 @@ class MachineLinkViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         controller.shutdown("アプリの終了")
-        super.onCleared()
     }
 
     private companion object {

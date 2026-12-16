@@ -6,7 +6,7 @@
 
 装着型の双方向機械 HMI。PC 上の仮想生産セル（搬送コンベア・回転台・検査ゲート）を、SABERA グラスとスマホから監視・操作します。手元の画面を見ずに対象と状態を確かめ、「要求した操作」と「実際に実行された結果」が一致したかをグラスで確認できることを目指します。仕様は [SPEC.md](SPEC.md)。
 
-> **状態: 開発中** — PC 側は実装済み。Android 操作端末アプリはコードを書き終え、ドメイン層は JVM でテスト済みですが、**APK のビルド・実機（SABERA）での確認はまだです**。詳細は [docs/TEST_REPORT.md](docs/TEST_REPORT.md)。
+> **状態: 開発中** — PC 側は実装済み。Android 操作端末アプリは debug APK のビルド・単体テスト・lint まで通っています（Linux で確認）。**端末へのインストールと実機（SABERA）での確認はまだです**。詳細は [docs/TEST_REPORT.md](docs/TEST_REPORT.md)。
 
 ### 構成
 
@@ -89,7 +89,7 @@ $env:ML_IT_PORT = "8701"; $env:ML_IT_CODE = "123456"
 
 A wearable, two-way machine HMI. You monitor and operate a virtual production cell on the PC (conveyor, turntable, inspection gate) from SABERA glasses and a phone. The goal is to confirm the target and its state without looking at a handheld screen, and to see on the glasses whether the requested operation matches what was actually executed. See [SPEC.md](SPEC.md) (Japanese).
 
-> **Status: In development** — The PC side is implemented. The Android operator app is written and its domain layer is tested on the JVM, but **the APK has not been built yet and nothing has been verified on real SABERA hardware**. See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+> **Status: In development** — The PC side is implemented. The Android operator app builds as a debug APK and passes its unit tests and lint (verified on Linux), but **it has not been installed on a phone or verified on real SABERA hardware yet**. See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ### Structure
 
