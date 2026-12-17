@@ -1,0 +1,105 @@
+{
+  "state": {
+    "revision": 8,
+    "outputWidth": 1280,
+    "outputHeight": 720,
+    "corners": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1253,
+        "y": 16
+      },
+      {
+        "x": 1280,
+        "y": 720
+      },
+      {
+        "x": 0,
+        "y": 720
+      }
+    ],
+    "cornersNorm": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.97890625,
+        "y": 0.022222222222222223
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 1
+      }
+    ],
+    "matrix": [
+      1.0011541193181819,
+      0,
+      0,
+      0.022727272727272728,
+      0.9784268465909091,
+      0,
+      0.02272727272727276,
+      -0.021573153409090932,
+      1
+    ],
+    "selectedCorner": 1,
+    "stepMode": "fine",
+    "stepPx": 1,
+    "coarsePx": 5,
+    "finePx": 1,
+    "mode": "EDIT",
+    "locked": false,
+    "blackout": false,
+    "scene": "physics",
+    "params": {
+      "particles": 600,
+      "gravity": 9.8,
+      "hue": 190,
+      "brightness": 0.35
+    },
+    "canUndo": false,
+    "canRedo": false,
+    "history": [],
+    "historySize": 0,
+    "presets": [
+      {
+        "id": "id-1",
+        "name": "正面",
+        "width": 1920,
+        "height": 1080,
+        "scene": "physics",
+        "savedAt": "2026-12-16T00:00:00.000Z"
+      },
+      {
+        "id": "id-2",
+        "name": "720p",
+        "width": 1280,
+        "height": 720,
+        "scene": "physics",
+        "savedAt": "2026-12-16T00:00:00.000Z"
+      }
+    ],
+    "directorConnected": false,
+    "projectorViewport": null,
+    "lastReject": {
+      "reason": "OUT_OF_RANGE",
+      "text": "値が範囲外です",
+      "source": "console"
+    }
+  },
+  "reject": {
+    "commandId": "h",
+    "accepted": false,
+    "reason": "OUT_OF_RANGE",
+    "reasonText": "値が範囲外です",
+    "revision": 8
+  }
+}

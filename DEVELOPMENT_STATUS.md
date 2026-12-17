@@ -4,7 +4,7 @@
 
 ## 現在のフェーズ
 
-**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link と 07 Hidden World のPC側とAndroidアプリ（debug APK）を作りました。端末と実機での確認は未実施です。次は MASTER_SPEC の優先順に 05 Projection Director です。
+**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link・07 Hidden World・05 Projection Director のPC側とAndroidアプリ（debug APK）を作りました。端末・実機・プロジェクターでの確認は未実施です。次は MASTER_SPEC の優先順に 02 です。
 
 ## 状態の定義
 
@@ -35,7 +35,7 @@
 | 02 | [Gesture Studio](02-gesture-studio/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 03 | [Twin Operator](03-twin-operator/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 04 | [Agent Commander](04-agent-commander/README.md) | 未着手 | 未 | 正式仕様待ち |
-| 05 | [Projection Director](05-projection-director/README.md) | 未着手 | 未 | 正式仕様待ち |
+| 05 | [Projection Director](05-projection-director/README.md) | 開発中 | 未 | PC側（権威サーバー・射影変換・投影ウィンドウ・操作パネル）とAndroid調整アプリを実装。PC側テスト25件、Android単体テスト20件・lint 0件、PCサーバーとの結合で10回の調整とundo/redo再現・誤解像度プリセット拒否・切断中の不適用を確認（Linux）。端末・実機・プロジェクターでの確認は未実施（[テスト結果](05-projection-director/docs/TEST_REPORT.md)） |
 | 06 | [Urban Explorer](06-urban-explorer/README.md) | 未着手 | 未 | 正式仕様待ち |
 | 07 | [Hidden World](07-hidden-world/README.md) | 開発中 | 未 | PC側（権威サーバー・Operator画面・開発用Decoder画面）とAndroid Decoderアプリを実装。PC側テスト30件、Android単体テスト18件・lint 0件、PCサーバーとの結合で練習→3ステージ→脱出（Linux）。端末での動作確認と実機確認は未実施（[テスト結果](07-hidden-world/docs/TEST_REPORT.md)） |
 | 08 | [VJ Conductor](08-vj-conductor/README.md) | 未着手 | 未 | 正式仕様待ち |
@@ -62,3 +62,4 @@
 | 2026-12-16 | Machine Link の Android アプリを Linux でビルド（assembleDebug・testDebugUnitTest・lintDebug 通過） |
 | 2026-12-16 | Android 端末への配置ツール（tools/android の doctor / deploy）を追加。クラウド環境に Android SDK のセットアップを保存 |
 | 2026-12-16 | Hidden World を実装（PC: 問題生成・権威サーバー・Three.js の Operator 画面・開発用 Decoder 画面、Android: Decoder アプリ）。HUD を TS と Kotlin の共通フィクスチャで照合 |
+| 2026-12-17 | Projection Director を実装（PC: コーナーピンの射影変換と形状検証・権威サーバー・Three.js の投影ウィンドウ・操作パネル、Android: グラスの略図 HUD と頭の向きによる調整を持つ調整アプリ）。デモ手順を追加 |

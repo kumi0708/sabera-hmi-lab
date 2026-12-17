@@ -18,7 +18,7 @@ SABERAスマートグラス、リアルタイムグラフィックス、セン�
 | 02 | [Gesture Studio](02-gesture-studio/README.md) | ジェスチャー操作を作成、調整、検証するためのスタジオ。 |
 | 03 | [Twin Operator](03-twin-operator/README.md) | デジタルツインを通じて、対象の監視と操作を行うオペレーター向けHMI。 |
 | 04 | [Agent Commander](04-agent-commander/README.md) | 複数のAIエージェントへの指示と、進行状況の把握を行うコマンドセンター。 |
-| 05 | [Projection Director](05-projection-director/README.md) | 映像投影の構成や演出を、現場で確認しながら操作するディレクションツール。 |
+| 05 | [Projection Director](05-projection-director/README.md) | グラスを掛けたまま、プロジェクターの四隅（コーナーピン）を現場で合わせ込む投影調整ツール。 |
 | 06 | [Urban Explorer](06-urban-explorer/README.md) | 街歩きに情報を重ね、都市の探索を広げるアプリ。 |
 | 07 | [Hidden World](07-hidden-world/README.md) | グラスの装着者だけが秘密を見られる、2 人用の非対称協力脱出ゲーム。 |
 | 08 | [VJ Conductor](08-vj-conductor/README.md) | 身体の動きや操作で、リアルタイム映像を指揮するVJ作品。 |
@@ -68,7 +68,7 @@ These summaries are provisional and will be updated once the specification is fi
 | 02 | [Gesture Studio](02-gesture-studio/README.md) | A studio for creating, tuning, and testing gesture-based interactions. |
 | 03 | [Twin Operator](03-twin-operator/README.md) | An operator HMI for monitoring and controlling systems through their digital twins. |
 | 04 | [Agent Commander](04-agent-commander/README.md) | A command center for directing multiple AI agents and tracking their progress. |
-| 05 | [Projection Director](05-projection-director/README.md) | A direction tool for composing and controlling projected visuals on site. |
+| 05 | [Projection Director](05-projection-director/README.md) | A projection calibration tool for aligning a projector's four corners (corner-pin) on site while wearing the glasses. |
 | 06 | [Urban Explorer](06-urban-explorer/README.md) | An app that enriches city exploration with contextual information. |
 | 07 | [Hidden World](07-hidden-world/README.md) | A two-player asymmetric co-op escape game in which only the glasses wearer can see the secrets. |
 | 08 | [VJ Conductor](08-vj-conductor/README.md) | A VJ work for conducting real-time visuals through movement and control input. |

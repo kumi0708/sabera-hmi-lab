@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 起動直後の背景を Compose のテーマ（暗色）と合わせる -->
+    <style name="Theme.ProjectionDirector" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF0E1013</item>
+        <item name="android:statusBarColor">#FF0E1013</item>
+        <item name="android:navigationBarColor">#FF0E1013</item>
+    </style>
+</resources>
