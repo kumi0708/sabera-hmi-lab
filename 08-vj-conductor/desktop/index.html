@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VJ Conductor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; color: #fff; font-family: 'Courier New', monospace; overflow: hidden; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #ui { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    button { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 0.8rem; letter-spacing: 1px; }
+    button:hover { background: rgba(255,255,255,0.2); }
+    button.active { border-color: #ff88ff; color: #ff88ff; }
+    #status { position: fixed; top: 10px; right: 10px; font-size: 0.65rem; color: #666; }
+    #status.connected { color: #44ff88; }
+  </style>
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <div id="status">接続中...</div>
+  <div id="ui">
+    <button data-effect="none">NONE</button>
+    <button data-effect="strobe">STROBE</button>
+    <button data-effect="zoom">ZOOM</button>
+    <button data-effect="kaleidoscope">KALEIDOSCOPE</button>
+    <button data-effect="glitch">GLITCH</button>
+    <button data-effect="wave">WAVE</button>
+  </div>
+  <script type="module" src="/src/stage.ts"></script>
+</body>
+</html>

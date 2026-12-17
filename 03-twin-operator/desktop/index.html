@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twin Operator 3D View</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; overflow: hidden; }
+    canvas { width: 100vw; height: 100vh; display: block; }
+    #ui { position: fixed; top: 10px; left: 10px; color: #aaccff; font-family: 'Courier New', monospace; font-size: 0.75rem; }
+    #status { color: #666; }
+    #status.connected { color: #44ff88; }
+    #legend { margin-top: 8px; display: flex; flex-direction: column; gap: 2px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div id="status">接続中...</div>
+    <div id="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#4488ff"></span>Robot</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#44ff88"></span>Conveyor</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#ffaa44"></span>Sensor</div>
+    </div>
+  </div>
+  <script type="module" src="/src/twin-view.ts"></script>
+</body>
+</html>

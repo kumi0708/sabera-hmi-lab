@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Explorer POI Console</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060b0f; color: #d0e8ff; font-family: 'Courier New', monospace; padding: 16px; }
+    h1 { color: #44aaff; margin-bottom: 8px; font-size: 1.1rem; letter-spacing: 2px; }
+    #status { color: #666; font-size: 0.75rem; margin-bottom: 16px; }
+    #status.connected { color: #44ff88; }
+    #poi-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+    .poi-card { background: #0a1520; border: 1px solid #1a3040; border-radius: 4px; padding: 10px; }
+    .poi-name { color: #66ccff; font-size: 0.85rem; }
+    .poi-cat { font-size: 0.65rem; color: #448899; padding: 1px 5px; border: 1px solid #224455; border-radius: 3px; display: inline-block; margin: 3px 0; }
+    .poi-desc { font-size: 0.72rem; color: #aaaacc; }
+    .poi-coord { font-size: 0.65rem; color: #446688; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Urban Explorer POI Console</h1>
+  <div id="status">接続中...</div>
+  <div id="poi-list"></div>
+  <script type="module" src="/src/console.ts"></script>
+</body>
+</html>

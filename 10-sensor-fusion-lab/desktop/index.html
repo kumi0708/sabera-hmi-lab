@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sensor Fusion Lab Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060810; color: #c0d8ff; font-family: 'Courier New', monospace; padding: 16px; }
+    h1 { color: #66aaff; font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 8px; }
+    #status { color: #666; font-size: 0.75rem; margin-bottom: 16px; }
+    #status.connected { color: #44ff88; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .card { background: #0a0e18; border: 1px solid #1a2240; border-radius: 4px; padding: 10px; }
+    .card-title { color: #8899cc; font-size: 0.7rem; letter-spacing: 1px; margin-bottom: 6px; }
+    .value { font-size: 1.4rem; color: #aaccff; }
+    .unit { font-size: 0.65rem; color: #557799; }
+    canvas { width: 100%; height: 60px; display: block; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Sensor Fusion Lab Dashboard</h1>
+  <div id="status">接続中...</div>
+  <div class="grid" id="cards"></div>
+  <script type="module" src="/src/dashboard.ts"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Commander Monitor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a0f; color: #e0e0ff; font-family: 'Courier New', monospace; padding: 16px; }
+    h1 { color: #7799ff; margin-bottom: 12px; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; }
+    #status { color: #666; font-size: 0.75rem; margin-bottom: 16px; }
+    #status.connected { color: #44ff88; }
+    .section { margin-bottom: 20px; }
+    .section h2 { font-size: 0.8rem; color: #9999cc; letter-spacing: 1px; border-bottom: 1px solid #222; padding-bottom: 4px; margin-bottom: 8px; }
+    .session-card { background: #111128; border: 1px solid #222244; border-radius: 4px; padding: 10px; margin-bottom: 6px; }
+    .session-name { color: #99ccff; font-size: 0.85rem; }
+    .session-task { color: #cccccc; font-size: 0.75rem; margin: 2px 0; }
+    .progress-bar { background: #222; height: 6px; border-radius: 3px; margin: 4px 0; }
+    .progress-fill { height: 100%; border-radius: 3px; background: #4477ff; transition: width 0.3s; }
+    .phase { font-size: 0.65rem; color: #888; }
+    .review-card { background: #1a0a0a; border: 1px solid #442222; border-radius: 4px; padding: 10px; margin-bottom: 6px; }
+    .review-risk { font-size: 0.7rem; padding: 2px 6px; border-radius: 3px; }
+    .risk-low { background: #114411; color: #44ff88; }
+    .risk-medium { background: #332200; color: #ffaa44; }
+    .risk-high { background: #330000; color: #ff4444; }
+    .risk-critical { background: #220022; color: #ff44ff; }
+  </style>
+</head>
+<body>
+  <h1>Agent Commander Monitor</h1>
+  <div id="status">接続中...</div>
+  <div class="section">
+    <h2>Active Sessions</h2>
+    <div id="sessions"></div>
+  </div>
+  <div class="section">
+    <h2>Review Requests</h2>
+    <div id="reviews"></div>
+  </div>
+  <script type="module" src="/src/dashboard.ts"></script>
+</body>
+</html>

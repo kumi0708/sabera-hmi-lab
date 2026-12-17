@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gesture Studio Visualizer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #05050a; color: #e0d0ff; font-family: 'Courier New', monospace; padding: 16px; min-height: 100vh; }
+    h1 { color: #bb88ff; font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 8px; }
+    #status { color: #666; font-size: 0.75rem; margin-bottom: 16px; }
+    #status.connected { color: #44ff88; }
+    #canvas-wrap { width: 100%; height: 300px; background: #0a0514; border: 1px solid #221133; border-radius: 6px; overflow: hidden; position: relative; margin-bottom: 16px; }
+    canvas { width: 100%; height: 100%; }
+    #log { max-height: 200px; overflow-y: auto; }
+    .log-entry { font-size: 0.75rem; padding: 2px 0; border-bottom: 1px solid #111; display: flex; gap: 10px; }
+    .log-kind { color: #bb88ff; min-width: 110px; }
+    .log-conf { color: #88aaff; min-width: 50px; }
+    .log-time { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Gesture Studio Visualizer</h1>
+  <div id="status">接続中...</div>
+  <div id="canvas-wrap"><canvas id="cv"></canvas></div>
+  <div id="log"></div>
+  <script type="module" src="/src/visualizer.ts"></script>
+</body>
+</html>

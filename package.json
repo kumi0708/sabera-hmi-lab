@@ -8,7 +8,14 @@
     "shared/sabera-simulator/web",
     "01-machine-link/desktop",
     "07-hidden-world/desktop",
-    "05-projection-director/desktop"
+    "05-projection-director/desktop",
+    "09-signal-vision/desktop",
+    "04-agent-commander/desktop",
+    "06-urban-explorer/desktop",
+    "02-gesture-studio/desktop",
+    "08-vj-conductor/desktop",
+    "10-sensor-fusion-lab/desktop",
+    "03-twin-operator/desktop"
   ],
   "scripts": {
     "test": "npm run test --workspaces --if-present",

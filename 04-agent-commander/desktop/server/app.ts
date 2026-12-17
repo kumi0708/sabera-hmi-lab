@@ -1,0 +1,51 @@
+import { BridgeServer } from "@sabera-hmi/communication/server";
+import { makeSession, advanceSession, makeReview } from "./generator.js";
+import type { AgentSession } from "./protocol.js";
+
+export interface AgentCommanderServerOptions {
+  port?: number;
+  clock?: () => number;
+}
+
+export class AgentCommanderServer {
+  private bridge: BridgeServer;
+  private sessions: Map<string, AgentSession> = new Map();
+  private timer: ReturnType<typeof setInterval> | null = null;
+  private readonly clock: () => number;
+  private tickCount = 0;
+
+  constructor(opts: AgentCommanderServerOptions = {}) {
+    const port = opts.port ?? Number(process.env.AGENT_COMMANDER_PORT ?? 8708);
+    this.clock = opts.clock ?? (() => Date.now());
+    this.bridge = new BridgeServer({ port, appId: "agent-commander", serverName: "Agent Commander" });
+  }
+
+  async start(): Promise<void> {
+    await this.bridge.start();
+    this.timer = setInterval(() => this.tick(), 2_000);
+  }
+
+  async stop(): Promise<void> {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    await this.bridge.stop();
+  }
+
+  tick(): void {
+    this.tickCount++;
+    if (this.sessions.size < 5) {
+      const s = makeSession(this.clock);
+      this.sessions.set(s.sessionId, s);
+      this.bridge.broadcast("agent.event", (_c) => s);
+    }
+    for (const [id, s] of this.sessions) {
+      if (s.phase === "done" || s.phase === "failed") { this.sessions.delete(id); continue; }
+      const updated = advanceSession(s, this.clock);
+      this.sessions.set(id, updated);
+      this.bridge.broadcast("agent.event", (_c) => updated);
+      if (this.tickCount % 7 === 0 && updated.phase === "reviewing") {
+        const req = makeReview(id, s.agentName, this.clock);
+        this.bridge.broadcast("review.request", (_c) => req);
+      }
+    }
+  }
+}
