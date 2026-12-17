@@ -1,49 +1,87 @@
-# VJ Conductor
+# 08 VJ Conductor
 
-[日本語](#日本語) | [English](#english)
+## 概要
 
-## 日本語
+SABERAスマートグラスのIMU（慣性計測）と音楽BPMを連携して、リアルタイムVJ映像演出を制御するAndroidアプリです。頭の動きをビジュアルパラメータにマッピングし、ジェスチャーでシーンを切り替えます。
 
-身体の動きや操作で、リアルタイム映像を指揮するVJ作品。
+## 機能
 
-> **状態: 未着手** — 上記はアプリ名をもとにした仮の概要です。正式な内容は [MASTER_SPEC.md](../MASTER_SPEC.md) の確定後に更新します。
+- **IMU入力マッピング**: ヨー → 強度、ピッチ → 速度、ロール → 色相シフト。デッドゾーン（±5°）とEMAスムージングで安定した操作感を実現
+- **5つのビジュアルシーン**: パーティクル・リップル・トンネル・フルイド・ドットグリッド（PC側実装が必要）
+- **ジェスチャー操作**: タップでシーン切り替え、ダブルタップで次シーンキュー、ホールドで入力ロック切り替え
+- **タップテンポBPM**: ボタンタップでBPMを自動計算（40〜300 BPM）、スライダーでの手動設定も可能
+- **HUD表示**: ステータス・シーン番号・BPM・パラメータゲージ・次シーン・ビートカウントをグラスに表示
+- **PC連携**: WebSocketブリッジ経由で `vj.control` / `vj.trigger` / `vj.state` メッセージを送受信（ポート: 8707）
 
-### 主な機能
+## アーキテクチャ
 
-仕様確定後に記載します。
+```
+VjViewModel → VjController → VjEngine (ドメイン)
+                           → HudScheduler → SABERA グラス
+                           → BridgeClient  → PC サーバー
+```
 
-### 技術構成
+## セットアップ
 
-Kotlin / Androidを基本とします。追加の技術や連携機器は未定です。
+### ビルド
 
-### ビルドと実行
+```bash
+cd android
+ANDROID_HOME=/opt/android-sdk ./gradlew assembleDebug
+```
 
-まだ実装がないため、ビルドできません。実装後に、このアプリ単独でのビルド、インストール、実行手順を記載します。
+### PC サーバー
 
-### 関連文書
+PC側のVJソフトウェア（未実装）とポート8707で接続します。`vj.control` メッセージでシーンパラメータを受信し、映像出力を制御してください。
 
-- [プロジェクト全体](../README.md)
-- [開発進捗](../DEVELOPMENT_STATUS.md)
+## 動作確認状況
 
-## English
+- ユニットテスト（JVM）: ✅ 20テスト全通過
+- `assembleDebug`: ✅ ビルド成功
+- `lintDebug`: ✅ エラーなし
+- シミュレーター接続: 未確認（実機なし）
+- 実機確認: 未実施
 
-A VJ work for conducting real-time visuals through movement and control input.
+---
 
-> **Status: Not started** — This is a provisional summary based on the app name. It will be updated once [MASTER_SPEC.md](../MASTER_SPEC.md) is finalized.
+## Overview
 
-### Features
+An Android app for SABERA smart glasses that maps IMU (inertial measurement) and music BPM to real-time VJ visual performance control. Head movements are mapped to visual parameters, and gestures switch scenes.
 
-To be documented once the specification is finalized.
+## Features
 
-### Technology
+- **IMU input mapping**: Yaw → intensity, pitch → speed, roll → color shift. Deadzone (±5°) and EMA smoothing for stable control
+- **5 visual scenes**: Particles, ripple, tunnel, fluid, dot grid (requires PC-side implementation)
+- **Gesture control**: Tap to transition, double tap to cue next scene, hold to toggle input lock
+- **Tap tempo BPM**: Auto-calculate BPM from button taps (40–300 BPM), manual slider also available
+- **HUD display**: Status, scene number, BPM, parameter gauges, next scene, and beat count on glasses
+- **PC link**: Sends/receives `vj.control` / `vj.trigger` / `vj.state` messages via WebSocket bridge (port: 8707)
 
-Based on Kotlin / Android. Additional technologies and connected devices are yet to be decided.
+## Architecture
 
-### Build and run
+```
+VjViewModel → VjController → VjEngine (domain)
+                           → HudScheduler → SABERA glasses
+                           → BridgeClient  → PC server
+```
 
-There is no implementation to build yet. Steps to build, install, and run this app on its own will be added after implementation.
+## Setup
 
-### Related documents
+### Build
 
-- [Project overview](../README.md)
-- [Development status](../DEVELOPMENT_STATUS.md)
+```bash
+cd android
+ANDROID_HOME=/opt/android-sdk ./gradlew assembleDebug
+```
+
+### PC Server
+
+Connect PC-side VJ software (not yet implemented) on port 8707. Receive `vj.control` messages with scene parameters to control visual output.
+
+## Verification Status
+
+- Unit tests (JVM): ✅ 20 tests all passing
+- `assembleDebug`: ✅ Build succeeded
+- `lintDebug`: ✅ No errors
+- Simulator connection: Unverified (no device)
+- Real device: Not tested
