@@ -4,6 +4,17 @@
 
 ## 日本語
 
+![Projection Director — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**投影面を見ながら四隅を調整。** プロジェクターの映像の歪みを現場で調整する。PC画面でもプレビューできる。
+
+**使い方:** PCから映像を出力 → 調整する頂点を選択 → 歪みを補正しプレビュー。
+
+**PC:** 必須（映像出力・変形処理）。
+
+> 図は説明用の概念図です。画面キャプチャではなく、数値も表示例です。実機動作は未確認です。
+
+
 プロジェクターの投影を、グラスを掛けたまま現場で合わせ込むための調整ツール。PC が投影ウィンドウに映像を出し、四隅の位置（コーナーピン）を射影変換で補正します。調整担当はスマホとグラスで頂点を選び、1px 単位や頭の向きで動かし、暗転・編集ロック・プリセットを扱います。仕様は [SPEC.md](SPEC.md)。
 
 > **状態: 開発中** — PC 側（権威サーバー・投影ウィンドウ・操作パネル）と Android の調整アプリを実装し、ビルド・テスト・PC サーバーとの結合まで通っています（Linux で確認）。**端末へのインストール、実機（SABERA）での確認、実際のプロジェクターでの確認はまだです**。詳細は [docs/TEST_REPORT.md](docs/TEST_REPORT.md)、見せ方は [docs/DEMO.md](docs/DEMO.md)。
@@ -92,6 +103,17 @@ $env:PD_IT_PORT = "8703"; $env:PD_IT_TOKEN = "<token>"
 - [マスター仕様](../MASTER_SPEC.md) / [開発進捗](../DEVELOPMENT_STATUS.md)
 
 ## English
+
+![Projection Director — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**Align a projection while viewing it.** Adjust the four corners of a projected image; preview on the PC without a projector.
+
+**How it works:** Output test image → Select a corner → Adjust and preview.
+
+**PC:** Required — output and image transformation.
+
+> Conceptual illustration with example values; not a screenshot. Real-device operation is unverified.
+
 
 A calibration tool for aligning a projector on site while wearing the glasses. The PC shows the picture in a projector window and corrects the four corners (corner-pin) with a homography. The operator picks a corner on the phone or glasses, moves it in 1px steps or with head movement, and handles blackout, edit lock and presets. See [SPEC.md](SPEC.md) (Japanese).
 

@@ -2,6 +2,17 @@
 
 ## 概要
 
+![Urban Explorer — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**近くの公共施設や場所を調べる。** スマホの位置と施設データから最寄りの場所までの直線距離を表示する。方向や経路は案内しない。
+
+**使い方:** 施設データを取得 → カテゴリを選択 → 施設名と直線距離を確認。
+
+**PC:** 現在のデモはPCから施設データを配信。
+
+> 図は説明用の概念図です。画面キャプチャではなく、数値も表示例です。実機動作は未確認です。
+
+
 都市オープンデータのPOI（公共施設・Wi-Fi・医療・バス停・公園）をSABERAスマートグラスで探索するHMIアプリです。
 
 - GPS位置情報から最近傍POIをHaversine直線距離で検索
@@ -42,6 +53,17 @@ ANDROID_HOME=/path/to/sdk ./gradlew :app:assembleDebug
 ---
 
 ## Overview
+
+![Urban Explorer — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**Find nearby places and facilities.** Show straight-line distance from phone location to a nearby POI; not route or bearing guidance.
+
+**How it works:** Load POI data → Choose category → Read place and distance.
+
+**PC:** Current demo uses a PC POI data source.
+
+> Conceptual illustration with example values; not a screenshot. Real-device operation is unverified.
+
 
 An HMI app for exploring urban open data POIs (public facilities, Wi-Fi, medical, bus stops, parks) on SABERA smart glasses.
 

@@ -4,6 +4,17 @@
 
 ## 日本語
 
+![Hidden World — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**秘密情報を伝え合う2人用脱出ゲーム。** PC担当は装置を操作し、グラス担当は秘密のヒントを読む。声で協力しながら脱出する。
+
+**使い方:** PC担当が装置を調べる → グラス担当がヒントを読む → 声で伝え合い謎を解く。
+
+**PC:** 必須（Operator画面・ゲーム進行）。
+
+> 図は説明用の概念図です。画面キャプチャではなく、数値も表示例です。実機動作は未確認です。
+
+
 グラスを装着したプレイヤーだけが秘密情報を見られる、2 人用の非対称協力ゲーム。舞台は故障した宇宙研究施設。PC の **Operator（探索担当）** は装置を操作できますが正しい手順を知らず、グラスの **Decoder（解析担当）** は暗号・安全な通路・周波数表を見られますが装置に触れません。声で情報を伝え合い、制限時間内に 3 つの装置を突破して脱出します。仕様は [SPEC.md](SPEC.md)。
 
 > **状態: 開発中** — PC 側（権威サーバー・Operator 画面・開発用 Decoder 画面）と Android の Decoder アプリを実装し、ビルド・テスト・PC サーバーとの結合まで通っています（Linux で確認）。**端末へのインストールと実機（SABERA）での確認はまだです**。詳細は [docs/TEST_REPORT.md](docs/TEST_REPORT.md)。
@@ -101,6 +112,17 @@ $env:HW_IT_PORT = "8702"; $env:HW_IT_TOKEN = "<token>"
 - [マスター仕様](../MASTER_SPEC.md) / [開発進捗](../DEVELOPMENT_STATUS.md)
 
 ## English
+
+![Hidden World — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**Escape game with private clues.** The PC player operates equipment; the glasses player reads private clues. Talk to solve puzzles together.
+
+**How it works:** Operator inspects device → Decoder reads clue → Discuss and solve.
+
+**PC:** Required — Operator screen and game server.
+
+> Conceptual illustration with example values; not a screenshot. Real-device operation is unverified.
+
 
 A two-player asymmetric co-op game in which only the player wearing the glasses can see the secret information. The setting is a broken-down space research facility. The **Operator** on the PC can work the devices but does not know the correct procedure; the **Decoder** on the glasses can see codes, safe paths and frequency tables but cannot touch anything. Talk to each other, get through three devices before time runs out, and escape. See [SPEC.md](SPEC.md) (Japanese).
 

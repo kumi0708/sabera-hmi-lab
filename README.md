@@ -1,576 +1,368 @@
-# sabera-hmi-lab
+# SABERA HMI LAB
 
 [日本語](#日本語) | [English](#english)
 
----
-
 ## 日本語
 
-SABERAスマートグラスを中心に、リアルタイムグラフィックス・センサーフュージョン・AIエージェント・外部機器連携を扱う次世代HMI研究開発プロジェクトです。全10本のアプリとPC側ブリッジサーバーを実装しています。
+**スマートグラスを、見るだけのデバイスから操作・協働・計測のためのHMIへ。**
 
-> **現在の状態:** 全10本のAndroidアプリ（debug APK）とPC側デスクトップアプリを実装済み（Linux ビルド・単体テスト通過）。実機確認は未実施。
+SABERA・Android・PCを連携させ、ゲーム、産業IoT、デジタルツイン、AI、映像演出、都市データ、センサー研究を体験する10本の独立アプリです。
 
----
+> 全10本のAndroidアプリとPC側アプリを実装済み（Linux CIビルド・単体テスト通過との記録）。Android端末・SABERA実機の確認は未実施です。以下は利用イメージを伝えるための**概念図（実際の画面キャプチャではありません）**です。
 
-### システム全体の構成
+### アプリ一覧とPCの役割
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                    PC（ブラウザ + Node.js）               │
-│  ┌────────────┐   WebSocket    ┌────────────────────┐   │
-│  │  監視UI    │◄──────────────►│  Bridge Server     │   │
-│  │ (Vite/TS) │                │ (Node.js / TypeScript) │
-│  └────────────┘                └─────────┬──────────┘   │
-└─────────────────────────────────────────│───────────────┘
-                                          │ Wi-Fi / WebSocket
-┌─────────────────────────────────────────│───────────────┐
-│                 Android スマートフォン    │               │
-│  ┌────────────────────┐                 │               │
-│  │  Android アプリ    │◄────────────────┘               │
-│  │  (Kotlin + Compose)│   BridgeClient                  │
-│  └──────────┬─────────┘                                 │
-└─────────────│─────────────────────────────────────────-─┘
-              │ SABERA SDK（Bluetooth / USB）
-┌─────────────▼──────────────┐
-│   SABERA スマートグラス     │
-│   HUD オーバーレイ表示      │
-└────────────────────────────┘
-```
-
----
-
-### アプリ一覧
-
-| No. | アプリ | 分野 | ポート |
+| アプリ | 何をする？ | PC側の役割 | Bridge |
 | --- | --- | --- | --- |
-| 01 | [Machine Link](#01-machine-link) | 産業IoT | 8701 |
-| 02 | [Gesture Studio](#02-gesture-studio) | ジェスチャーUI | 8704 |
-| 03 | [Twin Operator](#03-twin-operator) | デジタルツイン | 8706 |
-| 04 | [Agent Commander](#04-agent-commander) | AIエージェント | 8708 |
-| 05 | [Projection Director](#05-projection-director) | 投影調整 | 8703 |
-| 06 | [Urban Explorer](#06-urban-explorer) | 街歩きAR | 8709 |
-| 07 | [Hidden World](#07-hidden-world) | ARゲーム | 8702 |
-| 08 | [VJ Conductor](#08-vj-conductor) | リアルタイム映像 | 8707 |
-| 09 | [Signal Vision](#09-signal-vision) | 研究・可視化 | 8710 |
-| 10 | [Sensor Fusion Lab](#10-sensor-fusion-lab) | センサー研究 | 8705 |
+| [01 Machine Link](#machine-link) | 仮想工場をグラスから監視・操作 | 仮想設備の3D監視と制御 | 8701 |
+| [02 Gesture Studio](#gesture-studio) | 頭の動きを操作コマンドに変える | 認識結果の粒子・ログ表示 | 8704 |
+| [03 Twin Operator](#twin-operator) | 倉庫のデジタルツインを監視する | 仮想倉庫の3Dビュー | 8706 |
+| [04 Agent Commander](#agent-commander) | AIエージェントの進捗を見守る | セッションの進捗・レビュー待ち | 8708 |
+| [05 Projection Director](#projection-director) | 投影面を見ながら四隅を調整 | 四隅を変形した映像の出力 | 8703 |
+| [06 Urban Explorer](#urban-explorer) | 近くの公共施設や場所を調べる | 周辺施設データの配信・一覧 | 8709 |
+| [07 Hidden World](#hidden-world) | 秘密情報を伝え合う2人用脱出ゲーム | 探索担当の操作画面 | 8702 |
+| [08 VJ Conductor](#vj-conductor) | 頭の動きでライブ映像を演出する | WebGLステージで映像を生成 | 8707 |
+| [09 Signal Vision](#signal-vision) | 通信欠損と信号データの鮮度を検証 | 仮想交差点・障害注入 | 8710 |
+| [10 Sensor Fusion Lab](#sensor-fusion-lab) | 姿勢センサーの精度を研究する | センサー波形・比較グラフ | 8705 |
+
+### 10アプリの利用イメージ
+
+#### Machine Link
+
+![Machine Link — PC, Android and SABERA HUD conceptual diagram](01-machine-link/docs/overview.svg)
+
+**仮想工場をグラスから監視・操作。** 工場の設備状態を手元の画面を見ずに確認する。
+
+**使い方:** 仮想設備を選択 → スマホで安全確認・開始 → 稼働状態をHUDで確認。
+
+**PC:** 必須（仮想設備の状態管理）。
+
+[詳細・セットアップ](01-machine-link/README.md) · [仕様書](01-machine-link/SPEC.md)
 
 ---
 
-### 01 Machine Link
+#### Gesture Studio
 
-**スマートグラスと機械・外部デバイスをつなぎ、状態の確認と操作を行うHMI。**
+![Gesture Studio — PC, Android and SABERA HUD conceptual diagram](02-gesture-studio/docs/overview.svg)
 
-工場や作業現場で、機械の状態をグラスのHUDに表示しながら両手を空けたまま操作できます。PC側が仮想生産セルの権威サーバーとして動作し、稼働率・温度・タイムラインをリアルタイムで配信します。
+**頭の動きを操作コマンドに変える。** 頭の動きの認識・学習を行い、外部アプリの操作に活用する。
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  PC 監視画面（3D + タイムライン）                         │
-│  ┌────────────────┐  ┌──────────────────────────────┐   │
-│  │  Three.js      │  │  タイムライン                 │   │
-│  │  生産セル 3D   │  │  ■■■□□□ Equipment A: 67%  │   │
-│  │  🔵 Robot A   │  │  ■■■■□□ Equipment B: 72%  │   │
-│  │  🟢 Conveyor  │  │  ⚠ エラー 14:32             │   │
-│  └────────────────┘  └──────────────────────────────┘   │
-└──────────────────────────────────────────────────────────┘
-                           ↕ WebSocket
-┌──────────────────────────────────────────────────────────┐
-│  グラス HUD                                               │
-│  ┌────────────────────────────────────┐                  │
-│  │  [MACHINE LINK]                    │                  │
-│  │  Equipment A  ● RUNNING  67%      │                  │
-│  │  Equipment B  ● RUNNING  72%      │                  │
-│  │  Equipment C  ⚠ ERROR            │                  │
-│  │  TAP: 詳細  DOUBLE: リセット      │                  │
-│  └────────────────────────────────────┘                  │
-└──────────────────────────────────────────────────────────┘
-```
+**使い方:** 頭を動かす → スマホで認識・割り当て → PCで反応を確認。
 
-**実装:** Android（Kotlin・Compose）/ PC（Node.js・Three.js・TypeScript）
+**PC:** 認識・登録は端末側。PC出力時に必要。
+
+[詳細・セットアップ](02-gesture-studio/README.md) · [仕様書](02-gesture-studio/SPEC.md)
 
 ---
 
-### 02 Gesture Studio
+#### Twin Operator
 
-**ジェスチャー操作を作成、調整、検証するためのスタジオ。**
+![Twin Operator — PC, Android and SABERA HUD conceptual diagram](03-twin-operator/docs/overview.svg)
 
-DTW（動的時間伸縮法）ベースのジェスチャー認識エンジンで、6種類のプリセット＋カスタムジェスチャーをサポート。認識結果をPC側でリアルタイムにパーティクルビジュアライザーに反映します。
+**倉庫のデジタルツインを監視する。** 搬送ロボットなどの仮想設備を選び、稼働状況やシナリオの違いを確認する。
 
-```
-┌─────────────────────────────────────────────────────────┐
-│  PC ビジュアライザー                                     │
-│                                                          │
-│       ✦ · · ✦ ·   TAP          ● confidence: 94%      │
-│     · ✦ ✦ · · ✦ ·                                     │
-│   · · ✦ ✦ ✦ · · ✦  ← パーティクルが種類ごとの色で飛ぶ │
-│     · ✦ · · ✦ · ·                                     │
-│         · · ✦                                           │
-│                                                          │
-│  ログ:                                                   │
-│  SWIPE_RIGHT    87%   14:35:21                           │
-│  TAP            94%   14:35:19                           │
-│  DOUBLE_TAP     91%   14:35:17                           │
-└─────────────────────────────────────────────────────────┘
+**使い方:** PCの仮想倉庫を表示 → スマホで対象を選択 → グラスで設備状態を確認。
 
-ジェスチャー種別 → パーティクル色
-  TAP          → 紫
-  DOUBLE_TAP   → ピンク
-  SWIPE_LEFT   → 青
-  SWIPE_RIGHT  → 緑
-  SWIPE_UP     → オレンジ
-  SWIPE_DOWN   → シアン
-  HOLD         → 黄
-```
+**PC:** フルデモに必須（3Dビュー・状態同期）。
 
-**実装:** Android（DTW認識エンジン・6タブ Compose UI）/ PC（BridgeServer・Canvas パーティクル）
+[詳細・セットアップ](03-twin-operator/README.md) · [仕様書](03-twin-operator/SPEC.md)
 
 ---
 
-### 03 Twin Operator
+#### Agent Commander
 
-**デジタルツインを通じて、対象の監視と操作を行うオペレーター向けHMI。**
+![Agent Commander — PC, Android and SABERA HUD conceptual diagram](04-agent-commander/docs/overview.svg)
 
-決定的シミュレーターで8エンティティ・4シナリオを再現。PC側にはThree.jsで3Dのデジタルツインビューを表示し、カメラが自動で周回しながらロボットや搬送機の動きをリアルタイムに反映します。
+**AIエージェントの進捗を見守る。** 複数のAI作業の進捗とレビュー待ちを確認する。危険な操作の承認はPCで人が行う。
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  PC 3D ツインビュー（Three.js）                           │
-│                                                          │
-│         ·  ·  ·  ·  ·  ·  ·  ·  ·  ·   ← グリッド床    │
-│      ·     ┌───┐              ┌───┐     ·               │
-│   ·        │🔵│  ──────────  │🔵│        ·             │
-│      ·     │RA│  Conveyor    │RB│     ·                 │
-│         ·  └───┘              └───┘   ·                  │
-│      ·        ◉ Sensor                  ·               │
-│         ·  ·  ·  ·  ·  ·  ·  ·  ·  ·                   │
-│                                                          │
-│  🔵 Robot(青)  🟢 Conveyor(緑)  🟠 Sensor(橙)           │
-└──────────────────────────────────────────────────────────┘
-                           ↕
-┌──────────────────────────────────────────────────────────┐
-│  グラス HUD                                               │
-│  [TWIN] Robot A: ACTIVE  Robot B: IDLE  Conv: RUNNING   │
-└──────────────────────────────────────────────────────────┘
-```
+**使い方:** PCからイベントを配信 → スマホでセッション確認 → グラスでレビューを確認・保留。
 
-**実装:** Android（決定的シミュレーター・タイムトラベル・HUD）/ PC（Three.js 3Dビュー・BridgeServer）
+**PC:** 必須（エージェントイベント配信）。
+
+[詳細・セットアップ](04-agent-commander/README.md) · [仕様書](04-agent-commander/SPEC.md)
 
 ---
 
-### 04 Agent Commander
+#### Projection Director
 
-**複数のAIエージェントへの指示と、進行状況の把握を行うコマンドセンター。**
+![Projection Director — PC, Android and SABERA HUD conceptual diagram](05-projection-director/docs/overview.svg)
 
-DataAnalyst・CodeReviewer・Orchestratorなど複数のエージェントがワークフローを並行して進める様子を、グラスとPCダッシュボードの両方でモニタリングします。高リスク操作のレビュー依頼が届いたらグラスのタップで承認・却下できます。
+**投影面を見ながら四隅を調整。** プロジェクターの映像の歪みを現場で調整する。PC画面でもプレビューできる。
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  PC ダッシュボード                                        │
-│                                                          │
-│  ACTIVE SESSIONS                                         │
-│  ┌────────────────────────────────────┐                  │
-│  │ DataAnalyst   データ収集と前処理   │                  │
-│  │ ████████░░░░  executing  65%       │                  │
-│  ├────────────────────────────────────┤                  │
-│  │ CodeReviewer  コードスキャン       │                  │
-│  │ ██████████░░  reviewing  82%       │                  │
-│  ├────────────────────────────────────┤                  │
-│  │ Orchestrator  サブタスク分割       │                  │
-│  │ ████░░░░░░░░  executing  33%       │                  │
-│  └────────────────────────────────────┘                  │
-│                                                          │
-│  REVIEW REQUESTS                                         │
-│  [HIGH] CodeReviewer: 高コスト操作の実行許可を要求       │
-└──────────────────────────────────────────────────────────┘
+**使い方:** PCから映像を出力 → 調整する頂点を選択 → 歪みを補正しプレビュー。
 
-グラス HUD:
-  DataAnalyst  executing  65%
-  CodeReviewer reviewing  82%
-  [HIGH] レビュー要求あり  TAP:承認  DOUBLE:却下
-```
+**PC:** 必須（映像出力・変形処理）。
 
-**実装:** Android（セッション管理・レビューキュー・HUD）/ PC（イベント生成サーバー・ダッシュボード）
+[詳細・セットアップ](05-projection-director/README.md) · [仕様書](05-projection-director/SPEC.md)
 
 ---
 
-### 05 Projection Director
+#### Urban Explorer
 
-**グラスを掛けたまま、プロジェクターの四隅（コーナーピン）を現場で合わせ込む投影調整ツール。**
+![Urban Explorer — PC, Android and SABERA HUD conceptual diagram](06-urban-explorer/docs/overview.svg)
 
-ホモグラフィー行列による射影変換をリアルタイム計算。グラスの頭の向きでコーナーを選択し、スワイプで微調整。PC側がThree.jsの投影ウィンドウと操作パネルを管理します。
+**近くの公共施設や場所を調べる。** スマホの位置と施設データから最寄りの場所までの直線距離を表示する。方向や経路は案内しない。
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  PC 投影ウィンドウ（プロジェクター出力）                  │
-│  ┌──────────────────────────────────────────────────┐   │
-│  │                                                  │   │
-│  │  ◆ ─────────────────────────────────── ◆       │   │
-│  │  │                                     │        │   │
-│  │  │     射影変換された映像コンテンツ     │        │   │
-│  │  │                                     │        │   │
-│  │  ◆ ─────────────────────────────────── ◆       │   │
-│  └──────────────────────────────────────────────────┘   │
-└──────────────────────────────────────────────────────────┘
+**使い方:** 施設データを取得 → カテゴリを選択 → 施設名と直線距離を確認。
 
-グラス HUD:
-  選択中: 右上コーナー ◆
-  HEAD: 向きで選択
-  SWIPE: ±1px 移動
-  TAP: 確定
-```
+**PC:** 現在のデモはPCから施設データを配信。
 
-**実装:** Android（コーナーピン調整・HUD）/ PC（射影変換エンジン・Three.js投影ウィンドウ・操作パネル）
+[詳細・セットアップ](06-urban-explorer/README.md) · [仕様書](06-urban-explorer/SPEC.md)
 
 ---
 
-### 06 Urban Explorer
+#### Hidden World
 
-**街歩きに情報を重ね、都市の探索を広げるアプリ。**
+![Hidden World — PC, Android and SABERA HUD conceptual diagram](07-hidden-world/docs/overview.svg)
 
-Haversine距離計算で現在地から最寄りのPOI（駅・公園・博物館・ランドマーク等）を選択し、グラスのHUDに方向と距離を表示。PC側がPOIデータベースのコンソールとして動作します。
+**秘密情報を伝え合う2人用脱出ゲーム。** PC担当は装置を操作し、グラス担当は秘密のヒントを読む。声で協力しながら脱出する。
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  PC POI コンソール                                        │
-│                                                          │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐  │
-│  │  新宿駅  │ │代々木公園│ │東京都庁  │ │上野公園  │  │
-│  │ station  │ │  park    │ │landmark  │ │  park    │  │
-│  │ 35.6896  │ │ 35.6714  │ │ 35.6895  │ │ 35.7148  │  │
-│  │139.7006  │ │139.6947  │ │139.6917  │ │139.7731  │  │
-│  └──────────┘ └──────────┘ └──────────┘ └──────────┘  │
-│                                                          │
-│  （POI一覧。Androidから位置情報を受けると最寄りが選択される）│
-└──────────────────────────────────────────────────────────┘
+**使い方:** PC担当が装置を調べる → グラス担当がヒントを読む → 声で伝え合い謎を解く。
 
-グラス HUD:
-  📍 代々木公園  350m  ↗ 北東
-  🏛 東京都庁    520m  ← 西
-  TAP: 詳細  SWIPE: 次のPOI
-```
+**PC:** 必須（Operator画面・ゲーム進行）。
 
-**実装:** Android（Haversine距離計算・カテゴリフィルター・HUD）/ PC（POI配信サーバー・コンソール）
+[詳細・セットアップ](07-hidden-world/README.md) · [仕様書](07-hidden-world/SPEC.md)
 
 ---
 
-### 07 Hidden World
+#### VJ Conductor
 
-**グラスの装着者だけが秘密を見られる、2人用の非対称協力脱出ゲーム。**
+![VJ Conductor — PC, Android and SABERA HUD conceptual diagram](08-vj-conductor/docs/overview.svg)
 
-PCのOperator画面が問題と正解を管理し、スマートフォンのDecoderがグラスに謎解きのヒントをARで表示。装着者と非装着者が異なる情報を持つ「非対称情報ゲーム」の研究作品です。
+**頭の動きでライブ映像を演出する。** 頭の動きやタップでPCの映像パラメータを変える。映像の出力はPCが担当する。
 
-```
-┌────────────────────┐         ┌─────────────────────────┐
-│  PC Operator 画面  │         │  グラス HUD              │
-│  （Three.js）      │         │  ┌─────────────────────┐│
-│                    │         │  │ ??? ??? ??? ??? ??? ││
-│  問題: "5文字の    │◄──────►│  │ ヒント: 東の方角    ││
-│   動物の名前"      │  Bridge │  │ 残り時間: 3:42     ││
-│                    │  Server │  │ TAP: ヒント使用    ││
-│  正解: ○○○○○    │         │  └─────────────────────┘│
-│  Decoder: 接続中  │         └─────────────────────────┘
-│                    │
-│  ヒント残り: 2/3   │         ┌──────────────────────────┐
-└────────────────────┘         │  スマートフォン（Decoder）│
-                               │  HUD表示制御              │
-                               │  グラスに謎解きHINT送信  │
-                               └──────────────────────────┘
-```
+**使い方:** 頭を動かす・タップ → スマホで感度を調整 → PC映像とHUDに反映。
 
-**実装:** Android（Decoderアプリ・HUD）/ PC（問題生成サーバー・Operator Three.js画面・Decoder開発画面）
+**PC:** 必須（映像レンダリング）。
+
+[詳細・セットアップ](08-vj-conductor/README.md) · [仕様書](08-vj-conductor/SPEC.md)
 
 ---
 
-### 08 VJ Conductor
+#### Signal Vision
 
-**身体の動きや操作で、リアルタイム映像を指揮するVJ作品。**
+![Signal Vision — PC, Android and SABERA HUD conceptual diagram](09-signal-vision/docs/overview.svg)
 
-5シーン（STROBE・ZOOM・KALEIDOSCOPE・GLITCH・WAVE）をIMUのデータやジェスチャーで切り替え。PC側のWebGLステージがエフェクトをリアルタイムにレンダリングし、グラスのHUDにも現在のシーン情報を表示します。
+**通信欠損と信号データの鮮度を検証。** 仮想交差点の信号データに欠落や遅延を注入し、不明・期限切れの扱いを研究する。横断・運転には使用しない。
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  PC WebGL ステージ                                        │
-│                                                          │
-│  [ NONE ][ STROBE ][ ZOOM ][ KALEIDOSCOPE ][ GLITCH ][ WAVE ]
-│                                                          │
-│  ┌──────────────────────────────────────────────────┐   │
-│  │                                                  │   │
-│  │   〜〜〜〜〜〜〜〜〜〜  WAVE エフェクト           │   │
-│  │  〜〜〜〜〜〜〜〜〜〜〜  intensity: 70%           │   │
-│  │   〜〜〜〜〜〜〜〜〜〜  BPM: 120                 │   │
-│  │  〜〜〜〜〜〜〜〜〜〜〜                           │   │
-│  │   〜〜〜〜〜〜〜〜〜〜                            │   │
-│  └──────────────────────────────────────────────────┘   │
-└──────────────────────────────────────────────────────────┘
+**使い方:** PCで仮想信号を生成 → 遅延・欠落を注入 → HUDが不明・期限切れに変化。
 
-グラス HUD:
-  SCENE: WAVE  BPM: 120  intensity: 70%
-  TAP: 次シーン  DOUBLE: BPM同期
-```
+**PC:** 研究デモに必須（仮想信号・障害注入）。
 
-**実装:** Android（VJエンジン・IMUマッピング・タップテンポ・HUD）/ PC（WebGLエフェクトステージ・BridgeServer）
+[詳細・セットアップ](09-signal-vision/README.md) · [仕様書](09-signal-vision/SPEC.md)
 
 ---
 
-### 09 Signal Vision
+#### Sensor Fusion Lab
 
-**目に見えない信号状態を可視化する研究用作品。**
+![Sensor Fusion Lab — PC, Android and SABERA HUD conceptual diagram](10-sensor-fusion-lab/docs/overview.svg)
 
-⚠️ **安全上の注意: 本作品は研究目的のみ。実交通制御との接続不可。横断指示等の行動指示を生成しません。**
+**姿勢センサーの精度を研究する。** 頭部の動きから姿勢を推定し、校正・記録・波形の比較を行う。
 
-3つの交差点シミュレーター（intersection_A/B/C）が位相をずらして動作し、フォルト注入（DROP・WRONG_ID・DELAY）で異常状態を再現。グラスのHUDには常に「RESEARCH / NOT FOR CROSSING」の安全ラベルを表示します。
+**使い方:** 頭を動かす → センサー値を校正・記録 → HUDとグラフで変化を比較。
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  PC 研究用モニター                                        │
-│                                                          │
-│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐    │
-│  │intersection_A│ │intersection_B│ │intersection_C│    │
-│  │   🔴 RED     │ │   🟢 GREEN   │ │   🟡 TRANS   │    │
-│  │  22.3s 残    │ │   8.7s 残    │ │   1.2s 残    │    │
-│  │  age: 0.9s   │ │  age: 1.1s   │ │  age: 0.8s   │    │
-│  └──────────────┘ └──────────────┘ └──────────────┘    │
-│                                                          │
-│  フォルト注入:                                           │
-│  [ NONE ] [ DROP ] [ WRONG_ID ] [ DELAY ]               │
-└──────────────────────────────────────────────────────────┘
+**PC:** 端末側で計測・校正。PC分析時に必要。
 
-グラス HUD:
-  ⚠ RESEARCH / NOT FOR CROSSING
-  intersection_A: RED   22.3s
-  intersection_B: GREEN  8.7s
-```
+[詳細・セットアップ](10-sensor-fusion-lab/README.md) · [仕様書](10-sensor-fusion-lab/SPEC.md)
 
-**実装:** Android（SvEngine・フォルト注入・HUD）/ PC（3交差点シミュレーター・研究モニター・フォルト注入UI）
 
----
+### 接続構成
 
-### 10 Sensor Fusion Lab
+PC（Node.js / ブラウザ） ⇄ **WebSocket** ⇄ Android（Kotlin / Compose） ⇄ **SABERA SDK / BLE** ⇄ SABERA（HUD・タッチ・IMU）
 
-**複数のセンサー情報を統合し、その結果を観察、比較する実験環境。**
-
-加速度・ジャイロ・磁気・気圧センサーを統合し、融合後の姿勢角（Roll/Pitch/Yaw）をグラスのHUDに表示。PC側ではリアルタイムのグラフダッシュボードで各センサー値の変化を可視化します。
-
-```
-┌──────────────────────────────────────────────────────────┐
-│  PC センサーダッシュボード                                │
-│                                                          │
-│  ┌────────────┐ ┌────────────┐ ┌────────────┐           │
-│  │  ACCEL X   │ │  ACCEL Z   │ │  GYRO X    │           │
-│  │  -0.234    │ │   9.812    │ │   0.023    │           │
-│  │  m/s²      │ │   m/s²     │ │   rad/s    │           │
-│  │ ╱╲  ╱╲ ╱  │ │ ─────────  │ │  ╱╲╱╲ ╱╲  │           │
-│  └────────────┘ └────────────┘ └────────────┘           │
-│  ┌────────────┐ ┌────────────┐ ┌────────────┐           │
-│  │   BARO     │ │   ROLL     │ │   PITCH    │           │
-│  │  1013.2    │ │  -12.4°    │ │   8.1°     │           │
-│  │   hPa      │ │            │ │            │           │
-│  │ ─────────  │ │  ╲╱─╲╱─   │ │  ─╲╱──╲╱  │           │
-│  └────────────┘ └────────────┘ └────────────┘           │
-└──────────────────────────────────────────────────────────┘
-
-グラス HUD:
-  Roll: -12.4°  Pitch:  8.1°  Yaw: 234.5°
-  Accel: 0.23  Gyro: 0.02  Baro: 1013.2hPa
-```
-
-**実装:** Android（SflEngine・校正・記録・HUD）/ PC（センサーシミュレーター・リアルタイムダッシュボード）
-
----
+PC連携を使わない場合でも一部の端末側処理は設計上可能ですが、単独動作は未検証です。現在の10本のフルデモにはPC側の連携を用意しています。
 
 ### 共通モジュール
 
 | モジュール | 役割 |
 | --- | --- |
-| `shared/sabera-core` | SABERA SDK連携・HUD（`HudScene`/`HudText`/`HudScheduler`）・ジェスチャー |
-| `shared/sabera-simulator` | 実機なしで動作確認するためのシミュレーター（`SimGlassTransport`） |
-| `shared/communication/ts` | Node.js `BridgeServer` / ブラウザ `BrowserBridge` / OSC |
+| `shared/sabera-core` | SDK連携・HUD・ジェスチャー |
+| `shared/sabera-simulator` | 実機なしのHUDプレビュー・仮想入力 |
+| `shared/sensor-fusion` | センサー補正・姿勢推定 |
+| `shared/communication` | Android / TypeScriptブリッジ通信 |
+| `shared/design-system` | Compose共通UI |
 
-### 開発環境
+### 開発・デモ
 
-```
-Android: Kotlin 2.4 / AGP 9.4 / Jetpack Compose / compileSdk 37 / minSdk 31
-PC:      Node.js ≥22 / TypeScript 7 / Vite 8 / Vitest 5 / Three.js 0.187
-```
+Android: Kotlin / Jetpack Compose / compileSdk 37 / minSdk 31。PC: Node.js 22以上 / TypeScript / Vite / Three.js / Vitest。
 
-### 文書
-
-- [MASTER_SPEC.md](MASTER_SPEC.md) — 正式仕様書
-- [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) — 開発進捗
-- [AGENTS.md](AGENTS.md) — AIエージェント向け共通指示
+- [当日のデモ手順](DEMO_RUNBOOK.md)
+- [マスター仕様](MASTER_SPEC.md)
+- [開発進捗・テスト記録](DEVELOPMENT_STATUS.md)
+- [AIエージェント向けルール](AGENTS.md)
 
 ---
 
 ## English
 
-A next-generation HMI research project built around SABERA smart glasses, real-time graphics, sensor fusion, AI agents, and external device integration. All 10 apps and PC-side bridge servers are implemented.
+**From passive information display to wearable interaction, collaboration and measurement.**
 
-> **Current status:** All 10 Android apps (debug APK) and PC desktop apps are implemented (Linux build / unit tests passing). Real-device testing has not been performed.
+Ten independent HMI apps connecting SABERA smart glasses, Android and PC across games, industry, digital twins, AI, visual performance, urban data and sensor research.
 
----
+> All ten Android and PC-side apps are implemented according to the recorded Linux build/unit-test results. Physical Android and SABERA device testing is pending. The diagrams below are conceptual illustrations, not screenshots.
 
-### System Architecture
+### Apps and PC roles
 
-```
-┌──────────────────────────────────────────────────┐
-│          PC (Browser + Node.js)                  │
-│  ┌──────────┐  WebSocket  ┌───────────────────┐  │
-│  │Monitor UI│◄───────────►│  Bridge Server    │  │
-│  │(Vite/TS) │             │(Node.js/TypeScript)│  │
-│  └──────────┘             └────────┬──────────┘  │
-└───────────────────────────────────│──────────────┘
-                                    │ Wi-Fi / WebSocket
-┌───────────────────────────────────│──────────────┐
-│          Android Phone            │              │
-│  ┌────────────────────┐           │              │
-│  │  Android App       │◄──────────┘              │
-│  │ (Kotlin + Compose) │   BridgeClient           │
-│  └──────────┬─────────┘                          │
-└─────────────│──────────────────────────────────-─┘
-              │ SABERA SDK (Bluetooth / USB)
-┌─────────────▼──────────────┐
-│   SABERA Smart Glasses     │
-│   HUD Overlay Display      │
-└────────────────────────────┘
-```
-
----
-
-### App List
-
-| No. | App | Domain | Port |
+| App | Purpose | PC role | Bridge |
 | --- | --- | --- | --- |
-| 01 | [Machine Link](#01-machine-link-1) | Industrial IoT | 8701 |
-| 02 | [Gesture Studio](#02-gesture-studio-1) | Gesture UI | 8704 |
-| 03 | [Twin Operator](#03-twin-operator-1) | Digital Twin | 8706 |
-| 04 | [Agent Commander](#04-agent-commander-1) | AI Agents | 8708 |
-| 05 | [Projection Director](#05-projection-director-1) | Projection | 8703 |
-| 06 | [Urban Explorer](#06-urban-explorer-1) | Urban AR | 8709 |
-| 07 | [Hidden World](#07-hidden-world-1) | AR Game | 8702 |
-| 08 | [VJ Conductor](#08-vj-conductor-1) | Live Visuals | 8707 |
-| 09 | [Signal Vision](#09-signal-vision-1) | Research | 8710 |
-| 10 | [Sensor Fusion Lab](#10-sensor-fusion-lab-1) | Sensors | 8705 |
+| [Machine Link](01-machine-link/README.md) | Monitor and control a virtual factory | Virtual equipment monitor and control | 8701 |
+| [Gesture Studio](02-gesture-studio/README.md) | Turn head movements into controls | Gesture particles and event log | 8704 |
+| [Twin Operator](03-twin-operator/README.md) | Monitor a warehouse digital twin | 3D virtual warehouse | 8706 |
+| [Agent Commander](04-agent-commander/README.md) | Monitor AI agent progress | Agent progress and pending reviews | 8708 |
+| [Projection Director](05-projection-director/README.md) | Align a projection while viewing it | Corner-warped visual output | 8703 |
+| [Urban Explorer](06-urban-explorer/README.md) | Find nearby places and facilities | POI data delivery and list | 8709 |
+| [Hidden World](07-hidden-world/README.md) | Escape game with private clues | Operator puzzle screen | 8702 |
+| [VJ Conductor](08-vj-conductor/README.md) | Control live visuals with head motion | WebGL stage rendering | 8707 |
+| [Signal Vision](09-signal-vision/README.md) | Test signal-data freshness and faults | Simulated intersections and fault injection | 8710 |
+| [Sensor Fusion Lab](10-sensor-fusion-lab/README.md) | Study motion-sensor performance | Sensor traces and comparison charts | 8705 |
+
+### Machine Link — Monitor and control a virtual factory
+
+![Machine Link — PC, Android and SABERA HUD conceptual diagram](01-machine-link/docs/overview.svg)
+
+**Monitor and control a virtual factory.** Observe equipment without looking down at a screen.
+
+**How it works:** Select equipment → Arm and start on phone → Check status on HUD.
+
+**PC:** Required — authoritative virtual equipment state.
+
+[App guide](01-machine-link/README.md) · [Specification](01-machine-link/SPEC.md)
 
 ---
 
-### 01 Machine Link
+### Gesture Studio — Turn head movements into controls
 
-**An HMI that links smart glasses to machines and external devices for real-time monitoring and control.**
+![Gesture Studio — PC, Android and SABERA HUD conceptual diagram](02-gesture-studio/docs/overview.svg)
 
-Displays machine status (utilization, temperature, errors) on the HUD while keeping both hands free. The PC side acts as an authoritative server for a virtual production cell, streaming live data.
+**Turn head movements into controls.** Train head gestures and map recognition to external controls.
 
-```
-HUD Display:
-  [MACHINE LINK]
-  Equipment A  ● RUNNING  67%
-  Equipment B  ● RUNNING  72%
-  Equipment C  ⚠ ERROR
-  TAP: detail  DOUBLE: reset
-```
+**How it works:** Move head → Recognize and map → See PC response.
+
+**PC:** Recognition/training on Android; required for PC output.
+
+[App guide](02-gesture-studio/README.md) · [Specification](02-gesture-studio/SPEC.md)
 
 ---
 
-### 02 Gesture Studio
+### Twin Operator — Monitor a warehouse digital twin
 
-**A studio for creating, tuning, and testing gesture-based interactions.**
+![Twin Operator — PC, Android and SABERA HUD conceptual diagram](03-twin-operator/docs/overview.svg)
 
-DTW (Dynamic Time Warping) gesture recognition with 6 presets + custom gestures. Recognition results drive a real-time particle visualizer on the PC side.
+**Monitor a warehouse digital twin.** Select virtual equipment and examine operating conditions and scenarios.
 
-```
-Gesture → Particle Color:
-  TAP          → purple
-  DOUBLE_TAP   → pink
-  SWIPE_LEFT   → blue
-  SWIPE_RIGHT  → green
-  SWIPE_UP     → orange
-  SWIPE_DOWN   → cyan
-  HOLD         → yellow
-```
+**How it works:** Open virtual warehouse → Select an entity → Read status on HUD.
+
+**PC:** Required for full demo — 3D view and synchronization.
+
+[App guide](03-twin-operator/README.md) · [Specification](03-twin-operator/SPEC.md)
 
 ---
 
-### 03 Twin Operator
+### Agent Commander — Monitor AI agent progress
 
-**An operator HMI for monitoring and controlling systems through their digital twins.**
+![Agent Commander — PC, Android and SABERA HUD conceptual diagram](04-agent-commander/docs/overview.svg)
 
-Deterministic simulator with 8 entities and 4 scenarios. The PC side shows a live Three.js 3D twin view with an orbiting camera reflecting robot and conveyor motion in real time.
+**Monitor AI agent progress.** Monitor multiple AI sessions and pending reviews. Risky actions require human decisions on the PC.
 
----
+**How it works:** Stream PC events → Inspect sessions → Acknowledge / defer review.
 
-### 04 Agent Commander
+**PC:** Required — agent event source.
 
-**A command center for directing multiple AI agents and tracking their progress.**
-
-Monitors DataAnalyst, CodeReviewer, and Orchestrator agents running workflows in parallel. High-risk operation review requests appear on the HUD and can be approved or rejected with a tap.
+[App guide](04-agent-commander/README.md) · [Specification](04-agent-commander/SPEC.md)
 
 ---
 
-### 05 Projection Director
+### Projection Director — Align a projection while viewing it
 
-**A projection calibration tool for aligning a projector's four corners (corner-pin) on site while wearing the glasses.**
+![Projection Director — PC, Android and SABERA HUD conceptual diagram](05-projection-director/docs/overview.svg)
 
-Real-time homography calculation. Head orientation selects corners; swipe adjusts position by ±1 px. The PC side manages the Three.js projection window and control panel.
+**Align a projection while viewing it.** Adjust the four corners of a projected image; preview on the PC without a projector.
 
----
+**How it works:** Output test image → Select a corner → Adjust and preview.
 
-### 06 Urban Explorer
+**PC:** Required — output and image transformation.
 
-**An app that enriches city exploration with contextual information.**
-
-Haversine distance calculation selects the nearest POI (station, park, museum, landmark, etc.) from the current location and displays direction and distance on the HUD.
+[App guide](05-projection-director/README.md) · [Specification](05-projection-director/SPEC.md)
 
 ---
 
-### 07 Hidden World
+### Urban Explorer — Find nearby places and facilities
 
-**A two-player asymmetric co-op escape game in which only the glasses wearer can see the secrets.**
+![Urban Explorer — PC, Android and SABERA HUD conceptual diagram](06-urban-explorer/docs/overview.svg)
 
-The PC Operator screen manages puzzles and answers; the Android Decoder sends AR hints to the glasses HUD. A research piece exploring information asymmetry in cooperative games.
+**Find nearby places and facilities.** Show straight-line distance from phone location to a nearby POI; not route or bearing guidance.
 
----
+**How it works:** Load POI data → Choose category → Read place and distance.
 
-### 08 VJ Conductor
+**PC:** Current demo uses a PC POI data source.
 
-**A VJ work for conducting real-time visuals through movement and control input.**
-
-Five scenes (STROBE, ZOOM, KALEIDOSCOPE, GLITCH, WAVE) switchable via IMU data or gestures. The PC WebGL stage renders effects in real time; the HUD shows the current scene.
+[App guide](06-urban-explorer/README.md) · [Specification](06-urban-explorer/SPEC.md)
 
 ---
 
-### 09 Signal Vision
+### Hidden World — Escape game with private clues
 
-**A research work that visualizes otherwise invisible signal states.**
+![Hidden World — PC, Android and SABERA HUD conceptual diagram](07-hidden-world/docs/overview.svg)
 
-⚠️ **Safety notice: Research purposes only. No connection to real traffic systems. No crossing instructions are generated.**
+**Escape game with private clues.** The PC player operates equipment; the glasses player reads private clues. Talk to solve puzzles together.
 
-Three intersection simulators (A/B/C) run with phase offsets. Fault injection (DROP, WRONG_ID, DELAY) reproduces abnormal conditions. The HUD always shows "RESEARCH / NOT FOR CROSSING".
+**How it works:** Operator inspects device → Decoder reads clue → Discuss and solve.
 
----
+**PC:** Required — Operator screen and game server.
 
-### 10 Sensor Fusion Lab
-
-**An experimental environment for fusing multiple sensor inputs and comparing the results.**
-
-Fuses accelerometer, gyroscope, magnetometer, and barometer data into a unified orientation (Roll/Pitch/Yaw) displayed on the HUD. The PC dashboard shows real-time graphs of all sensor channels.
+[App guide](07-hidden-world/README.md) · [Specification](07-hidden-world/SPEC.md)
 
 ---
 
-### Shared Modules
+### VJ Conductor — Control live visuals with head motion
 
-| Module | Role |
-| --- | --- |
-| `shared/sabera-core` | SABERA SDK integration, HUD (`HudScene`/`HudText`/`HudScheduler`), gestures |
-| `shared/sabera-simulator` | Simulator for development without the device (`SimGlassTransport`) |
-| `shared/communication/ts` | Node.js `BridgeServer` / browser `BrowserBridge` / OSC |
+![VJ Conductor — PC, Android and SABERA HUD conceptual diagram](08-vj-conductor/docs/overview.svg)
 
-### Tech Stack
+**Control live visuals with head motion.** Map head motion and taps to visual parameters; the PC renders the output.
 
-```
-Android: Kotlin 2.4 / AGP 9.4 / Jetpack Compose / compileSdk 37 / minSdk 31
-PC:      Node.js ≥22 / TypeScript 7 / Vite 8 / Vitest 5 / Three.js 0.187
-```
+**How it works:** Move head / tap → Tune mapping → Watch stage and HUD.
 
-### Documents
+**PC:** Required — visual rendering.
 
-- [MASTER_SPEC.md](MASTER_SPEC.md) — Formal specification
-- [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) — Development status
-- [AGENTS.md](AGENTS.md) — Instructions for AI agents
+[App guide](08-vj-conductor/README.md) · [Specification](08-vj-conductor/SPEC.md)
+
+---
+
+### Signal Vision — Test signal-data freshness and faults
+
+![Signal Vision — PC, Android and SABERA HUD conceptual diagram](09-signal-vision/docs/overview.svg)
+
+**Test signal-data freshness and faults.** Inject delay or loss into simulated signal data and study stale/unknown handling. Not for crossing or driving.
+
+**How it works:** Generate simulated data → Inject delay or loss → Observe stale / unknown.
+
+**PC:** Required for research demo — simulated signals and fault injection.
+
+[App guide](09-signal-vision/README.md) · [Specification](09-signal-vision/SPEC.md)
+
+---
+
+### Sensor Fusion Lab — Study motion-sensor performance
+
+![Sensor Fusion Lab — PC, Android and SABERA HUD conceptual diagram](10-sensor-fusion-lab/docs/overview.svg)
+
+**Study motion-sensor performance.** Estimate head pose; calibrate, record and compare sensor traces.
+
+**How it works:** Move head → Calibrate / record → Compare HUD and traces.
+
+**PC:** Capture/calibration on Android; needed for PC analysis.
+
+[App guide](10-sensor-fusion-lab/README.md) · [Specification](10-sensor-fusion-lab/SPEC.md)
+
+
+### Architecture and setup
+
+PC (Node.js / browser) ⇄ WebSocket ⇄ Android (Kotlin / Compose) ⇄ SABERA SDK / BLE ⇄ SABERA (HUD, touch, IMU).
+
+Some Android-side processing is designed to work without PC integration, but standalone operation has not been verified. All ten full demos provide PC companion apps.
+
+Shared modules: `sabera-core`, `sabera-simulator`, `sensor-fusion`, `communication`, `design-system`.
+
+Android: Kotlin / Compose / compileSdk 37 / minSdk 31. PC: Node.js 22+ / TypeScript / Vite / Three.js / Vitest.
+
+- [Demo runbook](DEMO_RUNBOOK.md) · [Master spec](MASTER_SPEC.md) · [Development status](DEVELOPMENT_STATUS.md) · [Agent instructions](AGENTS.md)

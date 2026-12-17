@@ -2,6 +2,17 @@
 
 ## 概要
 
+![Agent Commander — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**AIエージェントの進捗を見守る。** 複数のAI作業の進捗とレビュー待ちを確認する。危険な操作の承認はPCで人が行う。
+
+**使い方:** PCからイベントを配信 → スマホでセッション確認 → グラスでレビューを確認・保留。
+
+**PC:** 必須（エージェントイベント配信）。
+
+> 図は説明用の概念図です。画面キャプチャではなく、数値も表示例です。実機動作は未確認です。
+
+
 AIコーディングエージェントの進行状況をSABERAスマートグラスで観測し、レビュー要求を確認するHMIアプリです。
 
 - エージェントのワークフローフェーズ（計画→実装→テスト→レビュー→完了）をリアルタイム表示
@@ -43,6 +54,17 @@ ANDROID_HOME=/path/to/sdk ./gradlew :app:assembleDebug
 ---
 
 ## Overview
+
+![Agent Commander — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**Monitor AI agent progress.** Monitor multiple AI sessions and pending reviews. Risky actions require human decisions on the PC.
+
+**How it works:** Stream PC events → Inspect sessions → Acknowledge / defer review.
+
+**PC:** Required — agent event source.
+
+> Conceptual illustration with example values; not a screenshot. Real-device operation is unverified.
+
 
 An HMI app for observing AI coding agent progress and confirming review requests on SABERA smart glasses.
 

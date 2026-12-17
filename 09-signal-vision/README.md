@@ -2,6 +2,17 @@
 
 ## 概要
 
+![Signal Vision — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**通信欠損と信号データの鮮度を検証。** 仮想交差点の信号データに欠落や遅延を注入し、不明・期限切れの扱いを研究する。横断・運転には使用しない。
+
+**使い方:** PCで仮想信号を生成 → 遅延・欠落を注入 → HUDが不明・期限切れに変化。
+
+**PC:** 研究デモに必須（仮想信号・障害注入）。
+
+> 図は説明用の概念図です。画面キャプチャではなく、数値も表示例です。実機動作は未確認です。
+
+
 信号データ研究用HMIアプリです。シミュレーター・リプレイ・認可済みLIVEデータをSABERAスマートグラスで観測し、フォルト注入（遅延・欠落・順序逆転・異ID）を研究目的で試験できます。
 
 - 信号フェーズ（赤・青・遷移・不明）と鮮度状態をリアルタイム表示
@@ -42,6 +53,17 @@ ANDROID_HOME=/path/to/sdk ./gradlew :app:assembleDebug
 ---
 
 ## Overview
+
+![Signal Vision — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**Test signal-data freshness and faults.** Inject delay or loss into simulated signal data and study stale/unknown handling. Not for crossing or driving.
+
+**How it works:** Generate simulated data → Inject delay or loss → Observe stale / unknown.
+
+**PC:** Required for research demo — simulated signals and fault injection.
+
+> Conceptual illustration with example values; not a screenshot. Real-device operation is unverified.
+
 
 A signal data research HMI app. Observe simulator, replay, and authorized LIVE signal data on SABERA smart glasses, with fault injection (delay, drop, reorder, wrong ID) for research purposes.
 

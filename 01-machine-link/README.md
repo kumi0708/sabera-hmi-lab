@@ -4,6 +4,17 @@
 
 ## 日本語
 
+![Machine Link — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**仮想工場をグラスから監視・操作。** 工場の設備状態を手元の画面を見ずに確認する。
+
+**使い方:** 仮想設備を選択 → スマホで安全確認・開始 → 稼働状態をHUDで確認。
+
+**PC:** 必須（仮想設備の状態管理）。
+
+> 図は説明用の概念図です。画面キャプチャではなく、数値も表示例です。実機動作は未確認です。
+
+
 装着型の双方向機械 HMI。PC 上の仮想生産セル（搬送コンベア・回転台・検査ゲート）を、SABERA グラスとスマホから監視・操作します。手元の画面を見ずに対象と状態を確かめ、「要求した操作」と「実際に実行された結果」が一致したかをグラスで確認できることを目指します。仕様は [SPEC.md](SPEC.md)。
 
 > **状態: 開発中** — PC 側は実装済み。Android 操作端末アプリは debug APK のビルド・単体テスト・lint まで通っています（Linux で確認）。**端末へのインストールと実機（SABERA）での確認はまだです**。詳細は [docs/TEST_REPORT.md](docs/TEST_REPORT.md)。
@@ -88,6 +99,17 @@ $env:ML_IT_PORT = "8701"; $env:ML_IT_CODE = "123456"
 - [マスター仕様](../MASTER_SPEC.md) / [開発進捗](../DEVELOPMENT_STATUS.md)
 
 ## English
+
+![Machine Link — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**Monitor and control a virtual factory.** Observe equipment without looking down at a screen.
+
+**How it works:** Select equipment → Arm and start on phone → Check status on HUD.
+
+**PC:** Required — authoritative virtual equipment state.
+
+> Conceptual illustration with example values; not a screenshot. Real-device operation is unverified.
+
 
 A wearable, two-way machine HMI. You monitor and operate a virtual production cell on the PC (conveyor, turntable, inspection gate) from SABERA glasses and a phone. The goal is to confirm the target and its state without looking at a handheld screen, and to see on the glasses whether the requested operation matches what was actually executed. See [SPEC.md](SPEC.md) (Japanese).
 

@@ -6,6 +6,17 @@
 
 ## 日本語
 
+![Gesture Studio — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**頭の動きを操作コマンドに変える。** 頭の動きの認識・学習を行い、外部アプリの操作に活用する。
+
+**使い方:** 頭を動かす → スマホで認識・割り当て → PCで反応を確認。
+
+**PC:** 認識・登録は端末側。PC出力時に必要。
+
+> 図は説明用の概念図です。画面キャプチャではなく、数値も表示例です。実機動作は未確認です。
+
+
 SABERA スマートグラスの頭部動作を学習し、PC・Android・OSC 機器へのアクションにマッピングするスタジオアプリです。
 
 ### 主な機能
@@ -42,7 +53,7 @@ cd 02-gesture-studio/android
 - シミュレーター（JVM）: ユニットテスト 26 本 ✅
 - assembleDebug: ✅（`app-debug.apk` 生成済み）
 - 実機（SABERA）: **未確認**
-- PC ブリッジ / デスクトップ側: **未実装**
+- PC ブリッジ / デスクトップ側: **実装済み（Linuxビルド・テスト通過、実機未確認）**
 
 ### ディレクトリ構成
 
@@ -53,7 +64,7 @@ cd 02-gesture-studio/android
 │       ├── domain/    エンジン・プロトコル・HUD（Android 非依存）
 │       ├── control/   StudioController
 │       └── ui/        Compose タブ 6 枚
-├── desktop/           PC デスクトップ（未実装）
+├── desktop/           PC デスクトップ
 ├── SPEC.md
 └── README.md
 ```
@@ -61,6 +72,17 @@ cd 02-gesture-studio/android
 ---
 
 ## English
+
+![Gesture Studio — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
+
+**Turn head movements into controls.** Train head gestures and map recognition to external controls.
+
+**How it works:** Move head → Recognize and map → See PC response.
+
+**PC:** Recognition/training on Android; required for PC output.
+
+> Conceptual illustration with example values; not a screenshot. Real-device operation is unverified.
+
 
 A studio app for SABERA smart glasses that learns head-movement gestures and maps them to actions on PC, Android, or OSC devices.
 
@@ -95,4 +117,4 @@ cd 02-gesture-studio/android
 - JVM unit tests: 26 tests ✅
 - assembleDebug: ✅
 - Real hardware (SABERA): **not verified**
-- PC bridge / desktop side: **not implemented**
+- PC bridge / desktop side: **implemented (Linux build/tests passed; hardware unverified)**
