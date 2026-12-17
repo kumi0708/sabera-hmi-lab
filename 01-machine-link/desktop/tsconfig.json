@@ -1,4 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["src", "server", "test", "vite.config.ts"]
+  "include": [
+    "src",
+    "server",
+    "test",
+    "vite.config.ts",
+    "tools"
+  ]
 }

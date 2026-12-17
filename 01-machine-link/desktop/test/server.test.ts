@@ -101,6 +101,14 @@ async function armAndStart(op: Client, id: string) {
 }
 
 describe("MachineLinkServer（実ソケット結合）", () => {
+  it("操作端末が離脱したら古い運転表示を閉じる", async () => {
+    const { op, con } = await setup();
+    op.send("hud.mirror", { open: true, mode: "SIM", texts: [] });
+    await con.waitFor(e => e.type === "hud.mirror" && e.payload.open === true);
+    op.ws.close();
+    await con.waitFor(e => e.type === "hud.mirror" && e.payload.open === false);
+  });
+
   it("アーム→開始→停止の往復と、監視画面へのタイムライン配信", async () => {
     const { op, con } = await setup();
     await armAndStart(op, "conveyor");
@@ -113,6 +121,10 @@ describe("MachineLinkServer（実ソケット結合）", () => {
     const conState = await con.waitFor((e) => e.type === "machine.state");
     expect(Array.isArray(conState.payload.items)).toBe(true);
     expect(op.latestState()!.payload.items).toBeUndefined();
+    // ペアリングコードは監視画面にだけ届く
+    const pairing = await con.waitFor((e) => e.type === "machine.pairing");
+    expect(String(pairing.payload.code)).toMatch(/^\d{6}$/);
+    expect(op.inbox.some((e) => e.type === "machine.pairing")).toBe(false);
   });
 
   it("同じ commandId の再送は再実行せず前回の結果を返す", async () => {
@@ -170,6 +182,28 @@ describe("MachineLinkServer（実ソケット結合）", () => {
     expect(r.payload.reason).toBe("FAULT_ACTIVE");
   });
 
+  it("遅延中に離脱した端末の速度変更を破棄する", async () => {
+    const { op, server, con } = await setup();
+    server.cell.setProcessDelay(350, performance.now());
+    op.send("machine.command", { commandId: "old", equipmentId: "gate", action: "setSpeed", speedPct: 25, expectedRevision: 1 });
+    op.send("hud.mirror", { open: true, mode: "SIM", texts: [] });
+    await con.waitFor(e => e.type === "hud.mirror" && e.payload.open === true);
+    op.ws.close();
+    await new Promise(r => setTimeout(r, 450));
+    expect(server.cell.snapshot(performance.now()).equipment.find(q => q.equipmentId === "gate")?.speedPct).toBe(50);
+  });
+
+  it("停止は遅延待ちのアームを追い越して無効にする", async () => {
+    const { op, server } = await setup();
+    server.cell.setProcessDelay(700, performance.now());
+    op.send("machine.arm", { commandId: "slow-arm", equipmentId: "gate", expectedRevision: 1 });
+    op.send("machine.command", { commandId: "stop-now", equipmentId: "gate", action: "stop" });
+    await op.waitFor(e => e.type === "machine.result" && e.payload.commandId === "stop-now", 500);
+    const result = await op.waitFor(e => e.type === "machine.result" && e.payload.commandId === "slow-arm");
+    expect(result.payload.accepted).toBe(false);
+    expect(op.equipment("gate").mode).toBe("IDLE");
+  });
+
   it("処理遅延の注入中は結果の返送が遅れる", async () => {
     const { op, con } = await setup();
     con.send("machine.inject", { kind: "processDelay", ms: 300 });
@@ -193,5 +227,14 @@ describe("MachineLinkServer（実ソケット結合）", () => {
     expect(server.bridge.clients("operator")).toHaveLength(1);
     // 操作権が移っても運転は引き継がない（新しい端末はアームからやり直す）。
     expect(server.cell.equipment.get("conveyor")!.mode).toBe("STOPPED");
+  });
+
+  it("監視画面は操作端末より緩い途絶判定で、心拍が 1 秒間隔でも切られない", async () => {
+    const { con, op } = await setup();
+    const hello = con.inbox.find((e) => e.type === "hello")!;
+    expect(hello.payload.staleMs).toBe(5000);
+    expect(op.inbox.find((e) => e.type === "hello")!.payload.staleMs).toBe(500);
+    await new Promise((r) => setTimeout(r, 900));
+    expect(con.closed).toBe(false);
   });
 });

@@ -1,49 +1,9 @@
 # Projection Director
 
-[日本語](#日本語) | [English](#english)
-
 ## 日本語
 
-映像投影の構成や演出を、現場で確認しながら操作するディレクションツール。
-
-> **状態: 未着手** — 上記はアプリ名をもとにした仮の概要です。正式な内容は [MASTER_SPEC.md](../MASTER_SPEC.md) の確定後に更新します。
-
-### 主な機能
-
-仕様確定後に記載します。
-
-### 技術構成
-
-Kotlin / Androidを基本とします。追加の技術や連携機器は未定です。
-
-### ビルドと実行
-
-まだ実装がないため、ビルドできません。実装後に、このアプリ単独でのビルド、インストール、実行手順を記載します。
-
-### 関連文書
-
-- [プロジェクト全体](../README.md)
-- [開発進捗](../DEVELOPMENT_STATUS.md)
+開発中。ルートで `.\node_modules\.bin\vite.cmd 05-projection-director/desktop --host 127.0.0.1` を実行し、表示URLを開きます。四隅を選んで矢印キーで調整し、格子を確認します。保存先はブラウザー内です。1920×1080のPC用プレビューのみで、投影機・Androidは未接続です。
 
 ## English
 
-A direction tool for composing and controlling projected visuals on site.
-
-> **Status: Not started** — This is a provisional summary based on the app name. It will be updated once [MASTER_SPEC.md](../MASTER_SPEC.md) is finalized.
-
-### Features
-
-To be documented once the specification is finalized.
-
-### Technology
-
-Based on Kotlin / Android. Additional technologies and connected devices are yet to be decided.
-
-### Build and run
-
-There is no implementation to build yet. Steps to build, install, and run this app on its own will be added after implementation.
-
-### Related documents
-
-- [Project overview](../README.md)
-- [Development status](../DEVELOPMENT_STATUS.md)
+In development. Run `.\node_modules\.bin\vite.cmd 05-projection-director/desktop --host 127.0.0.1` at the repository root and open the printed URL. Select a corner and use arrow keys to adjust the grid. Presets use browser storage. The 1920×1080 PC preview has no projector or Android connection.

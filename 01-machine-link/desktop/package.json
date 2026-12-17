@@ -9,7 +9,8 @@
     "start": "vite build && tsx server/main.ts",
     "build": "vite build",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "fake-operator": "tsx tools/fake-operator.ts"
   },
   "dependencies": {
     "@sabera-hmi/communication": "0.1.0",
@@ -19,10 +20,12 @@
   "devDependencies": {
     "@types/node": "26.6.12",
     "@types/three": "0.187.0",
+    "@types/ws": "8.18.2",
     "concurrently": "10.1.0",
     "tsx": "4.23.16",
     "typescript": "7.0.2",
     "vite": "8.4.4",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "ws": "8.23.2"
   }
 }

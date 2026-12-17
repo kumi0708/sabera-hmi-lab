@@ -1,49 +1,21 @@
 # Machine Link
 
-[日本語](#日本語) | [English](#english)
-
 ## 日本語
 
-スマートグラスと機械・外部デバイスをつなぎ、状態の確認と操作を行うHMI。
+開発中。PC上の搬送コンベア、回転台、検査ゲートを操作する仮想設備デモです。SABERA実機には未接続です。
 
-> **状態: 未着手** — 上記はアプリ名をもとにした仮の概要です。正式な内容は [MASTER_SPEC.md](../MASTER_SPEC.md) の確定後に更新します。
+1. リポジトリ直下で `npm.cmd start -w 01-machine-link/desktop` を実行し、端末に表示された監視画面URLを開きます。URLとコードは共有しないでください。
+2. PCだけで試す場合は別端末で `npm.cmd run fake-operator -w 01-machine-link/desktop -- CODE` を実行します。CODEを画面のコードに置き換えると3設備が自動で始動します。終了はCtrl+Cです。
+3. 手動操作する場合は自動操作を終了し、[デモ手順](docs/DEMO.md)でAndroidを接続します。
 
-### 主な機能
-
-仕様確定後に記載します。
-
-### 技術構成
-
-Kotlin / Androidを基本とします。追加の技術や連携機器は未定です。
-
-### ビルドと実行
-
-まだ実装がないため、ビルドできません。実装後に、このアプリ単独でのビルド、インストール、実行手順を記載します。
-
-### 関連文書
-
-- [プロジェクト全体](../README.md)
-- [開発進捗](../DEVELOPMENT_STATUS.md)
+[仕様](SPEC.md) · [検証記録](docs/TEST_REPORT.md)
 
 ## English
 
-An HMI that links smart glasses to machines and external devices for monitoring and control.
+In development. Control a virtual conveyor, turntable and inspection gate on a PC. No SABERA hardware connection has been verified.
 
-> **Status: Not started** — This is a provisional summary based on the app name. It will be updated once [MASTER_SPEC.md](../MASTER_SPEC.md) is finalized.
+1. Run `npm.cmd start -w 01-machine-link/desktop` from the repository root. Open the printed console URL. Keep the URL and pairing code private.
+2. For a PC-only run, use a second terminal to run `npm.cmd run fake-operator -w 01-machine-link/desktop -- CODE` with the displayed code. This starts all three virtual machines automatically. Press Ctrl+C to quit.
+3. For manual control, stop the automatic operator and connect Android following the [demo guide](docs/DEMO.md).
 
-### Features
-
-To be documented once the specification is finalized.
-
-### Technology
-
-Based on Kotlin / Android. Additional technologies and connected devices are yet to be decided.
-
-### Build and run
-
-There is no implementation to build yet. Steps to build, install, and run this app on its own will be added after implementation.
-
-### Related documents
-
-- [Project overview](../README.md)
-- [Development status](../DEVELOPMENT_STATUS.md)
+[Specification](SPEC.md) · [Test report](docs/TEST_REPORT.md)

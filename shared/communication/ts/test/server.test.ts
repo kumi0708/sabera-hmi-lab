@@ -186,4 +186,18 @@ describe("CommandLedger", () => {
     l.record("c", { accepted: false });
     expect(l.previous("a")).toBeUndefined();
   });
+
+  it("roleTiming で役割ごとに途絶判定を変えられる", async () => {
+    const s = await newServer({ staleMs: 3000, roleTiming: { operator: { heartbeatMs: 50, staleMs: 200 } } });
+    const op = await TestClient.open(s.boundPort);
+    const hello = await op.hello({ pairingCode: s.pairingCode.code });
+    expect(hello.payload.heartbeatMs).toBe(50);
+    expect(hello.payload.staleMs).toBe(200);
+    const con = await TestClient.open(s.boundPort);
+    const ch = await con.hello({ role: "console", token: s.consoleToken });
+    expect(ch.payload.staleMs).toBe(3000);
+    await op.waitClosed(1000); // 心拍を送らない operator は 200ms 程度で切られる
+    await new Promise((r) => setTimeout(r, 300));
+    expect(con.closed).toBe(false);
+  });
 });

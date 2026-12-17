@@ -9,7 +9,7 @@
     "01-machine-link/desktop"
   ],
   "scripts": {
-    "test": "npm run test --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present && node --test 05-projection-director/desktop/preview.test.mjs 05-projection-director/desktop/warp.test.mjs 07-hidden-world/desktop/game.test.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build --workspaces --if-present"
   },

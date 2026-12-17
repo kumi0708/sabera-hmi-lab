@@ -59,7 +59,13 @@ export class MachineLinkServer {
   private lastConsoleSnap = 0;
   private lastOperatorSnap = 0;
   private lastOperatorRev = "";
+  private lastPairingPush = -Infinity;
   private queue: Promise<void> = Promise.resolve();
+  private stopEpoch = new Map<EquipmentId, number>();
+
+  private invalidatePending(id: EquipmentId): void {
+    this.stopEpoch.set(id, (this.stopEpoch.get(id) ?? 0) + 1);
+  }
   private hudMirror: JsonObject | null = null;
 
   constructor(private readonly opts: MachineLinkServerOptions) {
@@ -72,8 +78,10 @@ export class MachineLinkServer {
       pairingRoles: [ROLE_OPERATOR],
       consoleRoles: [ROLE_CONSOLE],
       exclusiveRoles: [ROLE_OPERATOR],
-      heartbeatMs: opts.heartbeatMs ?? 100,
-      staleMs: opts.watchdogMs ?? 500,
+      // 監視画面（ブラウザ）は背景タブでタイマーが間引かれるため緩く、操作端末だけをウォッチドッグ周期で見る。
+      heartbeatMs: 1000,
+      staleMs: 5000,
+      roleTiming: { [ROLE_OPERATOR]: { heartbeatMs: opts.heartbeatMs ?? 100, staleMs: opts.watchdogMs ?? 500 } },
       clock: this.clock,
       ...(opts.staticDir ? { staticDir: opts.staticDir } : {}),
       ...(opts.log ? { log: opts.log } : {}),
@@ -83,7 +91,11 @@ export class MachineLinkServer {
       onReady: (c) => this.onReady(c),
       onGone: (c, reason) => {
         // 操作端末の離脱・置き換えでは必ず止める。新しい端末は改めてアームからやり直す。
-        if (c.role === ROLE_OPERATOR && (reason === "superseded" || this.bridge.clients(ROLE_OPERATOR).length === 0)) this.cell.operatorGone(this.clock(), reason);
+        if (c.role === ROLE_OPERATOR && (reason === "superseded" || this.bridge.clients(ROLE_OPERATOR).length === 0)) {
+          this.cell.operatorGone(this.clock(), reason);
+          this.hudMirror = null;
+          this.bridge.broadcast("hud.mirror", (x) => x.role === ROLE_CONSOLE ? { open: false, mode: "SIM", texts: [] } : null);
+        }
       },
       onInbound: (c) => {
         if (c.role !== ROLE_OPERATOR) return true;
@@ -123,6 +135,12 @@ export class MachineLinkServer {
   }
 
   private broadcastIfDue(now: number): void {
+    if (now - this.lastPairingPush >= 1000) {
+      // ペアリングコードは認証済みの監視画面にだけ見せる。
+      this.lastPairingPush = now;
+      const pairing = this.bridge.pairingCode;
+      this.bridge.broadcast("machine.pairing", (c) => (c.role === ROLE_CONSOLE ? pairing : null));
+    }
     if (now - this.lastConsoleSnap >= 50) {
       this.lastConsoleSnap = now;
       const snap = this.cell.snapshot(now);
@@ -143,6 +161,7 @@ export class MachineLinkServer {
     if (c.role === ROLE_CONSOLE) {
       this.bridge.send(c, "machine.timeline", { events: this.cell.timelineSince(0).slice(-300) });
       if (this.hudMirror) this.bridge.send(c, "hud.mirror", this.hudMirror);
+      this.bridge.send(c, "machine.pairing", this.bridge.pairingCode);
     }
     this.bridge.send(c, "machine.state", this.cell.snapshot(this.clock()));
   }
@@ -186,6 +205,7 @@ export class MachineLinkServer {
           if (p.kind === "processDelay" && isInt(p.ms)) this.cell.setProcessDelay(p.ms, now);
           return;
         case "machine.consoleStop":
+          for (const id of EQUIPMENT_IDS) this.invalidatePending(id);
           // PC 側からの全停止（停止方向の操作だけを許す）。
           for (const id of EQUIPMENT_IDS) this.cell.command({ commandId: `console-${e.id}-${id}`, equipmentId: id, action: "stop" }, now, e.id);
           return;
@@ -195,19 +215,35 @@ export class MachineLinkServer {
 
   /** 命令を順番に処理する。処理遅延の注入中は遅らせる。同じ commandId は二度実行しない。 */
   private enqueueCommand(c: BridgeClient, e: Envelope, commandId: unknown, run: () => ResultPayload): void {
-    this.queue = this.queue.then(async () => {
-      const delay = this.cell.processDelayMs;
-      if (delay > 0) await new Promise((r) => setTimeout(r, delay));
+    const id = e.payload.equipmentId;
+    const epoch = isEq(id) ? this.stopEpoch.get(id) : undefined;
+    const stopping = e.type === "machine.command" && e.payload.action === "stop";
+    const execute = () => {
+      if (!this.bridge.clients(ROLE_OPERATOR).includes(c)) return;
       let result: ResultPayload;
       const prev = isStr(commandId) ? this.ledger.previous(commandId) : undefined;
       if (prev) {
         result = prev; // 重複: 前回の結果を返し、再実行しない
       } else {
-        result = run();
+        if (isEq(id) && epoch !== this.stopEpoch.get(id)) {
+          result = { ...this.schemaReject(e.payload, e.type === "machine.arm" ? "arm" : String(e.payload.action)),
+            reason: "INVALID_STATE", reasonText: "停止要求により取り消しました" };
+        } else {
+          result = run();
+          if (stopping && result.accepted && isEq(id)) this.invalidatePending(id);
+        }
         if (isStr(commandId)) this.ledger.record(commandId, result);
       }
       this.bridge.send(c, "machine.result", result);
       this.broadcastIfDue(this.clock());
+    };
+    // 停止は遅延注入や先行命令を待たない。
+    if (stopping) return execute();
+    this.queue = this.queue.then(async () => {
+      if (!this.bridge.clients(ROLE_OPERATOR).includes(c)) return;
+      const delay = this.cell.processDelayMs;
+      if (delay > 0) await new Promise((r) => setTimeout(r, delay));
+      execute();
     });
   }
 
