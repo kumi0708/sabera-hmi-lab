@@ -2,48 +2,97 @@
 
 [日本語](#日本語) | [English](#english)
 
+---
+
 ## 日本語
 
-ジェスチャー操作を作成、調整、検証するためのスタジオ。
-
-> **状態: 未着手** — 上記はアプリ名をもとにした仮の概要です。正式な内容は [MASTER_SPEC.md](../MASTER_SPEC.md) の確定後に更新します。
+SABERA スマートグラスの頭部動作を学習し、PC・Android・OSC 機器へのアクションにマッピングするスタジオアプリです。
 
 ### 主な機能
 
-仕様確定後に記載します。
+| 機能 | 説明 |
+|------|------|
+| 校正 | 3 秒間の静止で頭部の基準位置を記録 |
+| プリセット認識 | NOD / SHAKE / TILT 4 方向 / STATIC_HOLD の 6 種 |
+| カスタムジェスチャー | 5 サンプル以上を収録し DTW で学習・認識 |
+| マッピング | 認識結果を PC_KEY / LOCAL / OSC / NONE にバインド |
+| PC ブリッジ | WebSocket（ポート 8704）経由で PC と接続 |
+| HUD | グラス画面にリアルタイム状態を表示 |
 
 ### 技術構成
 
-Kotlin / Androidを基本とします。追加の技術や連携機器は未定です。
+- Android（Kotlin + Jetpack Compose）
+- 共有モジュール: `sabera-core`, `sabera-simulator`, `communication`, `design-system`, `sensor-fusion`
+- 認識エンジン: DTW（正規化長 24 フレーム）+ HeadGestureDetector（NOD / SHAKE）+ 閾値ベース（TILT / STATIC_HOLD）
+- PC 通信: `BridgeClient`（WebSocket プロトコル v1）
 
 ### ビルドと実行
 
-まだ実装がないため、ビルドできません。実装後に、このアプリ単独でのビルド、インストール、実行手順を記載します。
+```bash
+# ビルド（JDK 17 + Android SDK が必要）
+cd 02-gesture-studio/android
+./gradlew :app:assembleDebug
 
-### 関連文書
+# ユニットテスト（PC 環境で実行可能）
+./gradlew :app:testDebugUnitTest
+```
 
-- [プロジェクト全体](../README.md)
-- [開発進捗](../DEVELOPMENT_STATUS.md)
+### 動作確認状況
+
+- シミュレーター（JVM）: ユニットテスト 26 本 ✅
+- assembleDebug: ✅（`app-debug.apk` 生成済み）
+- 実機（SABERA）: **未確認**
+- PC ブリッジ / デスクトップ側: **未実装**
+
+### ディレクトリ構成
+
+```
+02-gesture-studio/
+├── android/           Android アプリ本体
+│   └── app/src/main/kotlin/dev/saberahmilab/gesturestudio/
+│       ├── domain/    エンジン・プロトコル・HUD（Android 非依存）
+│       ├── control/   StudioController
+│       └── ui/        Compose タブ 6 枚
+├── desktop/           PC デスクトップ（未実装）
+├── SPEC.md
+└── README.md
+```
+
+---
 
 ## English
 
-A studio for creating, tuning, and testing gesture-based interactions.
+A studio app for SABERA smart glasses that learns head-movement gestures and maps them to actions on PC, Android, or OSC devices.
 
-> **Status: Not started** — This is a provisional summary based on the app name. It will be updated once [MASTER_SPEC.md](../MASTER_SPEC.md) is finalized.
+### Key Features
 
-### Features
+| Feature | Description |
+|---------|-------------|
+| Calibration | 3-second hold to record head reference |
+| Preset gestures | NOD, SHAKE, TILT (4 dirs), STATIC_HOLD — 6 total |
+| Custom gestures | Record 5+ samples, recognized via DTW |
+| Mapping | Bind recognized gestures to PC_KEY / LOCAL / OSC / NONE |
+| PC bridge | WebSocket on port 8704 |
+| HUD | Real-time status on the glass display |
 
-To be documented once the specification is finalized.
+### Tech Stack
 
-### Technology
+- Android (Kotlin + Jetpack Compose)
+- Shared modules: `sabera-core`, `sabera-simulator`, `communication`, `design-system`, `sensor-fusion`
+- Recognition: DTW (24-frame resampled), HeadGestureDetector (NOD/SHAKE), threshold-based (TILT/STATIC_HOLD)
+- PC comms: `BridgeClient` (WebSocket protocol v1)
 
-Based on Kotlin / Android. Additional technologies and connected devices are yet to be decided.
+### Build & Run
 
-### Build and run
+```bash
+cd 02-gesture-studio/android
+./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest
+```
 
-There is no implementation to build yet. Steps to build, install, and run this app on its own will be added after implementation.
+### Verification Status
 
-### Related documents
-
-- [Project overview](../README.md)
-- [Development status](../DEVELOPMENT_STATUS.md)
+- JVM unit tests: 26 tests ✅
+- assembleDebug: ✅
+- Real hardware (SABERA): **not verified**
+- PC bridge / desktop side: **not implemented**
