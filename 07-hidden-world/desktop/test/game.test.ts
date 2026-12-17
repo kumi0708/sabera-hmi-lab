@@ -24,6 +24,20 @@ function setup(opts: { tutorial?: boolean; seed?: number } = {}) {
 }
 
 describe("ゲーム進行", () => {
+  it("100 seedで本編3問を連続クリアし、結果までseedを公開しない", () => {
+    for (let seed = 1; seed <= 100; seed++) {
+      const { g, at, solve, now } = setup({ seed });
+      expect(g.control({ action: "start" }, now()).ok).toBe(true);
+      for (const stage of [1, 2, 3]) {
+        expect(g.currentStage).toBe(stage);
+        expect(JSON.stringify(g.publicFor("operator", now()))).not.toContain('"seed"');
+        solve();
+        at(STAGE_CLEAR_MS);
+      }
+      expect(g.publicFor("operator", now()).result).toMatchObject({ outcome: "escaped", seed });
+    }
+  });
+
   it("Decoder がいないと開始できない", () => {
     const g = new HiddenWorldGame();
     g.setRoles({ operator: true, decoder: false }, 0);

@@ -1,5 +1,6 @@
 // 操作パネル。表示と入力だけを持ち、判定（形の検証・ロック・履歴）はすべて PC サーバーが行う。
 import "./style.css";
+import { nudgeDelta } from "./nudge.ts";
 import { BrowserBridge, bridgeUrlFromLocation, tokenFromLocation } from "@sabera-hmi/communication/browser";
 import {
   APP_ID,
@@ -343,8 +344,8 @@ new ResizeObserver(() => layoutPreview()).observe(wrap);
 function nudge(dir: string, fine: boolean): void {
   if (!state) return;
   const step = fine ? state.finePx : state.stepPx;
-  const d = { up: [0, -step], down: [0, step], left: [-step, 0], right: [step, 0] }[dir];
-  if (d) queueAdjust(state.selectedCorner, d[0]!, d[1]!);
+  const d = nudgeDelta(dir, step);
+  if (d) queueAdjust(state.selectedCorner, d[0], d[1]);
 }
 
 // D パッドは押しっぱなしで繰り返す（最初 350ms 待ってから 80ms 毎）

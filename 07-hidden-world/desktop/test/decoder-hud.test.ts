@@ -116,6 +116,7 @@ describe("Decoder HUD", () => {
       mkdirSync(fileURLToPath(new URL("./fixtures/", import.meta.url)), { recursive: true });
       writeFileSync(FIXTURE, json);
     }
-    expect(readFileSync(FIXTURE, "utf8")).toBe(json);
+    // Windows のチェックアウトで変換された改行だけを正規化する。
+    expect(readFileSync(FIXTURE, "utf8").replace(/\r\n/g, "\n")).toBe(json);
   });
 });

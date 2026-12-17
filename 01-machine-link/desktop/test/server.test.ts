@@ -101,6 +101,14 @@ async function armAndStart(op: Client, id: string) {
 }
 
 describe("MachineLinkServer（実ソケット結合）", () => {
+  it("操作端末が離脱したら古い運転表示を閉じる", async () => {
+    const { op, con } = await setup();
+    op.send("hud.mirror", { open: true, mode: "SIM", texts: [] });
+    await con.waitFor(e => e.type === "hud.mirror" && e.payload.open === true);
+    op.ws.close();
+    await con.waitFor(e => e.type === "hud.mirror" && e.payload.open === false);
+  });
+
   it("アーム→開始→停止の往復と、監視画面へのタイムライン配信", async () => {
     const { op, con } = await setup();
     await armAndStart(op, "conveyor");
@@ -172,6 +180,44 @@ describe("MachineLinkServer（実ソケット結合）", () => {
     op.send("machine.arm", { commandId: "arm-f", equipmentId: "gate", expectedRevision: rev });
     const r = await op.waitFor((e) => e.type === "machine.result" && e.payload.commandId === "arm-f");
     expect(r.payload.reason).toBe("FAULT_ACTIVE");
+  });
+
+  it("遅延中に離脱した端末の速度変更を破棄する", async () => {
+    const { op, server, con } = await setup();
+    server.cell.setProcessDelay(350, performance.now());
+    op.send("machine.command", { commandId: "old", equipmentId: "gate", action: "setSpeed", speedPct: 25, expectedRevision: 1 });
+    op.send("hud.mirror", { open: true, mode: "SIM", texts: [] });
+    await con.waitFor(e => e.type === "hud.mirror" && e.payload.open === true);
+    op.ws.close();
+    await new Promise(r => setTimeout(r, 450));
+    expect(server.cell.snapshot(performance.now()).equipment.find(q => q.equipmentId === "gate")?.speedPct).toBe(50);
+  });
+
+  it("停止は遅延待ちのアームを追い越して無効にする", async () => {
+    const { op, server } = await setup();
+    server.cell.setProcessDelay(700, performance.now());
+    op.send("machine.arm", { commandId: "slow-arm", equipmentId: "gate", expectedRevision: 1 });
+    op.send("machine.command", { commandId: "stop-now", equipmentId: "gate", action: "stop" });
+    await op.waitFor(e => e.type === "machine.result" && e.payload.commandId === "stop-now", 500);
+    const result = await op.waitFor(e => e.type === "machine.result" && e.payload.commandId === "slow-arm");
+    expect(result.payload.accepted).toBe(false);
+    expect(op.equipment("gate").mode).toBe("IDLE");
+  });
+
+  it("PC全停止で遅延中の操作を取り消し、新しい操作は受け付ける", async () => {
+    const { op, con, server } = await setup();
+    server.cell.setProcessDelay(500, performance.now());
+    const arm = { equipmentId: "gate", expectedRevision: Number(op.equipment("gate").revision) };
+    op.send("machine.arm", { ...arm, commandId: "before-stop" });
+    op.send("hud.mirror", { open: true, mode: "SIM", texts: [] });
+    await con.waitFor(e => e.type === "hud.mirror" && e.payload.open === true);
+    con.send("machine.consoleStop", {});
+    const old = await op.waitFor(e => e.type === "machine.result" && e.payload.commandId === "before-stop");
+    expect(old.payload).toMatchObject({ accepted: false, reason: "INVALID_STATE" });
+    server.cell.setProcessDelay(0, performance.now());
+    op.send("machine.arm", { ...arm, commandId: "after-stop" });
+    const next = await op.waitFor(e => e.type === "machine.result" && e.payload.commandId === "after-stop");
+    expect(next.payload.accepted).toBe(true);
   });
 
   it("処理遅延の注入中は結果の返送が遅れる", async () => {
