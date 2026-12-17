@@ -1,49 +1,77 @@
-# Agent Commander
+# 04 Agent Commander
 
-[日本語](#日本語) | [English](#english)
+## 概要
 
-## 日本語
+AIコーディングエージェントの進行状況をSABERAスマートグラスで観測し、レビュー要求を確認するHMIアプリです。
 
-複数のAIエージェントへの指示と、進行状況の把握を行うコマンドセンター。
+- エージェントのワークフローフェーズ（計画→実装→テスト→レビュー→完了）をリアルタイム表示
+- 複数セッションを同時監視
+- 保留中のレビュー要求をグラスから「確認済み」にマーク可能
+- **安全制約**: グラスからは確認・保留のみ。シェル実行・Git Push等の承認はPC上の公式ツールで人間が実行。
 
-> **状態: 未着手** — 上記はアプリ名をもとにした仮の概要です。正式な内容は [MASTER_SPEC.md](../MASTER_SPEC.md) の確定後に更新します。
+## アーキテクチャ
 
-### 主な機能
+| レイヤー | ファイル | 役割 |
+|---|---|---|
+| ドメイン | `AcProtocol`, `AcEngine`, `AcHud` | セッション管理・重複排除・HUD構築 |
+| コントロール | `AcController` | ブリッジ接続・グラス連携 |
+| ViewModel | `AcViewModel` | UI状態管理 |
+| UI | `AcScreen`, `SessionsTab`, `ReviewsTab`, `ConnectTab` | Jetpack Compose 3タブUI |
 
-仕様確定後に記載します。
+## 接続
 
-### 技術構成
+```
+PC ブリッジサーバー (port 8708) ←→ Agent Commander (Android)
+                                 ←→ SABERA グラス (SDK)
+```
 
-Kotlin / Androidを基本とします。追加の技術や連携機器は未定です。
+## テスト
 
-### ビルドと実行
+JVM ユニットテスト: `AcProtocolTest` (4件), `AcEngineTest` (13件)
 
-まだ実装がないため、ビルドできません。実装後に、このアプリ単独でのビルド、インストール、実行手順を記載します。
+```bash
+cd android && ./gradlew :app:testDebugUnitTest
+```
 
-### 関連文書
+## ビルド
 
-- [プロジェクト全体](../README.md)
-- [開発進捗](../DEVELOPMENT_STATUS.md)
+```bash
+cd android
+ANDROID_HOME=/path/to/sdk ./gradlew :app:assembleDebug
+```
 
-## English
+---
 
-A command center for directing multiple AI agents and tracking their progress.
+## Overview
 
-> **Status: Not started** — This is a provisional summary based on the app name. It will be updated once [MASTER_SPEC.md](../MASTER_SPEC.md) is finalized.
+An HMI app for observing AI coding agent progress and confirming review requests on SABERA smart glasses.
 
-### Features
+- Real-time display of agent workflow phases (Plan→Implement→Test→Review→Done)
+- Monitor multiple sessions simultaneously
+- Mark pending review requests as acknowledged from the glasses
+- **Safety constraint**: Glasses are for acknowledgment only. Shell execution, Git push approvals, etc. must be performed by a human using official PC tools.
 
-To be documented once the specification is finalized.
+## Architecture
 
-### Technology
+| Layer | File | Role |
+|---|---|---|
+| Domain | `AcProtocol`, `AcEngine`, `AcHud` | Session management, deduplication, HUD construction |
+| Control | `AcController` | Bridge connection, glass integration |
+| ViewModel | `AcViewModel` | UI state management |
+| UI | `AcScreen`, `SessionsTab`, `ReviewsTab`, `ConnectTab` | Jetpack Compose 3-tab UI |
 
-Based on Kotlin / Android. Additional technologies and connected devices are yet to be decided.
+## Connection
 
-### Build and run
+```
+PC Bridge Server (port 8708) ←→ Agent Commander (Android)
+                             ←→ SABERA Glasses (SDK)
+```
 
-There is no implementation to build yet. Steps to build, install, and run this app on its own will be added after implementation.
+## Tests
 
-### Related documents
+JVM unit tests: `AcProtocolTest` (4), `AcEngineTest` (13)
 
-- [Project overview](../README.md)
-- [Development status](../DEVELOPMENT_STATUS.md)
+## Build Status
+
+ビルド確認: シミュレーターなし / 実機なし（CIビルドのみ確認済み）
+Build status: No simulator / No physical device (CI build only verified)

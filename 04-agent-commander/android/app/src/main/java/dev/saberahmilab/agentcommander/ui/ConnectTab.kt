@@ -1,0 +1,78 @@
+package dev.saberahmilab.agentcommander.ui
+
+import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import dev.saberahmilab.agentcommander.AcViewModel
+import dev.saberahmilab.agentcommander.domain.AcProtocol
+import dev.saberahmilab.comm.BridgeState
+import dev.saberahmilab.design.StatusChip
+import dev.saberahmilab.design.Tone
+
+@Composable
+fun ConnectTab(vm: AcViewModel, modifier: Modifier = Modifier) {
+    val activity = LocalActivity.current
+    val state by vm.bridgeState.collectAsState()
+    var portText by rememberSaveable { mutableStateOf(AcProtocol.DEFAULT_PORT.toString()) }
+
+    Column(
+        modifier = modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        val (label, tone) = when (state) {
+            is BridgeState.Idle -> "未接続" to Tone.NEUTRAL
+            is BridgeState.Connecting, is BridgeState.Authenticating -> "接続中" to Tone.INFO
+            is BridgeState.NeedsPairing -> "ペアリング待ち" to Tone.WARN
+            is BridgeState.Ready -> "接続済み" to Tone.OK
+            is BridgeState.Stale, is BridgeState.Reconnecting -> "再接続中" to Tone.WARN
+        }
+        StatusChip(text = label, tone = tone)
+
+        OutlinedTextField(
+            value = portText,
+            onValueChange = { portText = it },
+            label = { Text("ポート番号") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        Button(
+            onClick = {
+                val port = portText.toIntOrNull() ?: AcProtocol.DEFAULT_PORT
+                vm.connectBridge(port)
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("PCブリッジ接続") }
+
+        Button(
+            onClick = { vm.disconnectBridge() },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("切断") }
+
+        Button(
+            onClick = { activity?.let { vm.connectGlassSdk(it) } },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("グラス接続 (SDK)") }
+
+        Button(
+            onClick = { vm.loadDemo() },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("デモデータ読み込み") }
+    }
+}

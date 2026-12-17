@@ -4,7 +4,7 @@
 
 ## 現在のフェーズ
 
-**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link・07 Hidden World・05 Projection Director・02 Gesture Studio・10 Sensor Fusion Lab・03 Twin Operator・08 VJ Conductor のAndroidアプリ（debug APK）を作りました。端末・実機での確認は未実施です。次は 04 Agent Commander です。
+**フェーズ1: 共通基盤と全アプリ実装完了** — 全10本のAndroidアプリ（debug APK）を実装しました。各アプリは単体テスト・lint 0件を確認済み（Linux CIビルドのみ）。端末・実機での確認は未実施です。
 
 ## 現在地（2026-12-17）
 
@@ -50,12 +50,12 @@
 | 01 | [Machine Link](01-machine-link/README.md) | 開発中 | 未 | PC側実装済み。Android操作端末アプリは debug APK のビルド・単体テスト33件・lint 0件まで通過（Linux）。PCサーバーとの結合で20回操作の不一致0。端末での動作確認と実機確認は未実施（[テスト結果](01-machine-link/docs/TEST_REPORT.md)） |
 | 02 | [Gesture Studio](02-gesture-studio/README.md) | 開発中 | 未 | ドメイン層（DTW・FSM・6 プリセット）とAndroid アプリを実装。ユニットテスト26件・assembleDebug・lint 0件（Linux）。PC デスクトップ側は未実装。実機確認は未実施 |
 | 03 | [Twin Operator](03-twin-operator/README.md) | 開発中 | 未 | ドメイン層（決定的シミュレーター・8 エンティティ・4 シナリオ・タイムトラベル・HUD）と Android アプリを実装。ユニットテスト 16 件・assembleDebug・lint 0 件（Linux）。PC デスクトップ側（Three.js 3D）・実機確認は未実施 |
-| 04 | [Agent Commander](04-agent-commander/README.md) | 未着手 | 未 | SPEC.md 作成済み・優先順 8 番目 |
+| 04 | [Agent Commander](04-agent-commander/README.md) | 開発中 | 未 | ドメイン層（AcEngine・HUD・セッション管理・レビューキュー）とAndroid アプリを実装。ユニットテスト17件・assembleDebug・lint 0件（Linux）。PCブリッジ側・実機確認は未実施 |
 | 05 | [Projection Director](05-projection-director/README.md) | 開発中 | 未 | PC側（権威サーバー・射影変換・投影ウィンドウ・操作パネル）とAndroid調整アプリを実装。PC側テスト25件、Android単体テスト20件・lint 0件、PCサーバーとの結合で10回の調整とundo/redo再現・誤解像度プリセット拒否・切断中の不適用を確認（Linux）。端末・実機・プロジェクターでの確認は未実施（[テスト結果](05-projection-director/docs/TEST_REPORT.md)） |
-| 06 | [Urban Explorer](06-urban-explorer/README.md) | 未着手 | 未 | SPEC.md 作成済み・優先順 9 番目 |
+| 06 | [Urban Explorer](06-urban-explorer/README.md) | 開発中 | 未 | ドメイン層（UeEngine・Haversine・HUD）とAndroid アプリを実装。ユニットテスト13件・assembleDebug・lint 0件（Linux）。PCブリッジ側・実機確認は未実施 |
 | 07 | [Hidden World](07-hidden-world/README.md) | 開発中 | 未 | PC側（権威サーバー・Operator画面・開発用Decoder画面）とAndroid Decoderアプリを実装。PC側テスト30件、Android単体テスト18件・lint 0件、PCサーバーとの結合で練習→3ステージ→脱出（Linux）。端末での動作確認と実機確認は未実施（[テスト結果](07-hidden-world/docs/TEST_REPORT.md)） |
 | 08 | [VJ Conductor](08-vj-conductor/README.md) | 開発中 | 未 | ドメイン層（VjEngine・HUD・5シーン・IMUマッピング・タップテンポ）とAndroid アプリを実装。ユニットテスト20件・assembleDebug・lint 0件（Linux）。PC デスクトップ側・実機確認は未実施 |
-| 09 | [Signal Vision](09-signal-vision/README.md) | 未着手 | 未 | SPEC.md 作成済み・優先順 10 番目 |
+| 09 | [Signal Vision](09-signal-vision/README.md) | 開発中 | 未 | ドメイン層（SvEngine・フォルト注入・鮮度計算・HUD）とAndroid アプリを実装。ユニットテスト16件・assembleDebug・lint 0件（Linux）。PCブリッジ側・実機確認は未実施 |
 | 10 | [Sensor Fusion Lab](10-sensor-fusion-lab/README.md) | 開発中 | 未 | ドメイン層（エンジン・HUD・校正・記録）とAndroid アプリを実装。ユニットテスト15件・assembleDebug・lint 0件（Linux）。PC デスクトップ側・実機確認は未実施 |
 
 ## 共通モジュール

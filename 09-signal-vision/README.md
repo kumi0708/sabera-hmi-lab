@@ -1,49 +1,75 @@
-# Signal Vision
+# 09 Signal Vision
 
-[日本語](#日本語) | [English](#english)
+## 概要
 
-## 日本語
+信号データ研究用HMIアプリです。シミュレーター・リプレイ・認可済みLIVEデータをSABERAスマートグラスで観測し、フォルト注入（遅延・欠落・順序逆転・異ID）を研究目的で試験できます。
 
-目に見えない信号やデータを可視化する作品。
+- 信号フェーズ（赤・青・遷移・不明）と鮮度状態をリアルタイム表示
+- フォルト注入: delay, drop, reorder, wrong_id
+- **安全制約**: 「進め」「渡れ」等の行動指示を一切生成しない。公道横断・運転には使用しない。グラスに常時「RESEARCH / NOT FOR CROSSING」ラベルを表示。
 
-> **状態: 未着手** — 上記はアプリ名をもとにした仮の概要です。正式な内容は [MASTER_SPEC.md](../MASTER_SPEC.md) の確定後に更新します。
+## アーキテクチャ
 
-### 主な機能
+| レイヤー | ファイル | 役割 |
+|---|---|---|
+| ドメイン | `SvProtocol`, `SvEngine`, `SvHud` | フレーム管理・鮮度計算・HUD構築 |
+| コントロール | `SvController` | ブリッジ接続・フォルト注入 |
+| ViewModel | `SvViewModel` | UI状態管理 |
+| UI | `SvScreen`, `MonitorTab`, `FrameListTab`, `SvConnectTab` | 3タブUI |
 
-仕様確定後に記載します。
+## 接続
 
-### 技術構成
+```
+PC ブリッジサーバー (port 8710) ←→ Signal Vision (Android)
+                                ←→ SABERA グラス (SDK)
+```
 
-Kotlin / Androidを基本とします。追加の技術や連携機器は未定です。
+## テスト
 
-### ビルドと実行
+JVM ユニットテスト: `SvProtocolTest` (4件), `SvEngineTest` (12件)
 
-まだ実装がないため、ビルドできません。実装後に、このアプリ単独でのビルド、インストール、実行手順を記載します。
+```bash
+cd android && ./gradlew :app:testDebugUnitTest
+```
 
-### 関連文書
+## ビルド
 
-- [プロジェクト全体](../README.md)
-- [開発進捗](../DEVELOPMENT_STATUS.md)
+```bash
+cd android
+ANDROID_HOME=/path/to/sdk ./gradlew :app:assembleDebug
+```
 
-## English
+---
 
-A work that visualizes otherwise invisible signals and data.
+## Overview
 
-> **Status: Not started** — This is a provisional summary based on the app name. It will be updated once [MASTER_SPEC.md](../MASTER_SPEC.md) is finalized.
+A signal data research HMI app. Observe simulator, replay, and authorized LIVE signal data on SABERA smart glasses, with fault injection (delay, drop, reorder, wrong ID) for research purposes.
 
-### Features
+- Real-time display of signal phase (red, green, transition, unknown) and freshness state
+- Fault injection: delay, drop, reorder, wrong_id
+- **Safety constraint**: Never generates "proceed" or "cross" action directives. Must not be used for road crossing or driving. Always shows "RESEARCH / NOT FOR CROSSING" label on the glasses.
 
-To be documented once the specification is finalized.
+## Architecture
 
-### Technology
+| Layer | File | Role |
+|---|---|---|
+| Domain | `SvProtocol`, `SvEngine`, `SvHud` | Frame management, freshness calculation, HUD construction |
+| Control | `SvController` | Bridge connection, fault injection |
+| ViewModel | `SvViewModel` | UI state management |
+| UI | `SvScreen`, `MonitorTab`, `FrameListTab`, `SvConnectTab` | 3-tab UI |
 
-Based on Kotlin / Android. Additional technologies and connected devices are yet to be decided.
+## Connection
 
-### Build and run
+```
+PC Bridge Server (port 8710) ←→ Signal Vision (Android)
+                             ←→ SABERA Glasses (SDK)
+```
 
-There is no implementation to build yet. Steps to build, install, and run this app on its own will be added after implementation.
+## Tests
 
-### Related documents
+JVM unit tests: `SvProtocolTest` (4), `SvEngineTest` (12)
 
-- [Project overview](../README.md)
-- [Development status](../DEVELOPMENT_STATUS.md)
+## Build Status
+
+ビルド確認: シミュレーターなし / 実機なし（CIビルドのみ確認済み）
+Build status: No simulator / No physical device (CI build only verified)

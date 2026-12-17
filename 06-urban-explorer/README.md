@@ -1,49 +1,75 @@
-# Urban Explorer
+# 06 Urban Explorer
 
-[日本語](#日本語) | [English](#english)
+## 概要
 
-## 日本語
+都市オープンデータのPOI（公共施設・Wi-Fi・医療・バス停・公園）をSABERAスマートグラスで探索するHMIアプリです。
 
-街歩きに情報を重ね、都市の探索を広げるアプリ。
+- GPS位置情報から最近傍POIをHaversine直線距離で検索
+- カテゴリフィルタ（複数選択可）
+- **安全制約**: 距離はGPS直線距離のみ。方位矢印・視線推定・頭部の絶対向き推定は一切行わない。
 
-> **状態: 未着手** — 上記はアプリ名をもとにした仮の概要です。正式な内容は [MASTER_SPEC.md](../MASTER_SPEC.md) の確定後に更新します。
+## アーキテクチャ
 
-### 主な機能
+| レイヤー | ファイル | 役割 |
+|---|---|---|
+| ドメイン | `UeProtocol`, `UeEngine`, `UeHud` | POI管理・Haversine計算・HUD構築 |
+| コントロール | `UeController` | ブリッジ接続・位置更新 |
+| ViewModel | `UeViewModel` | UI状態・カテゴリフィルタ |
+| UI | `UeScreen`, `NearbyTab`, `PoiListTab`, `UeConnectTab` | 3タブUI |
 
-仕様確定後に記載します。
+## 接続
 
-### 技術構成
+```
+PC ブリッジサーバー (port 8709) ←→ Urban Explorer (Android)
+                                ←→ SABERA グラス (SDK)
+```
 
-Kotlin / Androidを基本とします。追加の技術や連携機器は未定です。
+## テスト
 
-### ビルドと実行
+JVM ユニットテスト: `UeProtocolTest` (4件), `UeEngineTest` (9件)
 
-まだ実装がないため、ビルドできません。実装後に、このアプリ単独でのビルド、インストール、実行手順を記載します。
+```bash
+cd android && ./gradlew :app:testDebugUnitTest
+```
 
-### 関連文書
+## ビルド
 
-- [プロジェクト全体](../README.md)
-- [開発進捗](../DEVELOPMENT_STATUS.md)
+```bash
+cd android
+ANDROID_HOME=/path/to/sdk ./gradlew :app:assembleDebug
+```
 
-## English
+---
 
-An app that enriches city exploration with contextual information.
+## Overview
 
-> **Status: Not started** — This is a provisional summary based on the app name. It will be updated once [MASTER_SPEC.md](../MASTER_SPEC.md) is finalized.
+An HMI app for exploring urban open data POIs (public facilities, Wi-Fi, medical, bus stops, parks) on SABERA smart glasses.
 
-### Features
+- Find nearest POI from GPS position using Haversine straight-line distance
+- Category filter (multiple selection)
+- **Safety constraint**: Distance is GPS straight-line only. No bearing arrows, gaze estimation, or absolute head orientation estimation.
 
-To be documented once the specification is finalized.
+## Architecture
 
-### Technology
+| Layer | File | Role |
+|---|---|---|
+| Domain | `UeProtocol`, `UeEngine`, `UeHud` | POI management, Haversine calculation, HUD construction |
+| Control | `UeController` | Bridge connection, position updates |
+| ViewModel | `UeViewModel` | UI state, category filter |
+| UI | `UeScreen`, `NearbyTab`, `PoiListTab`, `UeConnectTab` | 3-tab UI |
 
-Based on Kotlin / Android. Additional technologies and connected devices are yet to be decided.
+## Connection
 
-### Build and run
+```
+PC Bridge Server (port 8709) ←→ Urban Explorer (Android)
+                             ←→ SABERA Glasses (SDK)
+```
 
-There is no implementation to build yet. Steps to build, install, and run this app on its own will be added after implementation.
+## Tests
 
-### Related documents
+JVM unit tests: `UeProtocolTest` (4), `UeEngineTest` (9)
 
-- [Project overview](../README.md)
-- [Development status](../DEVELOPMENT_STATUS.md)
+## Build Status
+
+ビルド確認: シミュレーターなし / 実機なし（CIビルドのみ確認済み）
+Build status: No simulator / No physical device (CI build only verified)
