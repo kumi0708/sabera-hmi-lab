@@ -1,49 +1,57 @@
-# Sensor Fusion Lab
+# 10 Sensor Fusion Lab / センサーフュージョンラボ
 
-[日本語](#日本語) | [English](#english)
+## 概要
 
-## 日本語
+SABERA グラスの IMU ストリームを受け取り、頭部姿勢を推定・校正・記録するデータ収集ツールです。  
+スマートグラスのセンサー特性（サンプリング周波数・ドリフト・ラグ）を実測し、他のアプリのセンサーフュージョン改善に活用します。
 
-複数のセンサー情報を統合し、その結果を観察、比較する実験環境。
+**主な機能:**
+- IMU ストリームのリアルタイム可視化（ヨー・ピッチ・ジャイロ波形）
+- 静止校正（ジャイロバイアス測定・ドリフト率計測）
+- IMU データの記録（バッファ最大 90,000 サンプル）
+- PC へのリアルタイム転送（WebSocket ブリッジ経由、ポート 8705）
+- シミュレーターモード（実機なしで動作確認可能）
 
-> **状態: 未着手** — 上記はアプリ名をもとにした仮の概要です。正式な内容は [MASTER_SPEC.md](../MASTER_SPEC.md) の確定後に更新します。
+## 動作確認状況
 
-### 主な機能
+| 環境 | テスト | 備考 |
+| --- | --- | --- |
+| Linux（クラウド）| ユニットテスト 15 件・assembleDebug・lintDebug 通過 | シミュレーターのみ確認、実機未確認 |
+| Android 実機 | 未確認 | SABERA グラス・SDK 1.2.1 |
+| PC デスクトップ | 未実装 | Three.js で 3D 頭部モデル・波形・ヒストグラムを予定 |
 
-仕様確定後に記載します。
+## ビルド方法
 
-### 技術構成
+```bash
+cd android
+ANDROID_HOME=/path/to/sdk ./gradlew :app:assembleDebug
+```
 
-Kotlin / Androidを基本とします。追加の技術や連携機器は未定です。
+---
 
-### ビルドと実行
+## Overview
 
-まだ実装がないため、ビルドできません。実装後に、このアプリ単独でのビルド、インストール、実行手順を記載します。
+A data collection tool that receives the SABERA glass IMU stream, estimates head pose, calibrates, and records data.  
+It measures the sensor characteristics of the smart glasses (sampling frequency, drift, lag) and feeds the results back into other apps' sensor fusion improvements.
 
-### 関連文書
+**Key features:**
+- Real-time IMU stream visualization (yaw, pitch, gyro waveforms)
+- Static calibration (gyro bias estimation, drift rate measurement)
+- IMU data recording (buffer up to 90,000 samples)
+- Real-time transfer to PC (via WebSocket bridge, port 8705)
+- Simulator mode (works without real hardware)
 
-- [プロジェクト全体](../README.md)
-- [開発進捗](../DEVELOPMENT_STATUS.md)
+## Status
 
-## English
+| Environment | Tests | Notes |
+| --- | --- | --- |
+| Linux (cloud) | 15 unit tests · assembleDebug · lintDebug pass | Simulator only, no real hardware |
+| Android device | Not verified | SABERA glass · SDK 1.2.1 |
+| PC desktop | Not implemented | Three.js 3D head model, waveform, histogram planned |
 
-An experimental environment for fusing multiple sensor inputs and comparing the results.
+## Build
 
-> **Status: Not started** — This is a provisional summary based on the app name. It will be updated once [MASTER_SPEC.md](../MASTER_SPEC.md) is finalized.
-
-### Features
-
-To be documented once the specification is finalized.
-
-### Technology
-
-Based on Kotlin / Android. Additional technologies and connected devices are yet to be decided.
-
-### Build and run
-
-There is no implementation to build yet. Steps to build, install, and run this app on its own will be added after implementation.
-
-### Related documents
-
-- [Project overview](../README.md)
-- [Development status](../DEVELOPMENT_STATUS.md)
+```bash
+cd android
+ANDROID_HOME=/path/to/sdk ./gradlew :app:assembleDebug
+```

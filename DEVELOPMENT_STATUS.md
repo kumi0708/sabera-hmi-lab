@@ -4,7 +4,7 @@
 
 ## 現在のフェーズ
 
-**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link・07 Hidden World・05 Projection Director・02 Gesture Studio のAndroidアプリ（debug APK）を作りました。端末・実機での確認は未実施です。次は 10 Sensor Fusion Lab です。
+**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link・07 Hidden World・05 Projection Director・02 Gesture Studio・10 Sensor Fusion Lab のAndroidアプリ（debug APK）を作りました。端末・実機での確認は未実施です。次は 03 Twin Operator です。
 
 ## 現在地（2026-12-17）
 
@@ -12,10 +12,10 @@
 
 | 区分 | アプリ | 到達点 |
 | --- | --- | --- |
-| 実装済み（4 本） | 01 Machine Link / 07 Hidden World / 05 Projection Director / 02 Gesture Studio | PC 側（01/07/05）と Android アプリを実装。Linux 上でビルド・単体テスト・lint が通過 |
-| 未着手（6 本） | 10 → 03 → 08 → 04 → 06 → 09 | 各 `SPEC.md` は作成済み。次は 10 Sensor Fusion Lab |
+| 実装済み（5 本） | 01 / 07 / 05 / 02 / 10 | PC 側（01/07/05）と Android アプリを実装。Linux 上でビルド・単体テスト・lint が通過 |
+| 未着手（5 本） | 03 → 08 → 04 → 06 → 09 | 各 `SPEC.md` は作成済み。次は 03 Twin Operator |
 
-4 本とも「完成」ではなく「開発中」です。まだ確認していないこと:
+5 本とも「完成」ではなく「開発中」です。まだ確認していないこと:
 
 - スマホへのインストールと Android 画面の操作（クラウド環境に KVM が無く、エミュレーターを起動できない）
 - SABERA 実機での接続・HUD の見え方・タッチ入力・IMU の向き
@@ -56,7 +56,7 @@
 | 07 | [Hidden World](07-hidden-world/README.md) | 開発中 | 未 | PC側（権威サーバー・Operator画面・開発用Decoder画面）とAndroid Decoderアプリを実装。PC側テスト30件、Android単体テスト18件・lint 0件、PCサーバーとの結合で練習→3ステージ→脱出（Linux）。端末での動作確認と実機確認は未実施（[テスト結果](07-hidden-world/docs/TEST_REPORT.md)） |
 | 08 | [VJ Conductor](08-vj-conductor/README.md) | 未着手 | 未 | SPEC.md 作成済み・優先順 7 番目 |
 | 09 | [Signal Vision](09-signal-vision/README.md) | 未着手 | 未 | SPEC.md 作成済み・優先順 10 番目 |
-| 10 | [Sensor Fusion Lab](10-sensor-fusion-lab/README.md) | 未着手 | 未 | SPEC.md 作成済み・優先順 5 番目 |
+| 10 | [Sensor Fusion Lab](10-sensor-fusion-lab/README.md) | 開発中 | 未 | ドメイン層（エンジン・HUD・校正・記録）とAndroid アプリを実装。ユニットテスト15件・assembleDebug・lint 0件（Linux）。PC デスクトップ側・実機確認は未実施 |
 
 ## 共通モジュール
 
@@ -81,3 +81,4 @@
 | 2026-12-17 | Projection Director を実装（PC: コーナーピンの射影変換と形状検証・権威サーバー・Three.js の投影ウィンドウ・操作パネル、Android: グラスの略図 HUD と頭の向きによる調整を持つ調整アプリ）。デモ手順を追加 |
 | 2026-12-17 | 進捗の「現在地」を追記。未着手アプリの備考を SPEC.md 作成済みの状態に更新 |
 | 2026-12-17 | Gesture Studio を実装（Android: ドメイン層・DTW エンジン・6 プリセット・カスタムジェスチャー・HUD・6 タブ Compose UI）。ユニットテスト 26 件・assembleDebug・lint 0 件（Linux）。PC デスクトップ側は未実装 |
+| 2026-12-17 | Sensor Fusion Lab を実装（Android: ドメイン層・SflEngine・校正・記録・HUD・7 タブ Compose UI）。ユニットテスト 15 件・assembleDebug・lint 0 件（Linux）。PC デスクトップ側・実機確認は未実施 |
