@@ -4,7 +4,7 @@
 
 ## 現在のフェーズ
 
-**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link・07 Hidden World・05 Projection Director・02 Gesture Studio・10 Sensor Fusion Lab のAndroidアプリ（debug APK）を作りました。端末・実機での確認は未実施です。次は 03 Twin Operator です。
+**フェーズ1: 共通基盤と最初のアプリ** — 共通モジュールを実装し、01 Machine Link・07 Hidden World・05 Projection Director・02 Gesture Studio・10 Sensor Fusion Lab・03 Twin Operator のAndroidアプリ（debug APK）を作りました。端末・実機での確認は未実施です。次は 08 VJ Conductor です。
 
 ## 現在地（2026-12-17）
 
@@ -49,7 +49,7 @@
 | --- | --- | --- | --- | --- |
 | 01 | [Machine Link](01-machine-link/README.md) | 開発中 | 未 | PC側実装済み。Android操作端末アプリは debug APK のビルド・単体テスト33件・lint 0件まで通過（Linux）。PCサーバーとの結合で20回操作の不一致0。端末での動作確認と実機確認は未実施（[テスト結果](01-machine-link/docs/TEST_REPORT.md)） |
 | 02 | [Gesture Studio](02-gesture-studio/README.md) | 開発中 | 未 | ドメイン層（DTW・FSM・6 プリセット）とAndroid アプリを実装。ユニットテスト26件・assembleDebug・lint 0件（Linux）。PC デスクトップ側は未実装。実機確認は未実施 |
-| 03 | [Twin Operator](03-twin-operator/README.md) | 未着手 | 未 | SPEC.md 作成済み・優先順 6 番目 |
+| 03 | [Twin Operator](03-twin-operator/README.md) | 開発中 | 未 | ドメイン層（決定的シミュレーター・8 エンティティ・4 シナリオ・タイムトラベル・HUD）と Android アプリを実装。ユニットテスト 16 件・assembleDebug・lint 0 件（Linux）。PC デスクトップ側（Three.js 3D）・実機確認は未実施 |
 | 04 | [Agent Commander](04-agent-commander/README.md) | 未着手 | 未 | SPEC.md 作成済み・優先順 8 番目 |
 | 05 | [Projection Director](05-projection-director/README.md) | 開発中 | 未 | PC側（権威サーバー・射影変換・投影ウィンドウ・操作パネル）とAndroid調整アプリを実装。PC側テスト25件、Android単体テスト20件・lint 0件、PCサーバーとの結合で10回の調整とundo/redo再現・誤解像度プリセット拒否・切断中の不適用を確認（Linux）。端末・実機・プロジェクターでの確認は未実施（[テスト結果](05-projection-director/docs/TEST_REPORT.md)） |
 | 06 | [Urban Explorer](06-urban-explorer/README.md) | 未着手 | 未 | SPEC.md 作成済み・優先順 9 番目 |
@@ -82,3 +82,4 @@
 | 2026-12-17 | 進捗の「現在地」を追記。未着手アプリの備考を SPEC.md 作成済みの状態に更新 |
 | 2026-12-17 | Gesture Studio を実装（Android: ドメイン層・DTW エンジン・6 プリセット・カスタムジェスチャー・HUD・6 タブ Compose UI）。ユニットテスト 26 件・assembleDebug・lint 0 件（Linux）。PC デスクトップ側は未実装 |
 | 2026-12-17 | Sensor Fusion Lab を実装（Android: ドメイン層・SflEngine・校正・記録・HUD・7 タブ Compose UI）。ユニットテスト 15 件・assembleDebug・lint 0 件（Linux）。PC デスクトップ側・実機確認は未実施 |
+| 2026-12-17 | Twin Operator を実装（Android: 決定的シミュレーター・8 エンティティ・4 シナリオ・タイムトラベル・HUD・6 タブ Compose UI）。ユニットテスト 16 件・assembleDebug・lint 0 件（Linux）。PC デスクトップ側（Three.js 3D）・実機確認は未実施 |

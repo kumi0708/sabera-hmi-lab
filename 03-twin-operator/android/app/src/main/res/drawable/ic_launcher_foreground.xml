@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- アイコン: 倉庫フロアのグリッドと AGV の経路を俯瞰したデジタルツイン -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 倉庫フロアグリッド -->
+    <path android:strokeColor="#FF3A414C" android:strokeWidth="1.5" android:fillColor="#00000000"
+        android:pathData="M20,30h68M20,50h68M20,70h68M30,20v68M50,20v68M70,20v68M88,20v68" />
+    <!-- AGV 1（緑） -->
+    <path android:fillColor="#FF5EEAD4"
+        android:pathData="M38,42m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <!-- AGV 2（オレンジ、低電池） -->
+    <path android:fillColor="#FFF5A524"
+        android:pathData="M62,58m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <!-- AGV 1 の経路 -->
+    <path android:strokeColor="#885EEAD4" android:strokeWidth="1.5" android:fillColor="#00000000"
+        android:pathData="M38,42L38,62L58,62" />
+    <!-- AGV 2 の経路 -->
+    <path android:strokeColor="#88F5A524" android:strokeWidth="1.5" android:fillColor="#00000000"
+        android:pathData="M62,58L62,38L80,38" />
+    <!-- 蓄積エリア（薄い矩形） -->
+    <path android:strokeColor="#FF3A414C" android:strokeWidth="2" android:fillColor="#222A414C"
+        android:pathData="M74,22h12v12h-12z" />
+    <!-- 充電器 -->
+    <path android:fillColor="#FF5EEAD4" android:pathData="M78,36h4v4h-4z" />
+</vector>
