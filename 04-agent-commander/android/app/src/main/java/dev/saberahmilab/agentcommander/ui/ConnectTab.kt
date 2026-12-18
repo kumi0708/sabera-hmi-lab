@@ -29,6 +29,7 @@ import dev.saberahmilab.design.Tone
 fun ConnectTab(vm: AcViewModel, modifier: Modifier = Modifier) {
     val activity = LocalActivity.current
     val state by vm.bridgeState.collectAsState()
+    var pairingCode by androidx.compose.runtime.remember { mutableStateOf("") }
     var portText by rememberSaveable { mutableStateOf(AcProtocol.DEFAULT_PORT.toString()) }
 
     Column(
@@ -44,6 +45,7 @@ fun ConnectTab(vm: AcViewModel, modifier: Modifier = Modifier) {
         }
         StatusChip(text = label, tone = tone)
 
+        dev.saberahmilab.design.PcPairingField(pairingCode) { pairingCode = it }
         OutlinedTextField(
             value = portText,
             onValueChange = { portText = it },
@@ -55,7 +57,7 @@ fun ConnectTab(vm: AcViewModel, modifier: Modifier = Modifier) {
         Button(
             onClick = {
                 val port = portText.toIntOrNull() ?: AcProtocol.DEFAULT_PORT
-                vm.connectBridge(port)
+                vm.connectBridge(port, pairingCode).also { pairingCode = "" }
             },
             modifier = Modifier.fillMaxWidth(),
         ) { Text("PCブリッジ接続") }

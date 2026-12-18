@@ -1,7 +1,7 @@
 import { BrowserBridge, bridgeUrlFromLocation, tokenFromLocation } from "@sabera-hmi/communication/browser";
 import type { AgentSession, ReviewRequest } from "../server/protocol.js";
 
-const APP_ID = "agent-commander";
+const APP_ID = "agentcommander";
 const ROLE_MONITOR = "monitor";
 
 const statusEl = document.getElementById("status")!;
@@ -24,12 +24,14 @@ bridge.onState((s) => { statusEl.textContent = s.kind; statusEl.className = s.ki
 
 bridge.onMessage((env) => {
   if (env.type === "agent.event") {
-    const s = env.payload as AgentSession;
+    const s: Partial<AgentSession> = env.payload;
+    if (!isSession(s)) return;
     if (s.phase === "done" || s.phase === "failed") sessions.delete(s.sessionId);
     else sessions.set(s.sessionId, s);
     renderSessions();
   } else if (env.type === "review.request") {
-    const r = env.payload as ReviewRequest;
+    const r: Partial<ReviewRequest> = env.payload;
+    if (!isReview(r)) return;
     reviews.set(r.requestId, r);
     renderReviews();
   }
@@ -55,4 +57,16 @@ function renderReviews(): void {
       <span style="font-size:0.75rem;margin-left:8px">${r.description}</span>
     </div>
   `).join("") || "<div style='color:#666;font-size:0.75rem'>レビューなし</div>";
+}
+
+function isSession(s: Partial<AgentSession>): s is AgentSession {
+  return typeof s.sessionId === "string" && typeof s.agentName === "string" && typeof s.taskSummary === "string" &&
+    ["planning", "executing", "reviewing", "done", "failed"].includes(s.phase ?? "") &&
+    [s.progress, s.startedAt, s.updatedAt].every(Number.isFinite);
+}
+
+function isReview(r: Partial<ReviewRequest>): r is ReviewRequest {
+  return typeof r.requestId === "string" && typeof r.sessionId === "string" && typeof r.agentName === "string" &&
+    typeof r.description === "string" && ["low", "medium", "high", "critical"].includes(r.riskClass ?? "") &&
+    Array.isArray(r.options) && r.options.every(o => typeof o === "string") && Number.isFinite(r.expiresAt);
 }

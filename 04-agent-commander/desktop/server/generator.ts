@@ -14,8 +14,8 @@ let sessionCounter = 0;
 let reviewCounter = 0;
 
 export function makeSession(clock: () => number): AgentSession {
-  const agent = AGENTS[sessionCounter % AGENTS.length];
-  const task = agent.tasks[Math.floor(Math.random() * agent.tasks.length)];
+  const agent = AGENTS[sessionCounter % AGENTS.length]!;
+  const task = agent.tasks[Math.floor(Math.random() * agent.tasks.length)]!;
   sessionCounter++;
   return {
     sessionId: `session-${sessionCounter}`,
@@ -29,16 +29,17 @@ export function makeSession(clock: () => number): AgentSession {
 }
 
 export function advanceSession(s: AgentSession, clock: () => number): AgentSession {
+  if (s.phase === "failed" || s.phase === "done") return s;
   const phaseIdx = PHASES.indexOf(s.phase);
   const nextProgress = Math.min(s.progress + 15 + Math.floor(Math.random() * 10), 100);
   const nextPhase: WorkflowPhase =
-    nextProgress >= 100 ? "done" : PHASES[Math.min(phaseIdx + (nextProgress > 60 ? 1 : 0), 3)];
+    nextProgress >= 100 ? "done" : PHASES[Math.min(phaseIdx + (nextProgress > 60 ? 1 : 0), 3)]!;
   return { ...s, phase: nextPhase, progress: nextProgress, updatedAt: clock() };
 }
 
 export function makeReview(sessionId: string, agentName: string, clock: () => number): ReviewRequest {
   reviewCounter++;
-  const riskClass = RISK[reviewCounter % RISK.length];
+  const riskClass = RISK[reviewCounter % RISK.length]!;
   return {
     requestId: `review-${reviewCounter}`,
     sessionId,

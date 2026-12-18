@@ -56,7 +56,7 @@ class AcViewModel : ViewModel() {
     val reviews: StateFlow<List<ReviewRequest>> = bridgeState.map { engine.reviews }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), engine.reviews)
 
-    fun connectBridge(port: Int = AcProtocol.DEFAULT_PORT) = controller.connectBridge(port)
+    fun connectBridge(port: Int = AcProtocol.DEFAULT_PORT, pairingCode: String? = null) = controller.connectBridge(port, pairingCode)
     fun disconnectBridge() = controller.disconnectBridge()
     fun acknowledgeReview(requestId: String) = controller.acknowledgeFirst(requestId)
     fun connectGlassSdk(activity: Activity) {
