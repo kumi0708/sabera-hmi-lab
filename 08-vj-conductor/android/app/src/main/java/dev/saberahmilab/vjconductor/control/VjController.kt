@@ -51,12 +51,13 @@ class VjController(
     private var gestureJob: Job? = null
     private var bridgeStateJob: Job? = null
 
-    fun connectBridge(port: Int) {
+    fun connectBridge(port: Int, pairingCode: String? = null) {
+        if (port !in 1..65535) return
         bridge?.stop()
         val factory = bridgeFactory ?: return
         val client = factory(port)
         bridge = client
-        client.start()
+        client.start(pairingCode)
 
         bridgeStateJob?.cancel()
         bridgeStateJob = scope.launch {

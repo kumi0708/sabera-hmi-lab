@@ -61,11 +61,13 @@ function drawFrame(): void {
 requestAnimationFrame(drawFrame);
 
 const token = tokenFromLocation() ?? "dev";
-const bridge = new BrowserBridge({ url: bridgeUrlFromLocation(), appId: "vj-conductor", role: "operator", clientName: "VJ Conductor Stage", token });
+const bridge = new BrowserBridge({ url: bridgeUrlFromLocation(), appId: "vjconductor", role: "operator", clientName: "VJ Conductor Stage", token });
 bridge.onState((s) => { statusEl.textContent = s.kind; statusEl.className = s.kind === "ready" ? "connected" : ""; });
 bridge.onMessage((env) => {
   if (env.type === "vj.command") {
-    const cmd = env.payload as VjCommand;
+    const cmd: Partial<VjCommand> = env.payload;
+    if (!cmd.effect || !["strobe", "zoom", "kaleidoscope", "glitch", "wave", "none"].includes(cmd.effect) ||
+        typeof cmd.intensity !== "number" || cmd.intensity < 0 || cmd.intensity > 1) return;
     currentEffect = cmd.effect;
     intensity = cmd.intensity;
     document.querySelectorAll("button").forEach(b => b.classList.toggle("active", (b as HTMLButtonElement).dataset.effect === currentEffect));

@@ -55,7 +55,7 @@ class VjViewModel : ViewModel() {
         controller.startEngineLoop()
     }
 
-    fun connectBridge(port: Int) = controller.connectBridge(port)
+    fun connectBridge(port: Int, pairingCode: String? = null) = controller.connectBridge(port, pairingCode)
     fun disconnectBridge() = controller.disconnectBridge()
 
     fun connectGlassSim() {

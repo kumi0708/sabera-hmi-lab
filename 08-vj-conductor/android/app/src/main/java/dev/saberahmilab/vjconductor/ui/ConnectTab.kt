@@ -30,6 +30,7 @@ import dev.saberahmilab.vjconductor.domain.PcLink
 @Composable
 fun ConnectTab(state: VjUiState, vm: VjViewModel, modifier: Modifier = Modifier) {
     val activity = LocalActivity.current
+    var pairingCode by androidx.compose.runtime.remember { mutableStateOf("") }
     var portText by rememberSaveable { mutableStateOf(state.port.toString()) }
 
     Column(
@@ -52,6 +53,7 @@ fun ConnectTab(state: VjUiState, vm: VjViewModel, modifier: Modifier = Modifier)
                         PcLink.DISCONNECTED -> Tone.NEUTRAL
                     },
                 )
+                dev.saberahmilab.design.PcPairingField(pairingCode) { pairingCode = it }
                 OutlinedTextField(
                     value = portText,
                     onValueChange = { portText = it },
@@ -65,7 +67,7 @@ fun ConnectTab(state: VjUiState, vm: VjViewModel, modifier: Modifier = Modifier)
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Button(
-                        onClick = { vm.connectBridge(portText.toIntOrNull() ?: state.port) },
+                        onClick = { vm.connectBridge(portText.toIntOrNull() ?: state.port, pairingCode).also { pairingCode = "" } },
                         modifier = Modifier.weight(1f),
                     ) { Text("接続") }
                     OutlinedButton(
