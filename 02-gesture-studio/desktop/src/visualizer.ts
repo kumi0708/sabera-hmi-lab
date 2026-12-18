@@ -1,7 +1,6 @@
 import { BrowserBridge, bridgeUrlFromLocation, tokenFromLocation } from "@sabera-hmi/communication/browser";
-import type { GestureEvent } from "../server/protocol.js";
 
-const APP_ID = "gesture-studio";
+const APP_ID = "gesturestudio";
 const statusEl = document.getElementById("status")!;
 const logEl = document.getElementById("log")!;
 const canvas = document.getElementById("cv") as HTMLCanvasElement;
@@ -31,6 +30,7 @@ function drawFrame(): void {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
+    if (!p) continue;
     p.x += p.vx; p.y += p.vy; p.life -= 0.02;
     if (p.life <= 0) { particles.splice(i, 1); continue; }
     ctx.globalAlpha = p.life;
@@ -49,11 +49,17 @@ const bridge = new BrowserBridge({ url: bridgeUrlFromLocation(), appId: APP_ID, 
 bridge.onState((s) => { statusEl.textContent = s.kind; statusEl.className = s.kind === "ready" ? "connected" : ""; });
 bridge.onMessage((env) => {
   if (env.type === "gesture.event") {
-    const g = env.payload as GestureEvent;
+    const g = env.payload;
+    if (typeof g.kind !== "string" || typeof g.timestamp !== "number" || typeof g.confidence !== "number") return;
     spawnParticles(g.kind);
     const entry = document.createElement("div");
     entry.className = "log-entry";
-    entry.innerHTML = `<span class="log-kind">${g.kind}</span><span class="log-conf">${(g.confidence * 100).toFixed(0)}%</span><span class="log-time">${new Date(g.timestamp).toLocaleTimeString()}</span>`;
+    for (const [cls, value] of Object.entries({ kind: g.kind, conf: (g.confidence * 100).toFixed(0) + "%", time: new Date(g.timestamp).toLocaleTimeString() })) {
+      const span = document.createElement("span");
+      span.className = "log-" + cls;
+      span.textContent = value;
+      entry.append(span);
+    }
     logEl.prepend(entry);
     if (logEl.children.length > 50) logEl.lastElementChild?.remove();
   }

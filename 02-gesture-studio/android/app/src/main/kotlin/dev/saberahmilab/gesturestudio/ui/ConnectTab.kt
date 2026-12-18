@@ -34,6 +34,7 @@ import dev.saberahmilab.gesturestudio.domain.GsProtocol
 @Composable
 fun ConnectTab(vm: GestureStudioViewModel, modifier: Modifier = Modifier) {
     val state by vm.uiState.collectAsState()
+    var pairingCode by androidx.compose.runtime.remember { mutableStateOf("") }
     var portText by rememberSaveable { mutableStateOf(state.port.toString()) }
 
     Column(
@@ -48,6 +49,7 @@ fun ConnectTab(vm: GestureStudioViewModel, modifier: Modifier = Modifier) {
                 PcLink.DISCONNECTED -> "未接続" to Tone.DANGER
             }
             StatusChip(pcLabel, pcTone)
+            dev.saberahmilab.design.PcPairingField(pairingCode) { pairingCode = it }
             Row(
                 Modifier.fillMaxWidth().padding(top = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -64,7 +66,7 @@ fun ConnectTab(vm: GestureStudioViewModel, modifier: Modifier = Modifier) {
                 Button(
                     onClick = {
                         val port = portText.toIntOrNull() ?: GsProtocol.DEFAULT_PORT
-                        vm.controller.connect(port)
+                        vm.controller.connect(port, pairingCode).also { pairingCode = "" }
                     },
                     enabled = state.pcLink == PcLink.DISCONNECTED,
                 ) { Text("接続") }

@@ -73,12 +73,14 @@ class StudioController(
 
     // --- 接続 ---
 
-    fun connect(port: Int) {
+    fun connect(port: Int, pairingCode: String? = null) {
+        if (port !in 1..65535) return
+        bridge?.stop()
         val b = bridgeFactory(port)
         bridge = b
         bridgeJob = b.state.onEach { handleBridgeState(it) }.launchIn(scope)
         b.messages.onEach { handleMessage(it.type, it.payload.toString()) }.launchIn(scope)
-        b.start(null)
+        b.start(pairingCode)
         _uiState.update { it.copy(port = port, pcLink = PcLink.CONNECTING) }
         log(LogCategory.LINK, "PC 接続開始 port=$port")
     }
