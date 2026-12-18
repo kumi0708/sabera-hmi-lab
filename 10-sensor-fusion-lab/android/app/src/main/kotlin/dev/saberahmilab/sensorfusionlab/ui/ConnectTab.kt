@@ -30,6 +30,7 @@ import dev.saberahmilab.sensorfusionlab.domain.SourceKind
 
 @Composable
 fun ConnectTab(state: SflUiState, vm: SflViewModel, activity: Activity, modifier: Modifier = Modifier) {
+    var pairingCode by androidx.compose.runtime.remember { mutableStateOf("") }
     var portText by remember { mutableStateOf(state.port.toString()) }
 
     Column(
@@ -51,6 +52,7 @@ fun ConnectTab(state: SflUiState, vm: SflViewModel, activity: Activity, modifier
                     PcLink.DISCONNECTED -> Tone.NEUTRAL
                 },
             )
+            dev.saberahmilab.design.PcPairingField(pairingCode) { pairingCode = it }
             OutlinedTextField(
                 value = portText,
                 onValueChange = { portText = it },
@@ -62,7 +64,7 @@ fun ConnectTab(state: SflUiState, vm: SflViewModel, activity: Activity, modifier
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
-                    onClick = { vm.controller.connect(portText.toIntOrNull() ?: SflProtocol.DEFAULT_PORT) },
+                    onClick = { vm.controller.connect(portText.toIntOrNull() ?: SflProtocol.DEFAULT_PORT, pairingCode).also { pairingCode = "" } },
                     enabled = state.pcLink == PcLink.DISCONNECTED,
                 ) { Text("接続") }
                 Button(

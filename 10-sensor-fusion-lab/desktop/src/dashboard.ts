@@ -59,11 +59,16 @@ function drawGraph(key: GraphKey): void {
 }
 
 const token = tokenFromLocation() ?? "dev";
-const bridge = new BrowserBridge({ url: bridgeUrlFromLocation(), appId: "sensor-fusion-lab", role: "monitor", clientName: "Sensor Fusion Dashboard", token });
-bridge.onState((s) => { statusEl.textContent = s.kind; statusEl.className = s.kind === "ready" ? "connected" : ""; });
+const bridge = new BrowserBridge({ url: bridgeUrlFromLocation(), appId: "sensorfusionlab", role: "monitor", clientName: "Sensor Fusion Dashboard", token });
+bridge.onState((s) => { statusEl.textContent = s.kind === "ready" ? "ready / PC SIM" : s.kind; statusEl.className = s.kind === "ready" ? "connected" : ""; });
 bridge.onMessage((env) => {
+  if (env.type === "sfl.status" && typeof env.payload.sourceKind === "string") {
+    statusEl.textContent = "PC SIM / Android入力: " + env.payload.sourceKind.slice(0, 64);
+  }
   if (env.type === "sensor.frame") {
-    const f = env.payload as SensorFrame;
+    const f: Partial<SensorFrame> = env.payload;
+    if (!f.accel || !f.gyro || ![f.accel.x, f.accel.z, f.gyro.x, f.baro ?? 0,
+      f.fusedOrientation?.roll ?? 0, f.fusedOrientation?.pitch ?? 0].every(Number.isFinite)) return;
     ensureCards();
     const vals: Record<GraphKey, number> = {
       accelX: f.accel.x, accelZ: f.accel.z, gyroX: f.gyro.x,

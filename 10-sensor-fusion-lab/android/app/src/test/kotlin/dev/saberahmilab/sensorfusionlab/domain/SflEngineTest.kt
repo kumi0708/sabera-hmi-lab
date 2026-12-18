@@ -100,6 +100,38 @@ class SflEngineTest {
     }
 
     @Test
+    fun thirtyMinutesAt50HzKeepsSampleOrderAndReproducesPose() {
+        // 端末の実測ではなく、仮想時刻で30分相当のデータを投入する。
+        fun record(): SflEngine {
+            val engine = SflEngine()
+            engine.setSource(SourceKind.SIMULATOR)
+            for (t in 0L..100L step 20L) engine.accept(makeSample(t), t + 1)
+            assertTrue(engine.startRecord(101L))
+            repeat(90_000) { i ->
+                val t = 120L + i * 20L
+                val sample = makeSample(t).copy(yawDeg = (i % 360 - 180).toFloat(), pitchDeg = (i % 60 - 30).toFloat())
+                engine.accept(sample, t + 1)
+            }
+            assertEquals(90_000, engine.stopRecord(1_800_101L)?.sampleCount)
+            return engine
+        }
+        val first = record()
+        val imu = first.imuSnapshot()
+        val poses = first.poseSnapshot()
+        val replay = record().poseSnapshot()
+        assertEquals(90_000, imu.size)
+        assertEquals(imu.size, poses.size)
+        assertEquals(imu.size, replay.size)
+        for (i in imu.indices) {
+            assertEquals(120L + i * 20L, imu[i].deviceTimestampMs)
+            assertEquals(imu[i].deviceTimestampMs, poses[i].deviceTimestampMs)
+            assertTrue(poses[i].relYawDeg.isFinite() && poses[i].relPitchDeg.isFinite())
+            assertEquals(poses[i].relYawDeg, replay[i].relYawDeg, 1e-5f)
+            assertEquals(poses[i].relPitchDeg, replay[i].relPitchDeg, 1e-5f)
+        }
+    }
+
+    @Test
     fun stopRecordReturnsMetaAndReviewingState() {
         val engine = SflEngine()
         engine.setSource(SourceKind.SIMULATOR)
