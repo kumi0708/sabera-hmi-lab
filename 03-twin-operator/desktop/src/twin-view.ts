@@ -50,6 +50,16 @@ function getOrCreateMesh(obj: TwinObject): THREE.Mesh {
   return mesh;
 }
 
+function isSnapshot(value: unknown): value is TwinSceneSnapshot {
+  const snap = value as Partial<TwinSceneSnapshot> | null;
+  return typeof snap?.snapshotId === "string" && typeof snap.timestamp === "number" &&
+    Array.isArray(snap.objects) && snap.objects.every(obj =>
+      typeof obj?.objectId === "string" && typeof obj.label === "string" &&
+      ["robot", "conveyor", "sensor", "workpiece"].includes(obj.type) &&
+      ["idle", "active", "error", "offline"].includes(obj.status) &&
+      [obj.position, obj.rotation].every(v => [v?.x, v?.y, v?.z].every(Number.isFinite)));
+}
+
 function applySnapshot(snap: TwinSceneSnapshot): void {
   for (const obj of snap.objects) {
     const mesh = getOrCreateMesh(obj);
@@ -77,9 +87,12 @@ function animate(): void {
 animate();
 
 const token = tokenFromLocation() ?? "dev";
-const bridge = new BrowserBridge({ url: bridgeUrlFromLocation(), appId: "twin-operator", role: "monitor", clientName: "Twin Operator 3D View", token });
-bridge.onState((s) => { statusEl.textContent = s.kind; statusEl.className = s.kind === "ready" ? "connected" : ""; });
+const bridge = new BrowserBridge({ url: bridgeUrlFromLocation(), appId: "twinoperator", role: "monitor", clientName: "Twin Operator 3D View", token });
+bridge.onState((s) => { statusEl.textContent = s.kind === "ready" ? "ready / PC SIM" : s.kind; statusEl.className = s.kind === "ready" ? "connected" : ""; });
 bridge.onMessage((env) => {
-  if (env.type === "twin.snapshot") applySnapshot(env.payload as TwinSceneSnapshot);
+  if (env.type === "twin.entity" && typeof env.payload.entityId === "string") {
+    statusEl.textContent = "PC SIM / 設備: " + env.payload.entityId.slice(0, 64);
+  }
+  if (env.type === "twin.snapshot" && isSnapshot(env.payload)) applySnapshot(env.payload);
 });
 bridge.start();
