@@ -62,7 +62,7 @@ class UeViewModel : ViewModel() {
     val pois: StateFlow<List<PoiItem>> = bridgeState.map { engine.pois }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), engine.pois)
 
-    fun connectBridge(port: Int = UeProtocol.DEFAULT_PORT) = controller.connectBridge(port)
+    fun connectBridge(port: Int = UeProtocol.DEFAULT_PORT, pairingCode: String? = null) = controller.connectBridge(port, pairingCode)
     fun disconnectBridge() = controller.disconnectBridge()
     fun connectGlassSdk(activity: Activity) {
         val sdk = SdkGlassTransport(activity)

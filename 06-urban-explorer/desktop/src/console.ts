@@ -1,6 +1,6 @@
 import { BrowserBridge, bridgeUrlFromLocation, tokenFromLocation } from "@sabera-hmi/communication/browser";
 
-const APP_ID = "urban-explorer";
+const APP_ID = "urbanexplorer";
 const statusEl = document.getElementById("status")!;
 const listEl = document.getElementById("poi-list")!;
 
@@ -14,6 +14,9 @@ const bridge = new BrowserBridge({
 });
 bridge.onState((s) => { statusEl.textContent = s.kind; statusEl.className = s.kind === "ready" ? "connected" : ""; });
 bridge.onMessage((env) => {
+  if (env.type === "urban.selection" && typeof env.payload.poiId === "string") {
+    statusEl.textContent = "ready / 選択中のPOI: " + env.payload.poiId.slice(0, 64);
+  }
   if (env.type === "poi.list") {
     const pois = (env.payload as { pois: Array<{ poiId: string; name: string; category: string; description: string; lat: number; lon: number }> }).pois;
     listEl.innerHTML = pois.map(p => `
