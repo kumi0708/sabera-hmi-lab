@@ -40,3 +40,10 @@ describe("IntersectionSimulator", () => {
     expect(sim.tick(0).sourceMode).toBe("SIM");
   });
 });
+
+it("開始オフセットと複数周期をまたいでも正しい区間にいる", () => {
+  const sim = new IntersectionSimulator("A", () => 0, 30_000);
+  expect(sim.tick(2_999).phase).toBe("TRANSITION");
+  expect(sim.tick(1 + 61_000 * 2).phase).toBe("GREEN");
+  expect(sim.tick(28_000).phase).toBe("RED");
+});

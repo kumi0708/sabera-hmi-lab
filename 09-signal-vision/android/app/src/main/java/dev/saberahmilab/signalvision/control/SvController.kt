@@ -32,7 +32,8 @@ class SvController(
     val bridgeState: StateFlow<BridgeState> = _bridgeState.asStateFlow()
     val log = mutableListOf<String>()
 
-    fun connectBridge(port: Int = SvProtocol.DEFAULT_PORT) {
+    fun connectBridge(port: Int = SvProtocol.DEFAULT_PORT, pairingCode: String? = null) {
+        if (port !in 1..65535) return
         val factory = bridgeFactory ?: return
         bridge?.stop()
         val b = factory(port)
@@ -58,7 +59,7 @@ class SvController(
                 }
             }
         }
-        b.start()
+        b.start(pairingCode)
     }
 
     fun disconnectBridge() {

@@ -21,7 +21,7 @@ export class IntersectionSimulator {
     private clock: () => number,
     offsetMs = 0,
   ) {
-    this.phaseElapsedMs = offsetMs % this.totalCycleMs();
+    this.phaseElapsedMs = ((offsetMs % this.totalCycleMs()) + this.totalCycleMs()) % this.totalCycleMs();
     this.syncPhaseIndex();
   }
 
@@ -30,31 +30,33 @@ export class IntersectionSimulator {
   }
 
   private syncPhaseIndex() {
-    let rem = this.phaseElapsedMs;
-    for (let i = 0; i < this.cycle.length; i++) {
-      if (rem < this.cycle[i].durationMs) { this.phaseIndex = i; return; }
-      rem -= this.cycle[i].durationMs;
+    this.phaseIndex = 0;
+    for (const phase of this.cycle) {
+      if (this.phaseElapsedMs < phase.durationMs) return;
+      this.phaseElapsedMs -= phase.durationMs;
+      this.phaseIndex++;
     }
     this.phaseIndex = 0;
   }
 
   tick(deltaMs: number): SignalFrame {
-    this.phaseElapsedMs += deltaMs;
-    if (this.phaseElapsedMs >= this.cycle[this.phaseIndex].durationMs) {
-      this.phaseElapsedMs -= this.cycle[this.phaseIndex].durationMs;
+    if (!Number.isFinite(deltaMs) || deltaMs < 0) throw new RangeError("deltaMs");
+    this.phaseElapsedMs = (this.phaseElapsedMs + deltaMs) % this.totalCycleMs();
+    while (this.phaseElapsedMs >= this.cycle[this.phaseIndex]!.durationMs) {
+      this.phaseElapsedMs -= this.cycle[this.phaseIndex]!.durationMs;
       this.phaseIndex = (this.phaseIndex + 1) % this.cycle.length;
     }
     const now = this.clock();
     return {
       frameId: `${this.intersectionId}_${++this.frameCount}`,
       intersectionId: this.intersectionId,
-      phase: this.cycle[this.phaseIndex].phase,
+      phase: this.cycle[this.phaseIndex]!.phase,
       timestampMs: now,
       sourceMode: "SIM",
     };
   }
 
   currentPhase(): SignalPhase {
-    return this.cycle[this.phaseIndex].phase;
+    return this.cycle[this.phaseIndex]!.phase;
   }
 }

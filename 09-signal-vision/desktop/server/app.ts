@@ -20,6 +20,7 @@ export class SignalVisionServer {
   readonly bridge: BridgeServer;
   private sims: IntersectionSimulator[];
   private tickInterval?: ReturnType<typeof setInterval>;
+  private readonly delayed = new Set<ReturnType<typeof setTimeout>>();
   private activeFault: FaultKind = "NONE";
   private readonly clock: () => number;
   private readonly log: (line: string) => void;
@@ -38,10 +39,13 @@ export class SignalVisionServer {
       clock: this.clock,
       log: this.log,
       ...(opts.staticDir ? { staticDir: opts.staticDir } : {}),
+    });
+    this.bridge.setHandlers({
+      onReady: c => this.bridge.send(c, MSG_MODE, { activeFault: this.activeFault }),
       onMessage: (_c, e) => {
         if (e.type === MSG_INJECT) {
           const fault = (e.payload as { faultKind?: FaultKind }).faultKind;
-          if (fault) {
+          if (fault && ["NONE", "DELAY", "DROP", "REORDER", "WRONG_ID"].includes(fault)) {
             this.activeFault = fault;
             this.log(`フォルト注入: ${fault}`);
             this.broadcastMode();
@@ -69,8 +73,12 @@ export class SignalVisionServer {
       if (this.activeFault === "WRONG_ID") {
         frame = { ...frame, intersectionId: `FAULT_${frame.intersectionId}` };
       }
-      if (this.activeFault === "DELAY") {
-        setTimeout(() => this.broadcastFrame(frame), 2_000);
+      if (this.activeFault === "DELAY" || (this.activeFault === "REORDER" && Number(frame.frameId.split("_").at(-1)) % 2 === 1)) {
+        const timer = setTimeout(() => {
+          this.delayed.delete(timer);
+          this.broadcastFrame(frame);
+        }, this.activeFault === "DELAY" ? 2_000 : 1_500);
+        this.delayed.add(timer);
         continue;
       }
       this.broadcastFrame(frame);
@@ -78,7 +86,7 @@ export class SignalVisionServer {
   }
 
   private broadcastFrame(frame: ReturnType<IntersectionSimulator["tick"]>) {
-    this.bridge.broadcast(MSG_FRAME, (_c) => frame as unknown as Record<string, unknown>);
+    this.bridge.broadcast(MSG_FRAME, (_c) => frame);
   }
 
   private broadcastMode() {
@@ -89,6 +97,8 @@ export class SignalVisionServer {
 
   async stop() {
     if (this.tickInterval) clearInterval(this.tickInterval);
+    for (const timer of this.delayed) clearTimeout(timer);
+    this.delayed.clear();
     await this.bridge.stop();
   }
 

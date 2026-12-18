@@ -63,7 +63,7 @@ class SvViewModel : ViewModel() {
         .map { engine.selectedFrame }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), engine.selectedFrame)
 
-    fun connectBridge(port: Int = SvProtocol.DEFAULT_PORT) = controller.connectBridge(port)
+    fun connectBridge(port: Int = SvProtocol.DEFAULT_PORT, pairingCode: String? = null) = controller.connectBridge(port, pairingCode)
     fun disconnectBridge() = controller.disconnectBridge()
     fun connectGlassSdk(activity: Activity) {
         val sdk = SdkGlassTransport(activity)

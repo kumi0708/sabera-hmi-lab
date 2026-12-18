@@ -1,12 +1,10 @@
 import { BrowserBridge, bridgeUrlFromLocation, tokenFromLocation } from "@sabera-hmi/communication/browser";
-import type { SignalFrame, FaultKind } from "../server/protocol.js";
-
-const APP_ID = "signal-vision";
+import { APP_ID, MSG_FRAME, MSG_MODE, MSG_INJECT, type SignalFrame } from "../server/protocol.js";
 const ROLE_MONITOR = "monitor";
 
 const statusEl = document.getElementById("status")!;
-const gridEl = document.getElementById("grid")!;
-const faultBtns = document.querySelectorAll<HTMLButtonElement>("[data-fault]");
+const gridEl = document.getElementById("intersections")!;
+const faultBtns = document.querySelectorAll<HTMLButtonElement>('[id^="fault-"]');
 
 const token = tokenFromLocation() ?? "dev";
 const bridge = new BrowserBridge({
@@ -25,33 +23,39 @@ bridge.onState((s) => {
 });
 
 bridge.onMessage((env) => {
-  if (env.type === "signal.frame") {
-    const f = env.payload as SignalFrame;
-    frames.set(f.intersectionId, f);
-    renderGrid();
+  if (env.type === MSG_MODE) {
+    faultBtns.forEach(btn => btn.classList.toggle("active", btn.id === "fault-" + env.payload.activeFault));
   }
+  if (env.type !== MSG_FRAME) return;
+  const f: Partial<SignalFrame> = env.payload;
+  if (typeof f.intersectionId !== "string" || typeof f.frameId !== "string" ||
+      typeof f.timestampMs !== "number" || !f.phase || !["RED", "GREEN", "TRANSITION", "UNKNOWN"].includes(f.phase) ||
+      f.sourceMode !== "SIM" || !/^intersection_[ABC]$/.test(f.intersectionId)) return;
+  const prev = frames.get(f.intersectionId);
+  if (prev && prev.timestampMs >= f.timestampMs) return;
+  frames.set(f.intersectionId, { frameId: f.frameId, intersectionId: f.intersectionId,
+    timestampMs: f.timestampMs, phase: f.phase, sourceMode: f.sourceMode });
+  renderGrid();
 });
 
 function renderGrid(): void {
-  gridEl.innerHTML = [...frames.values()].map(f => {
-    const ageMs = Date.now() - f.timestamp;
-    const stale = ageMs > 5000;
-    return `
-      <div class="frame-card${stale ? " stale" : ""}">
-        <div class="int-id">${f.intersectionId}</div>
-        <div class="phase phase-${f.phase}">${f.phase}</div>
-        <div class="remaining">${f.remainingMs >= 0 ? (f.remainingMs / 1000).toFixed(1) + "s" : "—"}</div>
-        <div class="age">age: ${(ageMs / 1000).toFixed(1)}s</div>
-        ${f.fault ? `<div class="fault">[FAULT: ${f.fault}]</div>` : ""}
-      </div>`;
-  }).join("");
+  gridEl.replaceChildren(...[...frames.values()].map(f => {
+    const age = Date.now() - f.timestampMs;
+    const stale = age < 0 || age > 5000;
+    const card = document.createElement("div");
+    card.className = stale ? "card stale" : "card";
+    const title = document.createElement("h2");
+    title.textContent = f.intersectionId + " / SIM";
+    const phase = document.createElement("div");
+    phase.className = "phase " + (stale ? "UNKNOWN" : f.phase);
+    phase.textContent = stale ? "UNKNOWN" : f.phase;
+    card.append(title, phase, "age: " + (age / 1000).toFixed(1) + "s");
+    return card;
+  }));
 }
 
 faultBtns.forEach(btn => {
-  btn.addEventListener("click", () => {
-    const fault = btn.dataset.fault as FaultKind | "none";
-    bridge.send("fault.inject", { fault });
-  });
+  btn.addEventListener("click", () => bridge.send(MSG_INJECT, { faultKind: btn.id.slice(6) }));
 });
-
+setInterval(renderGrid, 500);
 bridge.start();
