@@ -9,9 +9,9 @@
 - [ ] PC に Android Studio / JDK 17 がインストール済み
 - [ ] `tools\android\doctor.cmd` が緑（全項目 OK）
 - [ ] このリポジトリを `C:\dev\sabera-hmi-lab` のような**短いパス**にクローン済み
-- [ ] ブランチを `main-cvuy1n` に切り替え済み
+- [ ] ブランチを `main` に切り替え済み
 - [ ] Android スマートフォンで USB デバッグをオン済み
-- [ ] PC と Android が**同じ Wi-Fi** に接続済み（有線でも可）
+- [ ] USBデータケーブルを用意し、`adb devices` で対象を確認済み
 - [ ] SABERA グラス充電済み（SABERAアプリとの接続確認は SABERA 側の手順に従う）
 - [ ] Node.js 22 以上がインストール済み（`node -v` で確認）
 
@@ -57,36 +57,28 @@ tools\android\deploy.cmd 10    # Sensor Fusion Lab
 デモするアプリに応じてターミナルを開き、それぞれのサーバーを起動します。
 **サーバーを起動してから** Android アプリを開いてください。
 
-| アプリ | コマンド | ポート | ブラウザ |
-|--------|----------|--------|---------|
-| 01 Machine Link | `cd 01-machine-link\desktop && npm run dev` | 8701 | http://localhost:5173 |
-| 02 Gesture Studio | `cd 02-gesture-studio\desktop && npm run dev` | 8704 | http://localhost:5176 |
-| 03 Twin Operator | `cd 03-twin-operator\desktop && npm run dev` | 8706 | http://localhost:5179 |
-| 04 Agent Commander | `cd 04-agent-commander\desktop && npm run dev` | 8708 | http://localhost:5174 |
-| 05 Projection Director | `cd 05-projection-director\desktop && npm run dev` | 8703 | http://localhost:5173 |
-| 06 Urban Explorer | `cd 06-urban-explorer\desktop && npm run dev` | 8709 | http://localhost:5175 |
-| 07 Hidden World | `cd 07-hidden-world\desktop && npm run dev` | 8702 | http://localhost:5173 |
-| 08 VJ Conductor | `cd 08-vj-conductor\desktop && npm run dev` | 8707 | http://localhost:5177 |
-| 09 Signal Vision | `cd 09-signal-vision\desktop && npm run dev` | 8710 | http://localhost:5180 |
-| 10 Sensor Fusion Lab | `cd 10-sensor-fusion-lab\desktop && npm run dev` | 8705 | http://localhost:5178 |
+| アプリ | コマンド | ポート |
+|--------|----------|--------|
+| 01 Machine Link | `npm.cmd start -w 01-machine-link/desktop` | 8701 |
+| 02 Gesture Studio | `npm.cmd start -w 02-gesture-studio/desktop` | 8704 |
+| 03 Twin Operator | `npm.cmd start -w 03-twin-operator/desktop` | 8706 |
+| 04 Agent Commander | `npm.cmd start -w 04-agent-commander/desktop` | 8708 |
+| 05 Projection Director | `npm.cmd start -w 05-projection-director/desktop` | 8703 |
+| 06 Urban Explorer | `npm.cmd start -w 06-urban-explorer/desktop` | 8709 |
+| 07 Hidden World | `npm.cmd start -w 07-hidden-world/desktop` | 8702 |
+| 08 VJ Conductor | `npm.cmd start -w 08-vj-conductor/desktop` | 8707 |
+| 09 Signal Vision | `npm.cmd start -w 09-signal-vision/desktop` | 8710 |
+| 10 Sensor Fusion Lab | `npm.cmd start -w 10-sensor-fusion-lab/desktop` | 8705 |
 
-起動後、ブラウザでアドレスを開くと監視UI が表示されます。
+リポジトリ直下で実行してください。起動後、端末に表示された `#token=` を含むURL全体をブラウザーで開きます。URLとペアリングコードを共有・配信しないでください。
 
 ---
 
 ## ステップ 3: Android ↔ PC を接続する
 
-Android アプリを開き、**Connect タブ** でサーバーアドレスを入力します。
+`deploy.cmd` は `adb reverse` を設定します。USB接続を維持し、`adb reverse --list` で対象ポートを確認します。接続先は `127.0.0.1` です。
 
-| 設定項目 | 値 |
-|---------|-----|
-| ホスト | `127.0.0.1`（USB / adb reverse 経由の場合）|
-| ポート | 各アプリのポート（上の表を参照）|
-
-> **USB 接続の場合:** `deploy.cmd` が `adb reverse` を自動で設定するので `127.0.0.1` でつながります。  
-> **Wi-Fi 接続の場合:** PC の IP アドレスを入力してください（`ipconfig` で確認）。
-
-接続後、アプリの左上に「Connected」または「Ready」と表示されれば成功です。
+02・03・04・08・10は「接続」、06・09は「設定」で、PCに表示された6桁コードを入力し、ポート欄の下または横の接続ボタンを押します。01・05・07は各作品の接続画面からペアリングします。PC側の接続ログで確認してください。
 
 ---
 
@@ -148,16 +140,16 @@ Android アプリが SABERA グラスと接続できると、HUD 表示が開始
 ### 07 Hidden World — 非対称 AR ゲーム
 
 1. PC Operator 画面と Android Decoder 役の端末 2 台を用意
-2. PC でブラウザを開く → Operator 画面（問題と正解が見える）
+2. PC でブラウザを開く → Operator 画面（正解はDecoder側だけに表示）
 3. Android の **Connect タブ** → 接続（Decoder として接続）
 4. グラスにだけヒントが表示される状態で謎解きデモを実施
 5. Android 操作者と PC 操作者で情報が異なることを見せる
 
 ### 08 VJ Conductor — リアルタイム VJ
 
-1. PC でブラウザを開く（**全画面推奨**）→ WebGL ステージ
+1. PC でブラウザを開く（**全画面推奨**）→ Canvas ステージ
 2. Android の **Connect タブ** → 接続
-3. PC ブラウザのボタン（STROBE / ZOOM / KALEIDOSCOPE / GLITCH / WAVE）でエフェクトを切り替えて見せる
+3. PC ブラウザのボタン（ZOOM / KALEIDOSCOPE / WAVE）でエフェクトを切り替えて見せる
 4. Android の **Control タブ** で IMU 操作やシーン切り替えをデモ
 5. グラスに現在シーン・BPM が HUD 表示される
 
@@ -183,18 +175,18 @@ Android アプリが SABERA グラスと接続できると、HUD 表示が開始
 
 ## クイックリファレンス — ポート番号
 
-| App | Port | Dev URL |
-|-----|------|---------|
-| 01 Machine Link | 8701 | http://localhost:5173 |
-| 02 Gesture Studio | 8704 | http://localhost:5176 |
-| 03 Twin Operator | 8706 | http://localhost:5179 |
-| 04 Agent Commander | 8708 | http://localhost:5174 |
-| 05 Projection Director | 8703 | http://localhost:5173 |
-| 06 Urban Explorer | 8709 | http://localhost:5175 |
-| 07 Hidden World | 8702 | http://localhost:5173 |
-| 08 VJ Conductor | 8707 | http://localhost:5177 |
-| 09 Signal Vision | 8710 | http://localhost:5180 |
-| 10 Sensor Fusion Lab | 8705 | http://localhost:5178 |
+| App | Port |
+|-----|------|
+| 01 Machine Link | 8701 |
+| 02 Gesture Studio | 8704 |
+| 03 Twin Operator | 8706 |
+| 04 Agent Commander | 8708 |
+| 05 Projection Director | 8703 |
+| 06 Urban Explorer | 8709 |
+| 07 Hidden World | 8702 |
+| 08 VJ Conductor | 8707 |
+| 09 Signal Vision | 8710 |
+| 10 Sensor Fusion Lab | 8705 |
 
 ---
 
@@ -215,8 +207,7 @@ tools\android\deploy.cmd <番号>
 
 1. PC でサーバーが起動しているか確認（ターミナルにエラーが出ていないか）
 2. USB 接続の場合 — `deploy.cmd` を再実行（`adb reverse` を再設定）
-3. Wi-Fi 接続の場合 — `ipconfig` で PC の IP を確認し、Android 側に再入力
-4. ファイアウォールがブロックしていないか確認（ポート 87xx を開放）
+3. コードの期限切れ・使用済みの場合はPCサーバーを再起動し、新しいURLとコードを使う。
 
 ### サーバーが起動しない（npm エラー）
 
@@ -255,4 +246,4 @@ adb uninstall dev.saberahmilab.<アプリ名>
 
 ---
 
-*最終更新: 2026-12-17 — 全10本のビルド・インストール・起動手順。実機での確認は未実施のため、当日に判明した手順の差異は適宜修正してください。*
+*最終更新: 2026-12-19 — 全10本のビルド・インストール・起動手順。実機での確認は未実施のため、当日に判明した手順の差異は適宜修正してください。*
