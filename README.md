@@ -20,7 +20,7 @@ SABERA・Android・PCを連携させ、ゲーム、産業IoT、デジタルツ�
 | [04 Agent Commander](#agent-commander) | AIエージェントの進捗を見守る | セッションの進捗・レビュー待ち | 8708 |
 | [05 Projection Director](#projection-director) | 投影面を見ながら四隅を調整 | 四隅を変形した映像の出力 | 8703 |
 | [06 Urban Explorer](#urban-explorer) | 近くの公共施設や場所を調べる | 周辺施設データの配信・一覧 | 8709 |
-| [07 Hidden World](#hidden-world) | 秘密情報を伝え合う2人用脱出ゲーム | 探索担当の操作画面 | 8702 |
+| [07 Hidden World](#hidden-world) | 秘密情報を伝え合う2人用脱出ゲーム | 探索担当の操作画面（PCなしも可） | 8702 |
 | [08 VJ Conductor](#vj-conductor) | 頭の動きでライブ映像を演出する | WebGLステージで映像を生成 | 8707 |
 | [09 Signal Vision](#signal-vision) | 通信欠損と信号データの鮮度を検証 | 仮想交差点・障害注入 | 8710 |
 | [10 Sensor Fusion Lab](#sensor-fusion-lab) | 姿勢センサーの精度を研究する | センサー波形・比較グラフ | 8705 |
@@ -115,11 +115,11 @@ SABERA・Android・PCを連携させ、ゲーム、産業IoT、デジタルツ�
 
 ![Hidden World — PC, Android and SABERA HUD conceptual diagram](07-hidden-world/docs/overview.svg)
 
-**秘密情報を伝え合う2人用脱出ゲーム。** PC担当は装置を操作し、グラス担当は秘密のヒントを読む。声で協力しながら脱出する。
+**秘密情報を伝え合う2人用脱出ゲーム。** 探索担当はPCまたはスマホで装置を操作し、グラス担当は秘密のヒントを読む。声で協力しながら脱出する。
 
-**使い方:** PC担当が装置を調べる → グラス担当がヒントを読む → 声で伝え合い謎を解く。
+**使い方:** 探索担当が装置を調べる → グラス担当がヒントを読む → 声で伝え合い謎を解く。
 
-**PC:** 必須（Operator画面・ゲーム進行）。
+**PCは任意です。** Android画面上部の「PC連携」「PCなし」で遊び方を選びます。
 
 [詳細・セットアップ](07-hidden-world/README.md) · [仕様書](07-hidden-world/SPEC.md)
 
@@ -211,7 +211,7 @@ Ten independent HMI apps connecting SABERA smart glasses, Android and PC across 
 | [Agent Commander](04-agent-commander/README.md) | Monitor AI agent progress | Agent progress and pending reviews | 8708 |
 | [Projection Director](05-projection-director/README.md) | Align a projection while viewing it | Corner-warped visual output | 8703 |
 | [Urban Explorer](06-urban-explorer/README.md) | Find nearby places and facilities | POI data delivery and list | 8709 |
-| [Hidden World](07-hidden-world/README.md) | Escape game with private clues | Operator puzzle screen | 8702 |
+| [Hidden World](07-hidden-world/README.md) | Escape game with private clues | Optional Operator screen | 8702 |
 | [VJ Conductor](08-vj-conductor/README.md) | Control live visuals with head motion | WebGL stage rendering | 8707 |
 | [Signal Vision](09-signal-vision/README.md) | Test signal-data freshness and faults | Simulated intersections and fault injection | 8710 |
 | [Sensor Fusion Lab](10-sensor-fusion-lab/README.md) | Study motion-sensor performance | Sensor traces and comparison charts | 8705 |
@@ -304,11 +304,11 @@ Ten independent HMI apps connecting SABERA smart glasses, Android and PC across 
 
 ![Hidden World — PC, Android and SABERA HUD conceptual diagram](07-hidden-world/docs/overview.svg)
 
-**Escape game with private clues.** The PC player operates equipment; the glasses player reads private clues. Talk to solve puzzles together.
+**Escape game with private clues.** One player operates equipment on a PC or phone. The other reads private clues on SABERA. Talk to solve puzzles together.
 
 **How it works:** Operator inspects device → Decoder reads clue → Discuss and solve.
 
-**PC:** Required — Operator screen and game server.
+**PC optional.** Choose PC mode (PC連携) or phone mode (PCなし) at the top of the Android app.
 
 [App guide](07-hidden-world/README.md) · [Specification](07-hidden-world/SPEC.md)
 

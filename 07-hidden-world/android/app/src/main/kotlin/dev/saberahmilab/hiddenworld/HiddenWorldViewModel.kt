@@ -25,10 +25,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
+import dev.saberahmilab.hiddenworld.domain.LocalMission
+import dev.saberahmilab.hiddenworld.domain.LocalMission.Course
 
 /** グラスの経路。利用者が明示的に選ぶ（MASTER_SPEC 5.1: モック切替は明示的に行う）。 */
 enum class GlassMode(val ja: String) { NONE("使わない"), SIM("シミュレーター"), LIVE("実機（SABERA）") }
@@ -85,9 +88,21 @@ class HiddenWorldViewModel(app: Application) : AndroidViewModel(app) {
     private val _showSecretPreview = MutableStateFlow(false)
     val showSecretPreview: StateFlow<Boolean> = _showSecretPreview.asStateFlow()
 
-    /** プレイ中（PC 接続かつロビー以外）は画面を消さない。 */
-    val keepScreenOn: StateFlow<Boolean> = controller.state
-        .map { it.pcLink == PcLink.READY && it.pub?.phase.let { p -> p != null && p != Phase.LOBBY && p != Phase.RESULT } }
+    data class LocalState(
+        val panel: LocalMission.Panel? = null, val remaining: Long = 0,
+        val size: Int = 0, val paused: Boolean = false,
+        val course: Course = Course.TOUCH,
+    )
+    private val _local = MutableStateFlow<LocalState?>(null)
+    val local = _local.asStateFlow()
+    private var mission: LocalMission? = null
+    private var lastTick: Long? = null
+    private var timer: kotlinx.coroutines.Job? = null
+
+    val keepScreenOn: StateFlow<Boolean> = combine(controller.state, local) { state, game ->
+        if (game != null) game.panel?.finished == false
+        else state.pcLink == PcLink.READY && state.pub?.phase.let { p -> p != null && p != Phase.LOBBY && p != Phase.RESULT }
+    }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     private val _log = MutableStateFlow<List<LogEntry>>(emptyList())
@@ -104,9 +119,74 @@ class HiddenWorldViewModel(app: Application) : AndroidViewModel(app) {
         controller.log.log(LogCategory.APP, "起動")
     }
 
+    fun switchMode(standalone: Boolean) {
+        if (standalone == (_local.value != null)) return
+        _showSecretPreview.value = false
+        if (standalone) {
+            pcRequested = false
+            selectGlassMode(GlassMode.LIVE)
+            localLobby()
+        } else {
+            timer?.cancel()
+            mission = null
+            lastTick = null
+            _local.value = null
+            controller.showLocalHud(null)
+        }
+    }
+
+    fun localLobby() {
+        timer?.cancel()
+        mission = null
+        lastTick = null
+        _local.value = LocalState()
+        controller.showLocalHud(LocalMission.compactHud(listOf(
+            "HIDDEN WORLD", "解析担当", "スマホで開始", "ここにヒントを表示",
+        )))
+    }
+
+    private fun ready() = _glassMode.value == GlassMode.LIVE && sdkTransport?.link?.value?.canSend == true
+
+    fun startLocal(minutes: Int, course: Course) {
+        if (_local.value == null || mission != null || !ready()) return
+        mission = LocalMission(minutes, course = course)
+        lastTick = if (course == Course.TOUCH) clock() else null
+        timer = viewModelScope.launch {
+            while (mission?.panel?.finished == false) {
+                updateLocal()
+                delay(150)
+            }
+        }
+    }
+
+    fun resumeLocal() {
+        if (!ready() || mission?.panel?.finished != false || lastTick != null) return
+        lastTick = clock()
+        updateLocal()
+    }
+
+    fun pauseLocal() = updateLocal(pause = true)
+
+    fun updateLocal(input: Int? = null, pause: Boolean = false, source: Course = Course.TOUCH) {
+        val game = mission ?: return
+        val now = clock()
+        lastTick?.let { last ->
+            game.elapse(now - last)
+            lastTick = if (pause || !ready()) null else now
+            if (lastTick != null && input != null) game.enter(input, source)
+        }
+        val paused = lastTick == null && !game.panel.finished
+        val next = LocalState(game.panel, (game.remaining + 999) / 1000 * 1000, game.size, paused, game.course)
+        if (_local.value != next) {
+            _local.value = next
+            controller.showLocalHud(game.hud(paused))
+        }
+    }
+
     // ---- PC ----
 
     fun connectPc(port: Int, pairingCode: String?) {
+        if (_local.value != null) return
         _port.value = port
         prefs.edit { putInt(KEY_PORT, port) }
         pcRequested = true
@@ -172,6 +252,7 @@ class HiddenWorldViewModel(app: Application) : AndroidViewModel(app) {
      * （OS が通信を止めた場合は PC がゲームを一時停止し、前面に戻ったときに再接続する）。秘密のプレビューは隠す。
      */
     fun onBackground() {
+        pauseLocal()
         _showSecretPreview.value = false
     }
 

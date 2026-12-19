@@ -71,6 +71,22 @@ private class FakePc : WsFactory {
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DecoderControllerTest {
+    @Test
+    fun localHudReplacesPcSecretsUntilModeChange() = runTest {
+        val (c, pc, _) = playing()
+        val scene = dev.saberahmilab.hiddenworld.domain.LocalMission(8).hud(false)
+        c.showLocalHud(scene)
+        advanceTimeBy(1500)
+        assertTrue(pc.last.closed)
+        assertEquals(null, c.state.value.secret)
+        assertEquals(scene, c.hudScene.value)
+        c.showLocalHud(null)
+        assertEquals(HiddenHud.compose(null, null), c.hudScene.value)
+        c.connectPc(8702, "123456")
+        pc.last.accept()
+        runCurrent()
+        assertEquals(PcLink.READY, c.state.value.pcLink)
+    }
 
     private fun TestScope.setup(): Triple<DecoderController, FakePc, SimGlassTransport> {
         val pc = FakePc()

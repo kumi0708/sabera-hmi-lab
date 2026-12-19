@@ -18,6 +18,7 @@ import dev.saberahmilab.vjconductor.domain.VjEngine
 import dev.saberahmilab.vjconductor.domain.VjProtocol
 import dev.saberahmilab.vjconductor.domain.VjScene
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 class VjViewModel : ViewModel() {
     private val clock: () -> Long = { SystemClock.elapsedRealtime() }
@@ -64,9 +65,19 @@ class VjViewModel : ViewModel() {
         controller.connectGlass(sim)
     }
 
+    private var live: SdkGlassTransport? = null
+
     fun connectGlassSdk(activity: Activity) {
-        val sdk = SdkGlassTransport(activity)
+        val sdk = live ?: SdkGlassTransport(activity.applicationContext, viewModelScope).also { live = it }
+        if (!sdk.hasPermissions() || !sdk.isBluetoothOn()) {
+            android.widget.Toast.makeText(activity, "Bluetoothと付近のデバイスの許可を確認してください", 1).show()
+            return
+        }
         controller.connectGlass(sdk)
+        if (!sdk.link.value.canSend) {
+            if (sdk.hasRegisteredDevice) sdk.connectLast()
+            else viewModelScope.launch { sdk.selectDevice(activity) }
+        }
     }
 
     fun disconnectGlass() = controller.disconnectGlass()

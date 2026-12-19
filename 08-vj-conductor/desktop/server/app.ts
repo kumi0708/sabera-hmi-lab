@@ -17,7 +17,7 @@ export class VjConductorServer {
     });
     this.bridge.setHandlers({
       onMessage: (c, e) => {
-        const { effect, intensity, bpm, scene } = e.payload;
+        const { effect, intensity, bpm, scene, speed } = e.payload;
         if (e.type === "vj.command" && c.role === "operator" &&
             typeof effect === "string" && ["zoom", "wave", "none", "glitch", "kaleidoscope", "strobe"].includes(effect) &&
             typeof intensity === "number" && intensity >= 0 && intensity <= 1) {
@@ -27,7 +27,8 @@ export class VjConductorServer {
             typeof intensity === "number" && intensity >= 0 && intensity <= 1) {
           const effects: Record<string, EffectName> = { particles: "kaleidoscope", ripple: "wave", tunnel: "zoom", fluid: "wave", dot_grid: "zoom" };
           const mapped = effects[scene];
-          if (Object.hasOwn(effects, scene) && mapped) this.sendCommand(mapped, intensity, typeof bpm === "number" ? bpm : undefined);
+          if (Object.hasOwn(effects, scene) && mapped) this.sendCommand(mapped, intensity, typeof bpm === "number" ? bpm : undefined,
+            typeof speed === "number" && speed >= 0 && speed <= 1 ? speed : 0.5);
         }
       },
     });
@@ -36,11 +37,11 @@ export class VjConductorServer {
   async start(): Promise<void> { await this.bridge.start(); }
   async stop(): Promise<void> { await this.bridge.stop(); }
 
-  sendCommand(effect: EffectName, intensity: number, bpm?: number): void {
+  sendCommand(effect: EffectName, intensity: number, bpm?: number, speed = 0.5): void {
     this.commandCounter++;
     this.currentEffect = effect;
     if (bpm !== undefined) this.bpm = bpm;
-    const cmd: VjCommand = { commandId: `cmd-${this.commandCounter}`, effect, intensity, bpm: this.bpm, timestamp: Date.now() };
+    const cmd: VjCommand = { commandId: `cmd-${this.commandCounter}`, effect, intensity, speed, bpm: this.bpm, timestamp: Date.now() };
     this.bridge.broadcast("vj.command", (_c) => cmd);
   }
 }

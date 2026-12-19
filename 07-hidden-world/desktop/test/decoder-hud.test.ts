@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { layoutText, widthOf, ASSUMED_PROFILE } from "@sabera-hmi/hud-preview";
 import { HiddenWorldGame } from "../server/game.ts";
 import { DIFFICULTIES, STAGE_CLEAR_MS, type Difficulty, type PublicState, type SecretState } from "../server/protocol.ts";
-import { composeDecoderHud, SLOTS } from "../src/decoder-hud.ts";
+import { composeDecoderHud, SLOTS, MAP_SLOTS } from "../src/decoder-hud.ts";
 
 const FIXTURE = fileURLToPath(new URL("./fixtures/hud-cases.json", import.meta.url));
 
@@ -87,7 +87,7 @@ describe("Decoder HUD", () => {
         ids.add(t.id);
         expect(t.id).toBeGreaterThanOrEqual(0);
         expect(t.id).toBeLessThanOrEqual(7);
-        expect(t.x >= 16 && t.y >= 16 && t.x + t.width <= 560 && t.y + t.height <= 344, `${c.name} id${t.id} 安全余白`).toBe(true);
+        expect(t.x >= 16 && t.y >= 16 && t.x + t.width <= 560 && t.y + t.height <= 260, `${c.name} id${t.id} 安全余白`).toBe(true);
         expect(t.text.length, `${c.name} id${t.id} 空`).toBeGreaterThan(0);
         expect(new TextEncoder().encode(t.text).length, `${c.name} id${t.id} バイト数`).toBeLessThanOrEqual(173);
         const r = layoutText(t.text, t.width, t.height, ASSUMED_PROFILE);
@@ -98,8 +98,8 @@ describe("Decoder HUD", () => {
     }
   });
 
-  it("スロットが重ならない", () => {
-    const rects = Object.values(SLOTS);
+  it.each([SLOTS, MAP_SLOTS])("スロットが重ならない", (slots) => {
+    const rects = Object.values(slots);
     for (let i = 0; i < rects.length; i++) {
       for (let j = i + 1; j < rects.length; j++) {
         const a = rects[i]!;

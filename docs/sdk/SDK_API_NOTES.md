@@ -1,5 +1,9 @@
 # SABERA SDK 1.2.1 API 確認メモ
 
+### SABERAマイク（Hidden Worldの音声専用コース）
+
+SDK 1.2.1 の CommandManager で startMicStreaming / stopMicStreaming を購読期間に合わせて呼ぶ。 [micAudio](https://sdk.sabera.glass/api/command-manager/mic-audio.html) は16 kHzモノラルのリトルエンディアンPCM16。[Android外部音声入力](https://developer.android.com/reference/android/speech/RecognizerIntent#EXTRA_AUDIO_SOURCE) はAPI 33以上。未対応サービスが端末マイクを開く場合があるため、パイプの読み取りを確認してから結果を採用する。
+
 本リポジトリのコードが使う SDK API の一覧と、その確認方法をまとめる。ここに無い API は使わない。
 
 確認方法:

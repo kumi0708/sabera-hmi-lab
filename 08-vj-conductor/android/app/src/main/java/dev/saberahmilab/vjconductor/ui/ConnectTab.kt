@@ -30,6 +30,13 @@ import dev.saberahmilab.vjconductor.domain.PcLink
 @Composable
 fun ConnectTab(state: VjUiState, vm: VjViewModel, modifier: Modifier = Modifier) {
     val activity = LocalActivity.current
+    val permissions = dev.saberahmilab.core.glass.SaberaActivityBinding.requiredPermissions
+    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions()
+    ) { result ->
+        if (permissions.all { result[it] == true }) activity?.let { vm.connectGlassSdk(it) }
+        else android.widget.Toast.makeText(activity, "実機接続には付近のデバイスの許可が必要です", 1).show()
+    }
     var pairingCode by androidx.compose.runtime.remember { mutableStateOf("") }
     var portText by rememberSaveable { mutableStateOf(state.port.toString()) }
 
@@ -81,7 +88,7 @@ fun ConnectTab(state: VjUiState, vm: VjViewModel, modifier: Modifier = Modifier)
         SectionCard(title = "グラス接続") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatusChip(
-                    text = if (state.glassConnected) "接続済" else "未接続",
+                    text = if (state.glassConnected) (if (state.simulated) "シミュレーター" else "実機接続済") else "未接続",
                     tone = if (state.glassConnected) Tone.OK else Tone.NEUTRAL,
                 )
                 Row(
@@ -89,7 +96,7 @@ fun ConnectTab(state: VjUiState, vm: VjViewModel, modifier: Modifier = Modifier)
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Button(
-                        onClick = { activity?.let { vm.connectGlassSdk(it) } },
+                        onClick = { launcher.launch(permissions) },
                         modifier = Modifier.weight(1f),
                     ) { Text("実機接続") }
                     OutlinedButton(

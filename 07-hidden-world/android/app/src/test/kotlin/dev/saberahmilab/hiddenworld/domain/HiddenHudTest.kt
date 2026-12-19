@@ -59,6 +59,7 @@ class HiddenHudTest {
                 }
             }
             val actual = HiddenHud.composeTexts(pub, secret)
+            assertTrue(actual.all { it.y + it.height <= 260 }, c.name)
             assertEquals(c.expected, actual, "ケース「${c.name}」")
         }
         assertEquals(setOf("wiring", "route", "frequency"), kinds, "3 種類の問題がフィクスチャに含まれていること")
@@ -91,10 +92,10 @@ class HiddenHudTest {
             payload = PuzzleSecret.Route(5, listOf("B2"), "A1", "E5", null),
             hints = listOf("一つ目", "二つ目"),
         )
-        // 地図 6 行 + ヒント 1 行（空行なし・新しい方）
+        // 地図を独立させ、最新のヒントは説明ページに置く。
         val lines = HiddenHud.pageBody(route).split("\n")
-        assertEquals(7, lines.size)
-        assertEquals("ヒント: 二つ目", lines.last())
+        assertEquals(6, lines.size)
+        assertEquals("ヒント: 二つ目", HiddenHud.pageBody(route.copy(hintPage = 1)).lines().last())
         assertEquals("　ＡＢＣＤＥ", lines.first())
         assertEquals("１Ｓ・・・・", lines[1])
         assertEquals("２・×・・・", lines[2])

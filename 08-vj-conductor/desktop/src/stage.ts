@@ -7,13 +7,24 @@ const statusEl = document.getElementById("status")!;
 let currentEffect: EffectName = "none";
 let intensity = 0;
 let frame = 0;
+let phase = 0;
+let speed = 0.5;
+let origin: { yaw: number; pitch: number } | undefined;
+let dx = 0, dy = 0;
 
 function resize(): void { canvas.width = innerWidth; canvas.height = innerHeight; }
 window.addEventListener("resize", resize); resize();
 
 function drawFrame(): void {
   frame++;
+  phase += 0.1 + speed * 1.8;
   const W = canvas.width, H = canvas.height;
+  // 最初に受けた姿勢を中央に置き、画面端では移動を緩やかに抑える。
+  if (origin) {
+    dx += (0.37 * Math.tanh((intensity - origin.yaw) * 10) - dx) * 0.28;
+    dy += (0.34 * Math.tanh((origin.pitch - speed) * 11) - dy) * 0.28;
+  }
+  const cx = W * (0.5 + dx), cy = H * (0.5 + dy);
   ctx.fillStyle = "rgba(0,0,0,0.3)";
   ctx.fillRect(0, 0, W, H);
 
@@ -25,7 +36,7 @@ function drawFrame(): void {
     ctx.lineWidth = 2;
     ctx.beginPath();
     for (let x = 0; x < W; x++) {
-      const y = H / 2 + Math.sin((x / W) * Math.PI * 4 + frame * 0.05) * H * 0.3 * intensity;
+      const y = cy + Math.sin((x / W - dx) * Math.PI * 4 + phase * 0.05) * H * 0.24 * intensity;
       x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
     ctx.stroke();
@@ -36,24 +47,35 @@ function drawFrame(): void {
     }
   } else if (currentEffect === "zoom") {
     ctx.save();
-    ctx.translate(W / 2, H / 2);
-    ctx.scale(1 + Math.sin(frame * 0.03) * 0.1 * intensity, 1 + Math.sin(frame * 0.03) * 0.1 * intensity);
+    ctx.translate(cx, cy);
+    ctx.scale(1 + Math.sin(phase * 0.03) * 0.1 * intensity, 1 + Math.sin(phase * 0.03) * 0.1 * intensity);
     ctx.translate(-W / 2, -H / 2);
     ctx.strokeStyle = `hsla(${frame % 360},80%,60%,0.5)`;
-    ctx.strokeRect(W * 0.1, H * 0.1, W * 0.8, H * 0.8);
+    for (const size of [0.2, 0.5, 0.8]) {
+      ctx.strokeRect(W * (1-size)/2, H * (1-size)/2, W * size, H * size);
+    }
     ctx.restore();
   } else if (currentEffect === "kaleidoscope") {
     const slices = 8;
     ctx.save();
-    ctx.translate(W / 2, H / 2);
+    ctx.translate(cx, cy);
+    const radius = Math.min(W, H) * (0.11 + intensity * 0.21);
+    ctx.lineWidth = 3;
+    ctx.shadowBlur = 14;
+    ctx.rotate(phase * 0.012);
     for (let i = 0; i < slices; i++) {
       ctx.rotate((Math.PI * 2) / slices);
-      ctx.strokeStyle = `hsl(${(frame + i * 45) % 360},100%,60%)`;
+      ctx.shadowColor = ctx.strokeStyle = `hsl(${(phase + intensity * 360 + i * 45) % 360},100%,60%)`;
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(Math.cos(frame * 0.02) * 200 * intensity, Math.sin(frame * 0.02) * 200 * intensity);
+      ctx.bezierCurveTo(radius * 0.4, -radius * 0.5, radius * 0.7, radius * dy, radius, 0);
+      ctx.bezierCurveTo(radius * 0.7, radius * 0.42, radius * 0.25, radius * dx, 0, 0);
       ctx.stroke();
     }
+    ctx.fillStyle = "white";
+    ctx.beginPath();
+    ctx.arc(0, 0, 8, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
   requestAnimationFrame(drawFrame);
@@ -70,6 +92,9 @@ bridge.onMessage((env) => {
         typeof cmd.intensity !== "number" || cmd.intensity < 0 || cmd.intensity > 1) return;
     currentEffect = cmd.effect;
     intensity = cmd.intensity;
+    speed = cmd.speed ?? 0.5;
+    origin ??= { yaw: intensity, pitch: speed };
+    statusEl.textContent = currentEffect + " · 強度 " + Math.round(intensity * 100) + "% · 速度 " + Math.round(speed * 100) + "%";
     document.querySelectorAll("button").forEach(b => b.classList.toggle("active", (b as HTMLButtonElement).dataset.effect === currentEffect));
   }
 });

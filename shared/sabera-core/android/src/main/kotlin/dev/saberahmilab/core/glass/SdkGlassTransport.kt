@@ -31,6 +31,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -219,7 +222,30 @@ class SdkGlassTransport(
         id = t.id, x = t.x, y = t.y, width = t.width, height = t.height, text = t.text,
     )
 
+    private var micOwner: CommandManager? = null
+
+    /** 画面側で購読している間だけ、実機の PCM16 / 16 kHz / mono を転送する。 */
+    @androidx.annotation.MainThread
+    fun microphonePcm(): Flow<ByteArray> = flow {
+        val cm = checkNotNull(commands)
+        check(cm.connected.value && micOwner == null)
+        micOwner = cm
+        try {
+            cm.startMicStreaming()
+            emitAll(cm.micAudio)
+        } finally {
+            if (micOwner === cm) stopMicrophone()
+        }
+    }
+
+    private fun stopMicrophone() {
+        val cm = micOwner ?: return
+        micOwner = null
+        runCatching { cm.stopMicStreaming() }.onFailure { Log.w("SABERA", "マイク停止要求に失敗") }
+    }
+
     private fun attach(newClient: GlassClient?) {
+        stopMicrophone()
         clientJob?.cancel()
         client = newClient
         commands = null
@@ -237,6 +263,7 @@ class SdkGlassTransport(
                         // SDK は切断で IMU 送信を止めるため、再接続後に再要求する。
                         if (wantImu) cm.startImuData()
                     } else {
+                        if (micOwner === cm) stopMicrophone()
                         canvasOpen = false
                     }
                     recomputeLink(manager.isConnecting.value, manager.isConnectionPaused.value)

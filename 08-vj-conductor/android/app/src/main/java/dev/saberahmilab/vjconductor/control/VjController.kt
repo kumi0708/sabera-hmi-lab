@@ -32,6 +32,7 @@ data class VjUiState(
     val transitionMode: TransitionMode = TransitionMode.CROSSFADE,
     val beatCount: Int = 1,
     val port: Int = VjProtocol.DEFAULT_PORT,
+    val simulated: Boolean = false,
     val glassConnected: Boolean = false,
 )
 
@@ -47,6 +48,9 @@ class VjController(
     private var bridge: BridgeClient? = null
     private var hudScheduler: HudScheduler? = null
     private var engineTickJob: Job? = null
+    private var linkJob: Job? = null
+    private var activeGlass: GlassTransport? = null
+    private var dirty = false
     private var imuJob: Job? = null
     private var gestureJob: Job? = null
     private var bridgeStateJob: Job? = null
@@ -84,14 +88,25 @@ class VjController(
     }
 
     fun connectGlass(transport: GlassTransport) {
+        disconnectGlass()
+        activeGlass = transport
         hudScheduler = HudScheduler(transport, scope, clock).also { it.start() }
         startImuCollection(transport)
         startGestureCollection(transport)
-        _uiState.value = _uiState.value.copy(glassConnected = true)
-        pushHud()
+        linkJob = scope.launch {
+            transport.link.collect { state ->
+                _uiState.value = _uiState.value.copy(glassConnected = state.canSend,
+                    simulated = transport is dev.saberahmilab.simulator.SimGlassTransport)
+                if (state.canSend) pushHud()
+            }
+        }
     }
 
     fun disconnectGlass() {
+        linkJob?.cancel()
+        activeGlass?.setImuEnabled(false)
+        activeGlass = null
+        dirty = false
         imuJob?.cancel(); imuJob = null
         gestureJob?.cancel(); gestureJob = null
         hudScheduler?.shutdown(); hudScheduler = null
@@ -103,8 +118,7 @@ class VjController(
         imuJob = scope.launch {
             transport.imu.collect { sample ->
                 engine.updateFromImu(sample.yawDeg, sample.pitchDeg, 0f)
-                syncUiFromEngine()
-                pushHud()
+                dirty = true
             }
         }
     }
@@ -142,6 +156,11 @@ class VjController(
             while (true) {
                 engine.tick(clock())
                 syncUiFromEngine()
+                if (dirty) {
+                    dirty = false
+                    sendControl()
+                    pushHud()
+                }
                 delay(50)
             }
         }
@@ -216,6 +235,7 @@ class VjController(
     }
 
     private fun sendTrigger(action: String) {
+        sendControl()
         bridge?.send(VjProtocol.T_TRIGGER, engine.triggerPayload(action))
     }
 

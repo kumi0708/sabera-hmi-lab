@@ -147,7 +147,7 @@ private fun GlassCard(vm: HiddenWorldViewModel, onRequestBluetoothPermissions: (
 }
 
 @Composable
-private fun GlassLinkCard(
+internal fun GlassLinkCard(
     vm: HiddenWorldViewModel,
     t: GlassTransport,
     mode: GlassMode,

@@ -6,18 +6,37 @@
 
 ![Hidden World — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
 
-**秘密情報を伝え合う2人用脱出ゲーム。** PC担当は装置を操作し、グラス担当は秘密のヒントを読む。声で協力しながら脱出する。
+**秘密情報を伝え合う2人用脱出ゲーム。** 探索担当はPCまたはスマホで装置を操作し、グラス担当は秘密のヒントを読む。声で協力しながら脱出する。
 
-**使い方:** PC担当が装置を調べる → グラス担当がヒントを読む → 声で伝え合い謎を解く。
+**使い方:** 探索担当が装置を調べる → グラス担当がヒントを読む → 声で伝え合い謎を解く。
 
-**PC:** 必須（Operator画面・ゲーム進行）。
+**PCは任意です。** Android画面上部の「PC連携」「PCなし」で遊び方を選びます。
 
 > 図は説明用の概念図です。画面キャプチャではなく、数値も表示例です。実機動作は未確認です。
 
 
+### PCなしで遊ぶ（Android 1台＋SABERA、2人用）
+
+1. アプリ上部の「PCなし」を選択。Bluetoothの権限を許可し、「グラスを選ぶ」か「前回のグラスに接続」を押します。別アプリがSABERAを使用中なら先にそちらで切断します。
+2. 解析担当がSABERAを装着し、探索担当がスマホで「音声専用」か「タッチ専用」と、10分・8分・6分を選んで「ミッション開始」。PCサーバー、USB、ネットワーク、PCのペアリングコードは不要です。
+3. タッチ専用では、配線でスマホの記号を伝え、返ってきた端子番号を押します。通路ではグラスの道順に従い隣のマスへ。受信では局名を伝え、3桁の周波数を入力して送信します。誤操作は10秒減点です。
+4. 「停止」、アプリの背景移行、グラス切断で一時停止。接続を確認し、タッチ専用では「再開」を押し、音声専用では「再開」と発話します。モード間の進行引き継ぎやアプリ終了後の復元はありません。
+
+スマホ用の操作盤と問題を使います。PC版の3D画面、練習、合図、ヒント消費、スコア集計はPC連携専用です。秘密はグラスにだけ表示します。
+
+#### 音声で操作する
+
+ミッション開始後に「SABERAマイク」をオンにし、Androidのマイク利用を許可します。Android 13以上で、外部音声入力と日本語の端末内認識に対応した音声認識サービスが必要です。SABERAからBluetoothで音声を受け取り、認識サービスの読み取りを確認すると「聞き取り中」と表示します。グラスの音声が届かない、または読み取りが確認できない場合は音声操作を停止します。「再開」か「スタート」で計時が始まります。「再会」「さいかい」も開始語として扱います。スマホに認識途中の文、直前の認識結果と判定理由が表示されます。発話が確定しない場合、開始語は0.5秒、その他のコマンドは1秒変化がなければ採用します。マイクをオフにすると表示履歴は消えます。回答は音声限定です。コースを変更するにはミッションを終了してください。
+
+- 色配線は色に対応する「端子3」、帰還路は「左」「上」、扉の暗証番号は「コード523」のように発話します。
+- スマホに候補が表示されたら、別の発話で12秒以内に「決定」と言います。「取り消し」で候補を消せます。
+- 「停止」「再開」は即時に実行します。停止中も「再開」を聞き取るためマイクを使います。マイクを止めるにはスイッチをオフにしてください。アプリを背景に移すと音声操作はオフになります。
+
+### PC連携で遊ぶ
+
 グラスを装着したプレイヤーだけが秘密情報を見られる、2 人用の非対称協力ゲーム。舞台は故障した宇宙研究施設。PC の **Operator（探索担当）** は装置を操作できますが正しい手順を知らず、グラスの **Decoder（解析担当）** は暗号・安全な通路・周波数表を見られますが装置に触れません。声で情報を伝え合い、制限時間内に 3 つの装置を突破して脱出します。仕様は [SPEC.md](SPEC.md)。
 
-> **状態: 開発中** — PC 側（権威サーバー・Operator 画面・開発用 Decoder 画面）と Android の Decoder アプリを実装し、ビルド・テスト・PC サーバーとの結合まで通っています（Linux で確認）。**端末へのインストールと実機（SABERA）での確認はまだです**。詳細は [docs/TEST_REPORT.md](docs/TEST_REPORT.md)。
+> **状態: 開発中** — PC 側（権威サーバー・Operator 画面・開発用 Decoder 画面）と Android の Decoder アプリを実装し、ビルド・テスト・PC サーバーとの結合まで通っています（Linux で確認）。Pixel 6aにインストール済み。PCなしの実機通しプレイは未確認です。詳細は [docs/TEST_REPORT.md](docs/TEST_REPORT.md)。
 
 ### 構成
 
@@ -115,18 +134,37 @@ $env:HW_IT_PORT = "8702"; $env:HW_IT_TOKEN = "<token>"
 
 ![Hidden World — PC, Android and SABERA HUD conceptual diagram](docs/overview.svg)
 
-**Escape game with private clues.** The PC player operates equipment; the glasses player reads private clues. Talk to solve puzzles together.
+**Escape game with private clues.** One player operates equipment on a PC or phone. The other reads private clues on SABERA. Talk to solve puzzles together.
 
 **How it works:** Operator inspects device → Decoder reads clue → Discuss and solve.
 
-**PC:** Required — Operator screen and game server.
+**PC optional.** Choose PC mode (PC連携) or phone mode (PCなし) at the top of the Android app.
 
 > Conceptual illustration with example values; not a screenshot. Real-device operation is unverified.
 
 
+### Phone mode (one Android phone, SABERA, two players)
+
+1. Select PCなし, grant Nearby Devices access and choose グラスを選ぶ or reconnect with 前回のグラスに接続. Disconnect SABERA from any other app first.
+2. The Decoder wears the glasses. The Operator selects 音声専用 (voice only) or タッチ専用 (touch only), chooses 10, 8 or 6 minutes and taps ミッション開始. No PC, USB, network or PC pairing code is needed.
+3. In touch mode, read out symbols and tap the terminals named by the Decoder. Follow the directions on the glasses through the grid. Read out station names and submit three-digit frequencies. Each mistake costs ten seconds.
+4. 停止, leaving the app or losing the glasses connection pauses the game. Reconnect and tap 再開 in touch mode or say 再開 in voice mode. Progress does not transfer between modes or survive process exit.
+
+This mode has separate voice and touch puzzles and private clues on the glasses only. The 3D scene, tutorial, marks, consumable hints and scoring are exclusive to PC mode.
+
+#### Voice controls
+
+After starting a mission, enable SABERAマイク and grant microphone access. Requires Android 13 or newer and an on-device Japanese recognizer supporting external audio. The app streams the glasses microphone over Bluetooth. Wait for 聞き取り中 before speaking. If the stream stops or the recognizer does not consume the audio, voice control stops. Say 再開 or スタート to start the timer. The phone shows the current transcript, last result and decision. Stable interim commands are accepted after 0.5 seconds for start and 1 second for other commands. Turning off the microphone clears the transcript. Answers are voice only. End the mission to change courses.
+
+- Match colors to terminals (端子3), follow the return path (左 for left, 上 for up), then unlock doors (コード523).
+- Check the candidate on the phone. Say 決定 separately within 12 seconds to confirm or 取り消し to cancel.
+- 停止 pauses and 再開 resumes immediately. The microphone stays active during a pause to hear 再開. Turn off the switch to stop listening. Backgrounding the app disables voice input.
+
+### PC mode
+
 A two-player asymmetric co-op game in which only the player wearing the glasses can see the secret information. The setting is a broken-down space research facility. The **Operator** on the PC can work the devices but does not know the correct procedure; the **Decoder** on the glasses can see codes, safe paths and frequency tables but cannot touch anything. Talk to each other, get through three devices before time runs out, and escape. See [SPEC.md](SPEC.md) (Japanese).
 
-> **Status: In development** — The PC side (authoritative server, Operator screen, development Decoder screen) and the Android Decoder app are implemented, and they build, pass their tests and work against the PC server (verified on Linux). **They have not been installed on a phone or verified on real SABERA hardware yet**. See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+> **Status: In development** — The PC side (authoritative server, Operator screen, development Decoder screen) and the Android Decoder app are implemented, and they build, pass their tests and work against the PC server (verified on Linux). Installed on a Pixel 6a. A full phone-mode run with physical glasses remains unverified. See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ### Structure
 

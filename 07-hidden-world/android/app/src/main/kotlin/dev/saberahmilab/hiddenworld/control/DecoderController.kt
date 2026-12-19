@@ -234,6 +234,7 @@ class DecoderController(
     }
 
     fun onGlassIntent(intent: GlassIntent, source: String) {
+        if (localHud != null) return
         log.log(LogCategory.INPUT, "グラス入力 $intent", mapOf("source" to source))
         when (intent) {
             GlassIntent.NEXT_PAGE -> nextPage()
@@ -260,9 +261,23 @@ class DecoderController(
         refreshHud()
     }
 
+    private var localHud: HudScene? = null
+
+    @Synchronized
+    fun showLocalHud(scene: HudScene?) {
+        if (scene != null && localHud == null) {
+            bridgeJob?.cancel()
+            _bridge.value?.stop()
+            _bridge.value = null
+            _state.value = DecoderState()
+        }
+        localHud = scene
+        refreshHud()
+    }
+
     private fun refreshHud() {
         val s = _state.value
-        val scene = HiddenHud.compose(DecoderViews.hudPublic(s), s.secret)
+        val scene = localHud ?: HiddenHud.compose(DecoderViews.hudPublic(s), s.secret)
         if (scene != _hudScene.value) {
             _hudScene.value = scene
             hud?.submit(scene)

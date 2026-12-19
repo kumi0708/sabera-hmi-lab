@@ -23,15 +23,17 @@ object HiddenHud {
 
     data class Slot(val x: Int, val y: Int, val width: Int, val height: Int)
 
-    // 配置（設計値。実機で調整する）
-    val TITLE = Slot(16, 16, 368, 32)
-    val TIME = Slot(392, 16, 168, 32)
-    val BODY = Slot(16, 52, 544, 224)
-    val STATUS = Slot(16, 278, 544, 32)
-    val HINT = Slot(16, 312, 544, 32)
-
-    /** 本文の最大行数（224 / 32）。 */
-    const val BODY_LINES = 7
+    // 下端100pxを空ける。最大6×6の地図は全行を残すために左右に分ける。
+    val TITLE = Slot(16, 16, 368, 36)
+    val TIME = Slot(392, 16, 168, 36)
+    val BODY = Slot(16, 52, 544, 132)
+    val STATUS = Slot(16, 184, 544, 36)
+    val HINT = Slot(16, 220, 544, 40)
+    private val MAP_BODY = Slot(24, 16, 224, 244)
+    private val MAP_TITLE = Slot(256, 16, 304, 40)
+    private val MAP_TIME = Slot(256, 56, 304, 40)
+    private val MAP_STATUS = Slot(256, 96, 304, 80)
+    private val MAP_HINT = Slot(256, 176, 304, 84)
 
     const val EVENT_SHOW_MS = 8_000L
     const val HINT_GESTURES = "タップ:次 2回:前 長押し:合図"
@@ -103,9 +105,7 @@ object HiddenHud {
         var lines: List<String> = when (val p = secret.payload) {
             is PuzzleSecret.Wiring -> {
                 val entries = p.entries.drop(page * 2).take(2)
-                entries.flatMapIndexed { i, e ->
-                    listOf("盤 ${e.panelId}：${e.order.joinToString(" → ")}") + if (i < entries.size - 1) listOf("") else emptyList()
-                }
+                entries.map { e -> "盤 ${e.panelId}：${e.order.joinToString(" → ")}" }
             }
             is PuzzleSecret.Route -> if (page == 0) {
                 routeMapLines(p)
@@ -114,13 +114,14 @@ object HiddenHud {
                     "開始 ${p.start} ／ 出口 ${p.exit}",
                     "× 危険 ${p.hazards.size} 区画",
                     p.revealedPosition?.let { "◎ 相手の位置 $it" } ?: "相手の位置は分からない",
-                    "位置を聞いて誘導する",
                 )
             }
             is PuzzleSecret.Frequency -> p.entries.drop(page * 3).take(3).map { "${it.lamps}：${it.low}〜${it.high}" }
         }
-        // 本文 7 行に収まる分だけヒントを足す（ルート地図は地図を優先）
-        val room = BODY_LINES - lines.size
+        val map = secret.payload is PuzzleSecret.Route && page == 0
+        // 地図の位置と最短手数は右欄にまとめる。
+        if (map) return lines.joinToString("\n")
+        val room = 4 - lines.size
         if (room > 0 && hints.isNotEmpty()) {
             val withGap = room > hints.size // 区切りの空行を入れる余裕があるか
             val take = if (withGap) hints.size else room // 入りきらないときは新しいヒントを残す
@@ -196,6 +197,20 @@ object HiddenHud {
         }
         val out = mutableListOf(text(Ids.TITLE, TITLE, title), text(Ids.TIME, TIME, time))
         if (secret != null && secret.puzzleId == pub.puzzleId) {
+            if (secret.payload is PuzzleSecret.Route && secret.hintPage == 0) {
+                val position = secret.payload.revealedPosition
+                val status = fitWidth(statusLine(pub), MAP_STATUS.width)
+                val distance = secret.hints.getOrNull(1)?.removePrefix("出口まで")
+                val info = listOfNotNull(position?.let { "◎ $it" }, distance).joinToString("  ")
+                val detail = listOf(status, fitWidth(info, MAP_STATUS.width)).filter { it.isNotEmpty() }
+                return listOfNotNull(
+                    text(Ids.TITLE, MAP_TITLE, title),
+                    text(Ids.TIME, MAP_TIME, time),
+                    text(Ids.BODY, MAP_BODY, pageBody(secret)),
+                    if (detail.isEmpty()) null else text(Ids.STATUS, MAP_STATUS, detail.joinToString("\n")),
+                    text(Ids.HINT, MAP_HINT, "P1/${secret.pageCount} タップ:次\n2回:前 長押し:合図"),
+                )
+            }
             out += text(Ids.BODY, BODY, pageBody(secret))
             out += text(Ids.HINT, HINT, "P${secret.hintPage + 1}/${secret.pageCount} $HINT_GESTURES")
         } else {

@@ -16,11 +16,19 @@ export const HUD_IDS = { TITLE: 0, TIME: 1, BODY: 2, STATUS: 3, HINT: 4 } as con
 
 /** 配置（設計値。実機の文字サイズは未確認で、推定プロファイルで収まるようにしている）。 */
 export const SLOTS: Record<keyof typeof HUD_IDS, Omit<HudText, "text" | "id">> = {
-  TITLE: { x: 16, y: 16, width: 368, height: 32 },
-  TIME: { x: 392, y: 16, width: 168, height: 32 },
-  BODY: { x: 16, y: 52, width: 544, height: 224 },
-  STATUS: { x: 16, y: 278, width: 544, height: 32 },
-  HINT: { x: 16, y: 312, width: 544, height: 32 },
+  TITLE: { x: 16, y: 16, width: 368, height: 36 },
+  TIME: { x: 392, y: 16, width: 168, height: 36 },
+  BODY: { x: 16, y: 52, width: 544, height: 132 },
+  STATUS: { x: 16, y: 184, width: 544, height: 36 },
+  HINT: { x: 16, y: 220, width: 544, height: 40 },
+};
+
+export const MAP_SLOTS: typeof SLOTS = {
+  BODY: { x: 24, y: 16, width: 224, height: 244 },
+  TITLE: { x: 256, y: 16, width: 304, height: 40 },
+  TIME: { x: 256, y: 56, width: 304, height: 40 },
+  STATUS: { x: 256, y: 96, width: 304, height: 80 },
+  HINT: { x: 256, y: 176, width: 304, height: 84 },
 };
 
 export const EVENT_SHOW_MS = 8000;
@@ -84,16 +92,15 @@ export function pageBody(secret: SecretState): string {
   let lines: string[];
   if (p.kind === "wiring") {
     const entries = p.entries.slice(page * 2, page * 2 + 2);
-    lines = entries.flatMap((e, i) => [`盤 ${e.panelId}：${e.order.join(" → ")}`, ...(i < entries.length - 1 ? [""] : [])]);
+    lines = entries.map((e) => `盤 ${e.panelId}：${e.order.join(" → ")}`);
   } else if (p.kind === "route") {
-    lines = page === 0
-      ? routeMapLines(p)
-      : [`開始 ${p.start} ／ 出口 ${p.exit}`, `× 危険 ${p.hazards.length} 区画`, p.revealedPosition ? `◎ 相手の位置 ${p.revealedPosition}` : "相手の位置は分からない", "位置を聞いて誘導する"];
+    if (page === 0) return routeMapLines(p).join("\n");
+    lines = [`開始 ${p.start} ／ 出口 ${p.exit}`, `× 危険 ${p.hazards.length} 区画`, p.revealedPosition ? `◎ 相手の位置 ${p.revealedPosition}` : "相手の位置は分からない"];
   } else {
     lines = p.entries.slice(page * 3, page * 3 + 3).map((e) => `${e.lamps}：${e.low}〜${e.high}`);
   }
-  // 本文 7 行に収まる分だけヒントを足す（ルート地図は地図を優先）。
-  const room = 7 - lines.length;
+  // 地図以外は4行に収め、最新のヒントを優先する。
+  const room = 4 - lines.length;
   if (room > 0 && hints.length > 0) {
     const withGap = room > hints.length; // 区切りの空行を入れる余裕があるか
     const take = withGap ? hints.length : room; // 入りきらないときは新しいヒントを残す
@@ -147,6 +154,18 @@ export function composeDecoderHud(pub: PublicState | null, secret: SecretState |
   }
   const out = [t("TITLE", title.trim()), t("TIME", time)];
   if (secret && secret.puzzleId === pub.puzzleId) {
+    if (secret.privatePayload.kind === "route" && secret.hintPage === 0) {
+      const mapText = (key: keyof typeof HUD_IDS, text: string): HudText => ({ id: HUD_IDS[key], ...MAP_SLOTS[key], text });
+      const position = secret.privatePayload.revealedPosition;
+      const distance = secret.hints[1]?.replace(/^出口まで/, "");
+      const info = [position ? `◎ ${position}` : "", distance].filter(Boolean).join("  ");
+      const detail = [statusLine(pub), info].filter(Boolean).map((s) => fitWidth(s, MAP_SLOTS.STATUS.width));
+      return [
+        mapText("TITLE", title.trim()), mapText("TIME", time), mapText("BODY", pageBody(secret)),
+        ...(detail.length ? [mapText("STATUS", detail.join("\n"))] : []),
+        mapText("HINT", `P1/${secret.pageCount} タップ:次\n2回:前 長押し:合図`),
+      ];
+    }
     out.push(t("BODY", pageBody(secret)));
     out.push(t("HINT", `P${secret.hintPage + 1}/${secret.pageCount} ${HINT_GESTURES}`));
   } else {

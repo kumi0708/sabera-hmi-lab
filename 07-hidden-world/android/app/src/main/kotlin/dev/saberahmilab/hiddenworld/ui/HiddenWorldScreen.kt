@@ -64,6 +64,13 @@ fun HiddenWorldScreen(
     // PC 接続前は「接続」タブから始める
     var tab by rememberSaveable { mutableIntStateOf(if (state.pcLink == PcLink.READY) Tab.PLAY.ordinal else Tab.CONNECT.ordinal) }
     val now by rememberTicker(250)
+    val local by vm.local.collectAsState()
+    var confirm by rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    fun switch() {
+        vm.switchMode(local == null)
+        tab = Tab.CONNECT.ordinal
+        confirm = false
+    }
 
     Column(
         Modifier
@@ -79,10 +86,30 @@ fun HiddenWorldScreen(
         ) {
             Column(Modifier.weight(1f)) {
                 Text("HIDDEN WORLD", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = p.text)
-                Text("解析担当 DECODER", style = MaterialTheme.typography.labelSmall, color = p.textDim)
+                Text(if (local == null) "解析担当 DECODER" else "探索担当 OPERATOR", style = MaterialTheme.typography.labelSmall, color = p.textDim)
             }
-            StatusChip(state.pcLink.ja, pcTone(state.pcLink))
+            if (local == null) StatusChip(state.pcLink.ja, pcTone(state.pcLink))
             glass?.let { ModeBadge(it.kind) } ?: StatusChip("グラス: ${glassMode.ja}", Tone.NEUTRAL)
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("PC連携", "PCなし").forEachIndexed { i, label ->
+                val active = (i == 1) == (local != null)
+                androidx.compose.material3.FilterChip(
+                    selected = active,
+                    onClick = {
+                        if (!active) {
+                            if (local?.panel?.finished == false || state.pcLink != PcLink.OFFLINE) confirm = true
+                            else switch()
+                        }
+                    },
+                    label = { Text(label) }, modifier = Modifier.weight(1f),
+                )
+            }
+        }
+        if (confirm) ConfirmExit(if (local != null) "ミッションを終了してPC連携に戻りますか？" else "PCとの通信を切ってPCなしに切り替えますか？", { confirm = false }) { switch() }
+        local?.let {
+            LocalPlay(vm, it, onRequestBluetoothPermissions, onSelectLiveDevice, confirm)
+            return@Column
         }
         TabBar(Tab.entries[tab]) { tab = it.ordinal }
         Box(Modifier.weight(1f)) {
